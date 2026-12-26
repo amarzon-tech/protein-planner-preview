@@ -543,6 +543,68 @@
     .onboard.hasReveal .resultCard .suggestBig{ font-size:2.75rem; }
     .onboard.hasReveal .careNote{ font-size:.74rem; }
   }
+
+  /* ---- Opening screen v0.3.13: one warm screen ---- */
+  .openCard{ gap:.7rem; padding:1.05rem 1rem 1rem; }
+  .openHero{ display:flex; align-items:center; gap:.8rem; }
+  .openPlate{ flex:none; width:3.3rem; height:3.3rem; border-radius:1.15rem; display:grid; place-items:center; font-size:1.8rem;
+    background:linear-gradient(145deg,#fff7ed,#fef3c7); border:1px solid #fde68a; box-shadow:0 .25rem .7rem rgba(234,88,12,.12); }
+  .openCard .welcomeTitle{ font-size:1.42rem !important; margin:0; }
+  .openCard .welcomeSub{ margin:.15rem 0 0; font-size:.95rem; }
+  .openStep{ display:flex; align-items:center; gap:.5rem; margin-top:.25rem; font-weight:800; font-size:1rem; color:#0f172a; }
+  .openNum{ width:1.5rem; height:1.5rem; border-radius:999px; display:grid; place-items:center; font-size:.82rem; font-weight:900;
+    background:var(--teal); color:#fff; flex:none; }
+  .openStepHint{ margin-left:auto; font-weight:600; font-size:.8rem; color:#64748b; }
+  .openChips{ display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+  .openChip{ display:flex; align-items:center; gap:.4rem; min-height:2.85rem; padding:.4rem .55rem .4rem .45rem; min-width:0;
+    border-radius:999px; border:1.5px solid #e2e8f0; background:#fff; color:#0f172a; font:inherit; font-weight:800; font-size:.86rem; text-align:left; line-height:1.2;
+    cursor:pointer; box-shadow:0 .12rem .4rem rgba(15,23,42,.05); transition:transform .12s ease, border-color .12s ease, background .12s ease; }
+  .openChip .chipEmoji{ flex:none; width:1.7rem; height:1.7rem; border-radius:999px; display:grid; place-items:center; font-size:1rem; background:#f1f5f9; }
+  .openChip .chipLabel{ min-width:0; }
+  .openChip.tone-general .chipEmoji{ background:#fef3c7; }
+  .openChip.tone-older .chipEmoji{ background:#dcfce7; }
+  .openChip.tone-athlete .chipEmoji{ background:#ffe4e6; }
+  .openChip.tone-ckd .chipEmoji{ background:#ccfbf1; }
+  .openChip.tone-dialysis .chipEmoji{ background:#dbeafe; }
+  .openChip:active{ transform:scale(.97); }
+  .openChip.picked{ border-color:var(--accent); border-width:2px; background:linear-gradient(135deg,#f0fdfa,#ccfbf1); color:var(--tealDeep);
+    box-shadow:0 .25rem .8rem rgba(13,148,136,.2); }
+  .openChip .chipCheck{ font-weight:900; color:var(--teal); margin-left:auto; }
+  .openChip.spanAll{ grid-column:1 / -1; justify-content:center; }
+  .weightRow.openWeight{ grid-template-columns:3.2rem 1fr 3.2rem auto; }
+  .openWeight input{ font-size:1.8rem; min-height:3.4rem; }
+  .openUnits{ display:inline-flex; border-radius:1rem; }
+  .openUnits button{ min-height:3.4rem; min-width:2.9rem; padding:.5rem .7rem; font-size:.98rem; }
+  .openCard .resultCard.empty{ padding:.85rem .9rem; }
+  .openCard .resultCard .suggestBig{ font-size:2.8rem; }
+  .openCta{ margin-top:.1rem; letter-spacing:-.01em; }
+  .openCta:disabled{ opacity:.55; }
+  .doctorToggle{ display:flex; align-items:center; gap:.7rem; width:100%; min-height:3.3rem; padding:.5rem .85rem; text-align:left;
+    border-radius:1.1rem; border:1.5px solid #fed7aa; background:linear-gradient(135deg,#fff7ed,#fffbeb); color:#0f172a; font:inherit; cursor:pointer; }
+  .doctorToggle.on{ border-color:#fdba74; background:linear-gradient(135deg,#ffedd5,#fff7ed); }
+  .doctorIcon{ font-size:1.35rem; flex:none; }
+  .doctorText{ display:flex; flex-direction:column; line-height:1.25; flex:1; min-width:0; }
+  .doctorText strong{ font-size:.95rem; white-space:nowrap; }
+  .doctorText span{ font-size:.8rem; color:#64748b; font-weight:600; }
+  .switchTrack{ flex:none; width:2.7rem; height:1.55rem; border-radius:999px; background:#cbd5e1; position:relative; transition:background .15s; }
+  .switchKnob{ position:absolute; top:.17rem; left:.17rem; width:1.2rem; height:1.2rem; border-radius:999px; background:#fff; box-shadow:0 .1rem .3rem rgba(15,23,42,.25); transition:transform .15s; }
+  .doctorToggle.on .switchTrack{ background:var(--accent); }
+  .doctorToggle.on .switchKnob{ transform:translateX(1.15rem); }
+  .doctorPanel{ display:flex; flex-direction:column; gap:.5rem; padding:.75rem; border-radius:1.1rem; border:1.5px dashed #fdba74; background:#fffbeb; }
+  .doctorPanel .goalHint{ margin:0; text-align:center; }
+  .doctorHint{ margin:0; }
+  .openCard .careNote{ font-size:.8rem; }
+  @media (max-width:374px){
+    .openChip .chipEmoji{ display:none; }
+    .openChip{ justify-content:center; text-align:center; }
+    .openChip.spanAll{ justify-content:center; }
+    .doctorIcon{ display:none; }
+  }
+  @media (max-width:360px){
+    .openChip{ font-size:.82rem; padding:.35rem .45rem .35rem .4rem; }
+    .weightRow.openWeight{ grid-template-columns:2.9rem 1fr 2.9rem auto; gap:.4rem; }
+    .openUnits button{ min-width:2.6rem; padding:.5rem .55rem; }
+  }
 </style>
 </head>
 <body>

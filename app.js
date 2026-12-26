@@ -56,6 +56,7 @@ const state = {
   quizAge: null, // "under65" | "65plus"
   quizActivity: null, // "everyday" | "training"
   quizDir: 0, // 1 forward, -1 back, 0 none
+  doctorOn: false, // opening screen: "My doctor gave me a target" toggle
 };
 
 function load() {
@@ -82,7 +83,8 @@ function load() {
       mealSlots: Math.min(6, Math.max(2, s.mealSlots || 3)),
       activeMeal: s.activeMeal || 0,
       plan: Array.isArray(s.plan) ? s.plan.map(x => ({id: x.id, servings: x.servings, meal: x.meal ?? 0})) : [],
-      screen: s.profileId ? ((s.weightKg || s.customTarget) ? "play" : (s.profileId === "custom" ? "custom" : "setup")) : "profile",
+      screen: s.profileId && (s.weightKg || s.customTarget) ? "play" : "profile",
+      doctorOn: typeof s.doctorOn === "boolean" ? s.doctorOn : (s.profileId === "custom" || s.targetMode === "custom"),
       tab: "add",
     });
   } catch (_) { /* ignore */ }
@@ -104,6 +106,7 @@ function save() {
       quizKidney: state.quizKidney,
       quizAge: state.quizAge,
       quizActivity: state.quizActivity,
+      doctorOn: state.doctorOn,
       foodSet: state.foodSet,
       mealSlots: state.mealSlots,
       activeMeal: state.activeMeal,
@@ -1045,7 +1048,7 @@ function mealSplitText() {
 }
 
 function goToSetupScreen() {
-  state.screen = state.profileId === "custom" ? "custom" : "setup";
+  state.screen = "profile";
   state.editGoal = false;
   render();
 }
@@ -1229,6 +1232,254 @@ function renderQuiz() {
 
 function renderProfile() { return renderQuiz(); }
 
+/* ---- Opening screen v0.3.13: one warm screen (profile chips + weight + live goal) ---- */
+const OPEN_PROFILES = [
+  { id: "general", emoji: "🌱", label: "General health" },
+  { id: "older", emoji: "🌿", label: "Older adult 65+" },
+  { id: "athlete", emoji: "🏃", label: "Active / athlete" },
+  { id: "ckd", emoji: "🫘", label: "CKD, not on dialysis" },
+  { id: "dialysis", emoji: "🩺", label: "On dialysis (HD or PD)" },
+];
+
+function openPickProfile(id) {
+  const p = CONTENT.profiles[id];
+  if (!p) return;
+  // A typed goal (doctor toggle, or a goal edited by tapping the number) stays in charge, as before.
+  const keepDoctor = state.targetMode === "custom" && (state.customTarget > 0 || state.customGPerKg > 0 || !!state.doctorOn);
+  state.profileId = p.id;
+  state.gPerKg = p.g_per_kg_default;
+  state.mealSlots = defaultMealSlots();
+  state.activeMeal = 0;
+  state.quizKidney = null;
+  if (keepDoctor) {
+    state.targetMode = "custom";
+  } else if (!state.doctorOn) {
+    state.targetMode = "suggested";
+    state.customTarget = null;
+    state.customInputMode = "g";
+  } else {
+    state.targetMode = "custom";
+  }
+  state.editGoal = false;
+  state.screen = "profile";
+  save();
+  render();
+}
+
+function openSetDoctor(on) {
+  state.doctorOn = !!on;
+  state.editGoal = false;
+  if (on) {
+    state.targetMode = "custom";
+    if (!state.profileId) state.profileId = "custom";
+    if (!state.mealSlots) state.mealSlots = 3;
+    if (state.customInputMode !== "gkg") state.customInputMode = "g";
+  } else {
+    state.customTarget = null;
+    state.customGPerKg = null;
+    state.customGPerKgInput = "";
+    state.customInputMode = "g";
+    if (state.profileId === "custom") state.profileId = null;
+    state.targetMode = "suggested";
+  }
+  save();
+  render();
+  if (on) {
+    const id = state.customInputMode === "gkg" ? "customGPerKgInput" : "customGoalInput";
+    const w = document.getElementById(id);
+    if (w) { try { w.focus({ preventScroll: true }); } catch (_) {} }
+  }
+}
+
+function openGoalInput() {
+  const gkg = state.customInputMode === "gkg";
+  return gkg
+    ? el("input", {
+        type: "number", id: "customGPerKgInput", min: "0.3", max: "3", step: "0.1", inputmode: "decimal",
+        value: state.customGPerKgInput, "aria-label": "Protein goal in grams per kilogram",
+        placeholder: "e.g. 1.2",
+        oninput: (e) => {
+          state.customGPerKgInput = e.target.value;
+          const v = parseFloat(String(e.target.value).replace(",", "."));
+          state.customGPerKg = isFinite(v) && v > 0 ? v : null;
+          state.targetMode = "custom";
+          syncCustomGrams();
+          save();
+          updateSetupLive();
+        }
+      })
+    : el("input", {
+        type: "number", id: "customGoalInput", min: String(GOAL_G_MIN), max: String(GOAL_G_MAX), step: "1", inputmode: "numeric",
+        value: state.customTarget != null && state.targetMode === "custom" ? state.customTarget : "",
+        "aria-label": "Daily protein goal in grams",
+        placeholder: "e.g. 80",
+        oninput: (e) => {
+          const v = parseFloat(e.target.value);
+          state.customTarget = isFinite(v) && v > 0 ? v : null;
+          state.customInputMode = "g";
+          state.targetMode = "custom";
+          save();
+          updateSetupLive();
+        }
+      });
+}
+
+function openResultCard() {
+  const card = resultCard();
+  // Friendlier empty states (display only)
+  const txt = card.querySelector(".resultEmptyText");
+  if (txt) {
+    const hasProfile = !!state.profileId && state.profileId !== "custom";
+    if (state.doctorOn) {
+      txt.textContent = state.customInputMode === "gkg" && !state.weightKg
+        ? "Add your weight and your doctor's number."
+        : "Type your doctor's number and your goal pops up here.";
+    } else if (!hasProfile) {
+      txt.textContent = "Pick who you are and add your weight.";
+    } else {
+      txt.textContent = "Add your weight and your goal pops up here.";
+    }
+    const emo = card.querySelector(".resultEmoji");
+    if (emo) emo.textContent = "✨";
+  }
+  return card;
+}
+
+function openDetails() {
+  const p = profile();
+  const isCustomProfile = !p || p.id === "custom";
+  const gkg = state.customInputMode === "gkg";
+  const blocks = [];
+  if (!isCustomProfile) {
+    blocks.push(el("div", { class: "howBlock" },
+      el("div", { class: "howHead", text: "The math" }),
+      el("div", { class: "howMath", id: "suggestBox", text: mathLine() }),
+      el("div", { class: "howSmall", id: "rateSourceLine", text: rateSourceLine(p) })
+    ));
+    const ra = rateAdjuster(p);
+    if (ra) blocks.push(ra);
+  } else if (state.doctorOn) {
+    blocks.push(el("div", { class: "howBlock" },
+      el("div", { class: "howHead", text: "Your number" }),
+      el("div", { class: "howMath", id: gkg ? "customMathLine" : null,
+        text: gkg ? (customMathLine() || "Enter a rate and your weight.") : (state.customTarget > 0 ? `You entered ${Math.round(state.customTarget)} g a day.` : "Enter a daily goal in grams.") }),
+      el("div", { class: "howSmall", text: "This is the number we'll plan around. Tap the goal anytime to edit." })
+    ));
+  }
+  blocks.push(mealsAdjuster());
+  return el("details", { class: "howDetails", id: "howDetails", open: state.showCustom ? true : null,
+    ontoggle: (e) => { state.showCustom = e.target.open; } },
+    el("summary", { id: "howSummary", text: "How we got this · adjust" }),
+    el("div", { class: "howBody" }, ...blocks)
+  );
+}
+
+function renderOpening() {
+  const p = profile();
+  const realProfile = !!p && p.id !== "custom";
+  const doctor = !!state.doctorOn;
+  if (doctor && state.profileId == null) state.profileId = "custom";
+  if (doctor) state.targetMode = "custom";
+  resultCard._shown = dailyTarget() > 0 && !customGoalError();
+
+  const { weightInput, step, unitBtn } = makeWeightControls(updateSetupLive);
+  const gkg = state.customInputMode === "gkg";
+  const err = customGoalError();
+  const customOn = state.targetMode === "custom" && state.customTarget > 0;
+
+  const chip = (o) => el("button", {
+    type: "button", id: `pick-${o.id}`,
+    class: "openChip tone-" + o.id + (state.profileId === o.id ? " picked" : "") + (o.id === "dialysis" && OPEN_PROFILES.length % 2 === 1 ? " spanAll" : ""),
+    "aria-pressed": state.profileId === o.id ? "true" : "false",
+    onclick: () => openPickProfile(o.id)
+  },
+    el("span", { class: "chipEmoji", "aria-hidden": "true", text: o.emoji }),
+    el("span", { class: "chipLabel", text: o.label }),
+  );
+  // last chip spans the row when the count is odd
+
+
+  const doctorPanel = doctor ? el("div", { class: "doctorPanel", id: "doctorPanel" },
+    modeToggle("customModeG", "customModeGkg"),
+    el("div", { class: "goalRow" }, openGoalInput(), el("span", { class: "goalUnit", text: gkg ? "g / kg" : "g / day" })),
+    el("p", { class: "howSmall goalHint", text: gkg ? "We'll multiply this by your weight." : "Grams of protein for the whole day." }),
+    el("div", { class: "goalError", id: "goalError", hidden: !err, text: err || "" }),
+    !realProfile ? el("p", { class: "howSmall doctorHint", text: "On dialysis or have CKD? Tap it above too, so each food also shows phosphorus, potassium, and sodium." }) : null
+  ) : null;
+
+  const showKidneyNote = realProfile && (p.id === "general" || p.id === "older" || p.id === "athlete");
+
+  return [el("div", { class: "card onboard openCard" + (resultCard._shown ? " hasReveal" : "") },
+    el("div", { class: "openHero" },
+      el("div", { class: "openPlate", "aria-hidden": "true", text: "🥗" }),
+      el("div", {},
+        el("h2", { class: "welcomeTitle", text: "Let's plan today's protein" }),
+        el("p", { class: "welcomeSub", text: "Two quick taps, and your daily goal appears." })
+      )
+    ),
+
+    el("div", { class: "openStep" },
+      el("span", { class: "openNum", "aria-hidden": "true", text: "1" }),
+      el("span", { text: "Which fits you?" })
+    ),
+    el("div", { class: "openChips", role: "group", "aria-label": "Which fits you?" }, ...OPEN_PROFILES.map(chip)),
+
+    doctorPanel,
+
+    el("div", { class: "openStep" },
+      el("span", { class: "openNum", "aria-hidden": "true", text: "2" }),
+      el("span", { text: "About how much do you weigh?" }),
+      el("span", { class: "openStepHint", text: "A rough number is fine" })
+    ),
+    el("div", { class: "weightRow openWeight" },
+      el("button", { type: "button", class: "stepBtn big", id: "weightMinus", "aria-label": "Decrease weight", onclick: () => step(-1), text: "−" }),
+      weightInput,
+      el("button", { type: "button", class: "stepBtn big", id: "weightPlus", "aria-label": "Increase weight", onclick: () => step(1), text: "+" }),
+      el("div", { class: "unitToggle openUnits", role: "group", "aria-label": "Weight unit" }, unitBtn("lb"), unitBtn("kg"))
+    ),
+
+    openResultCard(),
+
+    el("button", {
+      class: "btn btnPrimary btnBlock btnBig openCta", type: "button", id: "toPlanBtn",
+      disabled: !planReady(),
+      onclick: () => {
+        setWeightFromInput();
+        syncCustomGrams();
+        if (!planReady()) return;
+        if (!doctor) state.targetMode = state.customTarget ? "custom" : "suggested";
+        if (!state.profileId) state.profileId = "custom";
+        if (!state.mealSlots) state.mealSlots = realProfile ? defaultMealSlots() : 3;
+        state.editGoal = false;
+        state.screen = "play";
+        state.tab = "add";
+        state.filter = "for-you";
+        save();
+        render();
+      },
+      text: "Build today's plate →"
+    }),
+
+    el("button", {
+      type: "button", class: "doctorToggle" + (doctor ? " on" : ""), id: "doctorToggle",
+      role: "switch", "aria-checked": doctor ? "true" : "false",
+      onclick: () => openSetDoctor(!doctor)
+    },
+      el("span", { class: "doctorIcon", "aria-hidden": "true", text: "🩺" }),
+      el("span", { class: "doctorText" },
+        el("strong", { text: "My doctor gave me a target" }),
+        el("span", { text: doctor ? "Using your doctor's number" : "Optional" })
+      ),
+      el("span", { class: "switchTrack", "aria-hidden": "true" }, el("span", { class: "switchKnob" }))
+    ),
+
+    openDetails(),
+    showKidneyNote ? el("p", { class: "careNote kidneyNote", text: KIDNEY_CARE_NOTE }) : null,
+    el("p", { class: "careNote", text: "🔒 Stays on this device. " + CARE_NOTE })
+  )];
+}
+
+
 function prefersReducedMotion() {
   try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
   catch (_) { return false; }
@@ -1264,7 +1515,7 @@ function maybeCountUp() {
 function updateSetupLive() {
   syncCustomGrams();
   const res = document.getElementById("resultCard");
-  if (res) res.replaceWith(resultCard());
+  if (res) res.replaceWith(res.closest(".openCard") ? openResultCard() : resultCard());
   maybeCountUp();
   const math = document.getElementById("suggestBox");
   if (math) math.textContent = mathLine();
@@ -2022,10 +2273,7 @@ function render() {
       }) : null
     )
   );
-  const parts = state.screen === "profile" ? renderProfile()
-    : state.screen === "custom" ? renderCustom()
-    : state.screen === "setup" ? renderSetup()
-    : renderPlay();
+  const parts = state.screen === "play" ? renderPlay() : renderOpening();
   for (const part of parts) app.append(part);
   maybeCountUp();
   if (state.sheet === "share") app.append(renderShareSheet());
