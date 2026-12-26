@@ -58,7 +58,7 @@ const state = {
   quizDir: 0, // 1 forward, -1 back, 0 none
   doctorOn: false, // opening screen: "My doctor gave me a target" toggle
   browseCat: "all", // browse category pill
-  sortBy: "best", // best | protein | phos | potassium | sodium
+  sortBy: "best", // best | protein | sodium
   shopFoodId: null, // food shown in the quick-shop sheet
   lastAdded: null, // food id just added (brief highlight)
   gameMode: "hub", // hub | daily | duel | guess
@@ -275,20 +275,16 @@ function nextOpenMeal() {
 
 
 function totals() {
-  let protein = 0, phosphorus = 0, potassium = 0, sodium = 0;
+  let protein = 0, sodium = 0;
   for (const item of state.plan) {
     const f = foodById(item.id);
     if (!f) continue;
     const q = item.servings;
     protein += f.protein * q;
-    phosphorus += f.phosphorus * q;
-    potassium += f.potassium * q;
     sodium += f.sodium * q;
   }
   return {
     protein: Math.round(protein * 10) / 10,
-    phosphorus: Math.round(phosphorus),
-    potassium: Math.round(potassium),
     sodium: Math.round(sodium),
   };
 }
@@ -411,13 +407,12 @@ function profileScore(f) {
   const pid = state.profileId;
   const pro = Math.max(0.1, f.protein);
   if (pid === "ckd" || pid === "dialysis") {
-    const burden = 1 + f.phosphorus / 200 + f.potassium / 400 + f.sodium / 400;
+    // Dec 26 2026: Dr D - the app does not track potassium or phosphorus; ranking uses protein and sodium only.
+    const burden = 1 + (f.sodium || 0) / 400;
     let score = pro / burden;
     if (f.id === "egg-white" || f.id === "chicken-breast" || f.id === "cod" || f.id === "turkey-breast" || f.id === "greek-yogurt") score += 8;
     if (f.restaurant || f.cat === "restaurant") score -= 6;
     if (f.sodium >= 400) score -= 5;
-    if (f.potassium >= 400) score -= 3;
-    if (f.phosphorus >= 250 && f.protein < 15) score -= 2;
     if (pid === "dialysis" && pro >= 15) score += 2;
     return score;
   }
@@ -444,7 +439,8 @@ function healthyProteinBoost(f, role) {
   const set = state.foodSet;
   const id = f.id;
   const isYogurt = id === "greek-yogurt" || id === "greek-yogurt-lowfat" || id === "greek-yogurt-whole"
-    || id === "yogurt-lf" || id === "yogurt-whole" || id === "yogurt-skim" || id === "buttermilk";
+    || id === "yogurt-lf" || id === "yogurt-whole" || id === "yogurt-skim" || id === "buttermilk"
+    || id === "skyr-siggis-plain" || id === "skyr-siggis-vanilla";
   const isCottage = id === "cottage" || id === "cottage-1pct" || id === "cottage-nonfat"
     || id === "cottage-creamed" || id === "ricotta-skim" || id === "ricotta-whole";
   const isWholeProtein = [
@@ -580,8 +576,6 @@ function mineralsOn() { return !!profile()?.show_minerals; }
 const SORT_OPTIONS = [
   { id: "best", label: "Best for meal" },
   { id: "protein", label: "Most protein" },
-  { id: "phos", label: "Low phosphorus", mineral: true },
-  { id: "potassium", label: "Low potassium", mineral: true },
   { id: "sodium", label: "Low sodium", mineral: true },
 ];
 
@@ -614,9 +608,7 @@ function filteredFoods() {
   const sort = effectiveSort();
   const byName = (a, b) => a.name.localeCompare(b.name);
   if (sort === "protein") list.sort((a, b) => b.protein - a.protein || byName(a, b));
-  else if (sort === "phos") list.sort((a, b) => a.phosphorus - b.phosphorus || b.protein - a.protein);
-  else if (sort === "potassium") list.sort((a, b) => a.potassium - b.potassium || b.protein - a.protein);
-  else if (sort === "sodium") list.sort((a, b) => a.sodium - b.sodium || b.protein - a.protein);
+  else if (sort === "sodium") list.sort((a, b) => (a.sodium ?? Infinity) - (b.sodium ?? Infinity) || b.protein - a.protein);
   else list.sort((a, b) => relevanceScore(b, role) - relevanceScore(a, role) || byName(a, b));
   return list;
 }
@@ -874,7 +866,7 @@ function buildPlanText({ includeShop = true } = {}) {
       const prot = Math.round(f.protein * item.servings * 10) / 10;
       let row = `  • ${f.name} — ${item.servings}× ${f.serving} · ${prot}g protein`;
       if (showM) {
-        row += ` · P ${Math.round(f.phosphorus * item.servings)} / K ${Math.round(f.potassium * item.servings)} / Na ${Math.round(f.sodium * item.servings)} mg`;
+        if (f.sodium != null) row += ` · Na ${Math.round(f.sodium * item.servings)} mg`;
       }
       lines.push(row);
     }
@@ -882,7 +874,7 @@ function buildPlanText({ includeShop = true } = {}) {
   lines.push("");
   lines.push(`Day total: ${t.protein}g protein` + (target != null ? ` of ${target}g target` : ""));
   if (showM) {
-    lines.push(`Minerals: P ${t.phosphorus} mg · K ${t.potassium} mg · Na ${t.sodium} mg`);
+    lines.push(`Sodium: ${t.sodium} mg`);
   }
   if (includeShop) {
     lines.push("");
@@ -1158,7 +1150,7 @@ function renderQuickShopSheet() {
           el("div", { class: "name", text: f.name }),
           el("div", { class: "meta" }, "Search: ", el("b", { text: q })),
           el("div", { class: "meta", text: f.serving + " · " + f.protein + "g protein" }),
-          showM ? mineralChips(f.phosphorus, f.potassium, f.sodium, true) : null
+          showM ? mineralChips(f.sodium, true) : null
         )
       ),
       el("div", { class: "quickStores", id: "quickStores" },
@@ -1198,12 +1190,11 @@ function plateRing(pct, hit) {
   );
 }
 
-function mineralChips(p, k, na, compact) {
+/** Small sodium badge (CKD / dialysis only). Potassium and phosphorus are not tracked (Dr D, Dec 26 2026). */
+function mineralChips(na, compact) {
+  if (na == null) return null;
   return el("div", { class: "mChips" },
-    el("span", { class: "mChip", text: `P ${p}` }),
-    el("span", { class: "mChip", text: `K ${k}` }),
-    el("span", { class: "mChip", text: `Na ${na}` }),
-    compact ? null : el("span", { class: "mChipUnit", text: "mg" })
+    el("span", { class: "mChip", text: `Na ${na} mg` })
   );
 }
 
@@ -1300,7 +1291,7 @@ function progressHero() {
     ),
     mealChips(false),
     p && p.show_minerals ? el("div", { id: "mineralTotals", class: "mineralsCompact" },
-      mineralChips(tot.phosphorus, tot.potassium, tot.sodium, true)
+      el("span", { class: "mChip", id: "sodiumTotal", text: `Sodium today: ${tot.sodium} mg` })
     ) : null,
     state.flash ? el("div", { class: "toast", id: "toast", text: state.flash }) : null
   );
@@ -1693,7 +1684,7 @@ function renderOpening() {
     el("div", { class: "goalRow" }, openGoalInput(), el("span", { class: "goalUnit", text: gkg ? "g / kg" : "g / day" })),
     el("p", { class: "howSmall goalHint", text: gkg ? "We'll multiply this by your weight." : "Grams of protein for the whole day." }),
     el("div", { class: "goalError", id: "goalError", hidden: !err, text: err || "" }),
-    !realProfile ? el("p", { class: "howSmall doctorHint", text: "On dialysis or have CKD? Tap it above too, so each food also shows phosphorus, potassium, and sodium." }) : null
+    !realProfile ? el("p", { class: "howSmall doctorHint", text: "On dialysis or have CKD? Tap it above too, so your protein goal matches that profile." }) : null
   ) : null;
 
   const showKidneyNote = realProfile && (p.id === "general" || p.id === "older" || p.id === "athlete");
@@ -2330,7 +2321,7 @@ function foodCard(f, showM, mealDone) {
         el("span", { class: "protBadge", text: fmtG(f.protein) }),
         el("span", { class: "serving", text: f.serving })
       ),
-      showM ? mineralChips(f.phosphorus, f.potassium, f.sodium, true) : null
+      showM ? mineralChips(f.sodium, true) : null
     ),
     el("div", { class: "foodActions" },
       addBtn,
@@ -2528,11 +2519,7 @@ function renderPlateTab() {
           el("div", {},
             el("div", { class: "name", text: f.name }),
             el("div", { class: "meta", text: `${mealLabel(item.meal ?? 0)} · ${item.servings}× · ${Math.round(f.protein * item.servings * 10) / 10}g` }),
-            showM ? mineralChips(
-              Math.round(f.phosphorus * item.servings),
-              Math.round(f.potassium * item.servings),
-              Math.round(f.sodium * item.servings), true
-            ) : null
+            showM && f.sodium != null ? mineralChips(Math.round(f.sodium * item.servings), true) : null
           ),
           el("div", {},
             el("div", { class: "qty" },
@@ -2937,7 +2924,7 @@ function gameAddBtn(f) {
 }
 
 function gameMineralChips(f) {
-  return mineralsOn() ? mineralChips(f.phosphorus, f.potassium, f.sodium, true) : null;
+  return mineralsOn() ? mineralChips(f.sodium, true) : null;
 }
 
 function duelCards(aId, bId, pick, onPick, opts = {}) {

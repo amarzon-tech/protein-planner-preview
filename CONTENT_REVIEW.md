@@ -71,7 +71,7 @@
 - **Everyday US (`us`)**: groceries + common US restaurant items + branded shakes/bars.
 - **I'm a vegetarian (`veg`)**: no meat or fish; eggs and dairy included. Meaty restaurant items and gelatin bars excluded.
 - **Desi vegetarian (`desi`)**: lacto-vegetarian (dairy ok). No meat, fish, or eggs. Split moong dal is not a separate USDA cooked record — whole cooked moong is used.
-- Counts: us=217, veg=161, desi=124, total=235
+- Counts: us=228, veg=171, desi=132, total=246 (after Dec 26 additions; was us=217, veg=161, desi=124, total=235)
 
 ## Meal pattern suggestion (NEEDS VERIFICATION)
 
@@ -93,7 +93,7 @@
 
 ## Food cards
 
-Total foods: **235**
+Total foods: **246** (235 before the Dec 26 additions)
 
 | ID | Sets | Meals | Food | Serving | g | Protein g | P mg | K mg | Na mg | Source | Flags |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -332,6 +332,17 @@ Total foods: **235**
 | powder-orgain-plant | us,desi,veg | snack | 🥤 Orgain plant-based protein & greens powder, vanilla bean | 2 scoops (49 g) | 49 | 21.0 | 250 | 200 | 320 | BRAND 2338335 | See nv; NEEDS VERIFICATION |
 | bar-quest-mixed-berry | us,desi,veg | snack,breakfast | 🍫 Quest protein bar, mixed berry bliss | 1 bar (60 g) | 60 | 20.0 | 60 | 40 | 210 | BRAND 2669757 | See nv; NEEDS VERIFICATION |
 | bar-built-banana | us | snack,breakfast | 🍫 Built Bar puff, banana cream pie | 1 bar (40 g) | 40 | 17.0 | 35 | 150 | 80 | BRAND 2272146 | See nv; NEEDS VERIFICATION |
+| powder-ascent-vanilla | us,veg | snack | 🥤 Ascent whey protein powder, vanilla bean | 1 scoop (31 g) | 31 | 25.0 | not listed | 160 | 40 | BRAND 2608632 | See nv; NEEDS VERIFICATION |
+| powder-on-gold-vanilla | us,veg | snack | 🥤 Optimum Nutrition Gold Standard 100% Whey powder, vanilla ice cream | 1 scoop (31 g) | 31 | 24.0 | not listed | 150 | 105 | BRAND 2508555 | See nv; NEEDS VERIFICATION |
+| bar-barebells-caramel-cashew | us | snack,breakfast | 🍫 Barebells protein bar, caramel cashew | 1 bar (55 g) | 55 | 20.0 | not listed | None | 50 | BRAND 2663833 | See nv; NEEDS VERIFICATION |
+| skyr-siggis-plain | us,desi,veg | breakfast,lunch,snack | 🥛 Siggi's Icelandic skyr, plain nonfat | 1 container (150 g) | 150 | 16.0 | not listed | 190 | 55 | BRAND 2744861 | See nv; NEEDS VERIFICATION |
+| skyr-siggis-vanilla | us,desi,veg | breakfast,lunch,snack | 🥛 Siggi's Icelandic skyr, vanilla nonfat | 1 container (150 g) | 150 | 15.0 | not listed | None | 55 | BRAND 2756761 | See nv; NEEDS VERIFICATION |
+| seitan-sweet-earth | us,desi,veg | lunch,dinner | 🌾 Seitan slices, traditional (Sweet Earth) | 3 oz (85 g) | 85 | 22.0 | not listed | 100 | 340 | BRAND 2658596 | See nv; NEEDS VERIFICATION |
+| powder-pea-now | us,desi,veg | snack | 🥤 NOW pea protein powder | 1 scoop (33 g) | 33 | 24.0 | not listed | 85 | 320 | BRAND 2586352 | See nv; NEEDS VERIFICATION |
+| bar-aloha-cookie-dough | us,desi,veg | snack,breakfast | 🍫 ALOHA organic protein bar, chocolate chip cookie dough | 1 bar (56 g) | 56 | 14.0 | not listed | 110 | 105 | BRAND 2652715 | See nv; NEEDS VERIFICATION |
+| bar-iqbar-choc-sea-salt | us,desi,veg | snack,breakfast | 🍫 IQBAR, chocolate sea salt | 1 bar (45 g) | 45 | 12.0 | not listed | 140 | 140 | BRAND 2663640 | See nv; NEEDS VERIFICATION |
+| bar-larabar-protein-pb-choc | us,desi,veg | snack,breakfast | 🍫 Larabar Protein, peanut butter chocolate | 1 bar (45 g) | 45 | 12.0 | not listed | 200 | 180 | BRAND 2772242 | See nv; NEEDS VERIFICATION |
+| bar-gomacro-oatmeal-choc | us,desi,veg | snack,breakfast | 🍫 GoMacro MacroBar, oatmeal chocolate chip | 1 bar (65 g) | 65 | 12.0 | not listed | 155 | 60 | BRAND 2664498 | See nv; NEEDS VERIFICATION |
 
 ## Per-card source text and notes
 
@@ -2145,6 +2156,94 @@ Total foods: **235**
 - Meal roles (editorial): snack, breakfast
 - NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). Bar formulations change — NEEDS VERIFICATION. Contains collagen peptides and gelatin — not vegetarian.
 
+### 🥤 Ascent whey protein powder, vanilla bean (`powder-ascent-vanilla`)
+- USDA description: VANILLA BEAN FLAVORED WHEY PROTEIN POWDER BLEND, VANILLA BEAN
+- Release: Branded Foods (Oct 2026 release)
+- Per 100 g: protein 80.65 g; P not listed; K 510.0 mg; Na 129.0 mg
+- Card source line: USDA FoodData Central, Branded Foods (ASCENT), FDC 2608632: VANILLA BEAN FLAVORED WHEY PROTEIN POWDER BLEND, VANILLA BEAN; 80.65 g protein / P not listed / 510 mg K / 129 mg Na per 100 g; serving label serving 31 GRM
+- Meal roles (editorial): snack
+- NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). USDA lists no phosphorus for this product; potassium is listed. Dry powder.
+
+### 🥤 Optimum Nutrition Gold Standard 100% Whey powder, vanilla ice cream (`powder-on-gold-vanilla`)
+- USDA description: GOLD STANDARD 100% WHEY PROTEIN 24 G POWDER DRINK MIX, VANILLA ICE CREAM, VANILLA ICE CREAM
+- Release: Branded Foods (Oct 2026 release)
+- Per 100 g: protein 77.42 g; P not listed; K 484.0 mg; Na 339.0 mg
+- Card source line: USDA FoodData Central, Branded Foods (OPTIMUM NUTRITION), FDC 2508555: GOLD STANDARD 100% WHEY PROTEIN 24 G POWDER DRINK MIX, VANILLA ICE CR…; 77.42 g protein / P not listed / 484 mg K / 339 mg Na per 100 g; serving label serving 31 GRM
+- Meal roles (editorial): snack
+- NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). USDA lists no phosphorus for this product; potassium is listed. Dry powder.
+
+### 🍫 Barebells protein bar, caramel cashew (`bar-barebells-caramel-cashew`)
+- USDA description: CARAMEL-CASHEW PROTEIN BAR, CARAMEL-CASHEW
+- Release: Branded Foods (Oct 2026 release)
+- Per 100 g: protein 36.36 g; P not listed; K not listed; Na 95.0 mg
+- Card source line: USDA FoodData Central, Branded Foods (BAREBELLS), FDC 2663833: CARAMEL-CASHEW PROTEIN BAR, CARAMEL-CASHEW; 36.36 g protein / P not listed / K not listed / 95 mg Na per 100 g; serving label serving 55 GRM
+- Meal roles (editorial): snack, breakfast
+- NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). USDA lists no phosphorus or potassium for this product. Contains collagen — not vegetarian.
+
+### 🥛 Siggi's Icelandic skyr, plain nonfat (`skyr-siggis-plain`)
+- USDA description: siggis Icelandic Skyr Nonfat Yogurt, Plain, 5.3 oz
+- Release: Branded Foods (Oct 2026 release)
+- Per 100 g: protein 10.67 g; P not listed; K 125.0 mg; Na 37.0 mg
+- Card source line: USDA FoodData Central, Branded Foods (siggi's), FDC 2744861: siggis Icelandic Skyr Nonfat Yogurt, Plain, 5.3 oz; 10.67 g protein / P not listed / 125 mg K / 37 mg Na per 100 g; serving label serving 150 GRM
+- Meal roles (editorial): breakfast, lunch, snack
+- NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). USDA lists no phosphorus for this product; potassium is listed.
+
+### 🥛 Siggi's Icelandic skyr, vanilla nonfat (`skyr-siggis-vanilla`)
+- USDA description: Siggi's 0% Milkfat Strained Non- Fat Vanilla Yogurt
+- Release: Branded Foods (Oct 2026 release)
+- Per 100 g: protein 10.0 g; P not listed; K not listed; Na 36.6667 mg
+- Card source line: USDA FoodData Central, Branded Foods (Siggi's), FDC 2756761: Siggi's 0% Milkfat Strained Non- Fat Vanilla Yogurt; 10 g protein / P not listed / K not listed / 36.6667 mg Na per 100 g; serving label serving 150 g
+- Meal roles (editorial): breakfast, lunch, snack
+- NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). USDA lists no phosphorus or potassium for this product.
+
+### 🌾 Seitan slices, traditional (Sweet Earth) (`seitan-sweet-earth`)
+- USDA description: TRADITIONAL SEITAN SLICES, TRADITIONAL
+- Release: Branded Foods (Oct 2026 release)
+- Per 100 g: protein 25.88 g; P not listed; K 118.0 mg; Na 400.0 mg
+- Card source line: USDA FoodData Central, Branded Foods (SWEET EARTH), FDC 2658596: TRADITIONAL SEITAN SLICES, TRADITIONAL; 25.88 g protein / P not listed / 118 mg K / 400 mg Na per 100 g; serving label serving 85 GRM
+- Meal roles (editorial): lunch, dinner
+- NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). USDA lists no phosphorus for this product; potassium is listed. Prepared, ready to eat. Contains wheat and soy.
+
+### 🥤 NOW pea protein powder (`powder-pea-now`)
+- USDA description: PEA PROTEIN 24 G PROTEIN POWDER
+- Release: Branded Foods (Oct 2026 release)
+- Per 100 g: protein 72.73 g; P not listed; K 252.0 mg; Na 970.0 mg
+- Card source line: USDA FoodData Central, Branded Foods (NOW), FDC 2586352: PEA PROTEIN 24 G PROTEIN POWDER; 72.73 g protein / P not listed / 252 mg K / 970 mg Na per 100 g; serving label serving 33 GRM
+- Meal roles (editorial): snack
+- NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). USDA lists no phosphorus for this product; potassium is listed. Dry powder. Label sodium is high.
+
+### 🍫 ALOHA organic protein bar, chocolate chip cookie dough (`bar-aloha-cookie-dough`)
+- USDA description: CHOCOLATE CHIP COOKIE DOUGH ORGANIC PROTEIN BARS, CHOCOLATE CHIP COOKIE DOUGH
+- Release: Branded Foods (Oct 2026 release)
+- Per 100 g: protein 25.0 g; P not listed; K 198.0 mg; Na 188.0 mg
+- Card source line: USDA FoodData Central, Branded Foods (ALOHA), FDC 2652715: CHOCOLATE CHIP COOKIE DOUGH ORGANIC PROTEIN BARS, CHOCOLATE CHIP COOK…; 25 g protein / P not listed / 198 mg K / 188 mg Na per 100 g; serving label serving 56 GRM
+- Meal roles (editorial): snack, breakfast
+- NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). USDA lists no phosphorus for this product; potassium is listed.
+
+### 🍫 IQBAR, chocolate sea salt (`bar-iqbar-choc-sea-salt`)
+- USDA description: CHOCOLATE SEA SALT BAR, CHOCOLATE SEA SALT
+- Release: Branded Foods (Oct 2026 release)
+- Per 100 g: protein 26.67 g; P not listed; K 311.0 mg; Na 311.0 mg
+- Card source line: USDA FoodData Central, Branded Foods (IQBAR), FDC 2663640: CHOCOLATE SEA SALT BAR, CHOCOLATE SEA SALT; 26.67 g protein / P not listed / 311 mg K / 311 mg Na per 100 g; serving label serving 45 GRM
+- Meal roles (editorial): snack, breakfast
+- NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). USDA lists no phosphorus for this product; potassium is listed.
+
+### 🍫 Larabar Protein, peanut butter chocolate (`bar-larabar-protein-pb-choc`)
+- USDA description: Larabar Protein Peanut Butter Chocolate Bars 5 Count
+- Release: Branded Foods (Oct 2026 release)
+- Per 100 g: protein 26.67 g; P not listed; K 444.0 mg; Na 400.0 mg
+- Card source line: USDA FoodData Central, Branded Foods (Larabar), FDC 2772242: Larabar Protein Peanut Butter Chocolate Bars 5 Count; 26.67 g protein / P not listed / 444 mg K / 400 mg Na per 100 g; serving label serving 45 GRM
+- Meal roles (editorial): snack, breakfast
+- NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). USDA lists no phosphorus for this product; potassium is listed.
+
+### 🍫 GoMacro MacroBar, oatmeal chocolate chip (`bar-gomacro-oatmeal-choc`)
+- USDA description: OATMEAL CHOCOLATE CHIP MACROBAR, OATMEAL CHOCOLATE CHIP
+- Release: Branded Foods (Oct 2026 release)
+- Per 100 g: protein 18.46 g; P not listed; K 237.0 mg; Na 92.0 mg
+- Card source line: USDA FoodData Central, Branded Foods (GOMACRO), FDC 2664498: OATMEAL CHOCOLATE CHIP MACROBAR, OATMEAL CHOCOLATE CHIP; 18.46 g protein / P not listed / 237 mg K / 92 mg Na per 100 g; serving label serving 65 GRM
+- Meal roles (editorial): snack, breakfast
+- NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). USDA lists no phosphorus for this product; potassium is listed.
+
 ## Sign-off
 
 - [ ] Clinical g/kg rates accepted or corrected
@@ -2420,3 +2519,45 @@ Kept off Desi vegetarian: all eggs; RXBAR and Perfect Bar (egg whites); Premier 
 - **Meal-role tags** for all new foods are editorial. Please confirm.
 - **Desi tab expansion** of existing dairy, legumes, nuts, seeds, grains, vegetables, and fruit: please confirm these belong on Desi vegetarian.
 
+
+## Dec 26 2026: potassium & phosphorus tracking removed; previously skipped staples added — NEEDS DR D SIGN-OFF
+
+**Decision (Dr D, Dec 26 2026):** "We are not keeping a track of k and phos in the app." Protein Planner no longer tracks or shows potassium or phosphorus anywhere:
+
+- Food cards, quick-shop sheet, Plate tab, and Play reveals (Daily Challenge, Higher or Lower, Guess the Protein) no longer show P or K chips.
+- The progress card totals and the shared/copied plan text no longer include P or K.
+- "Low phosphorus" and "Low potassium" were removed from the sort menu. The menu is now: Best for meal, Most protein, and (CKD / dialysis only) Low sodium.
+- The opening-screen doctor-target hint no longer says CKD/dialysis foods show phosphorus, potassium, and sodium. It now reads: "On dialysis or have CKD? Tap it above too, so your protein goal matches that profile."
+- "Best for meal" ranking on CKD / dialysis used to weigh P and K. It now uses protein and sodium only, so the order of top picks on those profiles can differ from before.
+- **Sodium kept, small:** on CKD / dialysis only, each food shows a tiny "Na … mg" badge and the progress card shows "Sodium today: … mg". General / older / athlete profiles show no mineral badges. Say if you want sodium removed too.
+- CKD and Dialysis protein-target profiles, their g/kg rates, and the kidney care note ("If you have kidney disease, follow the goal from your care team.") are unchanged. Protein math is unchanged.
+- The P and K numbers already stored for existing foods stay in `content.js` for reference only; the app does not display or use them. For the new foods below, P (and sometimes K) is `null` because USDA does not list it. Nothing was invented.
+
+### Foods added (USDA FoodData Central, Branded Foods, Oct 2026 release)
+
+All were skipped earlier only because USDA lists no phosphorus. Each has a verified USDA protein value and label serving.
+
+| id | Food | USDA FDC ID | Dataset | Serving | Protein (g) | Sodium (mg) | P | K (mg) | Sets |
+|---|---|---:|---|---|---:|---:|---|---:|---|
+| powder-ascent-vanilla | Ascent whey protein powder, vanilla bean | 2608632 | Branded (ASCENT), 2023-07-13 | 1 scoop (31 g) | 25.0 | 40 | not listed | 160 | us, veg |
+| powder-on-gold-vanilla | Optimum Nutrition Gold Standard 100% Whey powder, vanilla ice cream | 2508555 | Branded (OPTIMUM NUTRITION), 2023-03-16 | 1 scoop (31 g) | 24.0 | 105 | not listed | 150 | us, veg |
+| bar-barebells-caramel-cashew | Barebells protein bar, caramel cashew | 2663833 | Branded (BAREBELLS), 2023-11-16 | 1 bar (55 g) | 20.0 | 50 | not listed | not listed | us |
+| skyr-siggis-plain | Siggi's Icelandic skyr, plain nonfat | 2744861 | Branded (siggi's), 2025-11-20 | 1 container (150 g) | 16.0 | 55 | not listed | 190 | us, veg, desi |
+| skyr-siggis-vanilla | Siggi's Icelandic skyr, vanilla nonfat | 2756761 | Branded (Siggi's), 2026-04-23 | 1 container (150 g) | 15.0 | 55 | not listed | not listed | us, veg, desi |
+| seitan-sweet-earth | Seitan slices, traditional (Sweet Earth) | 2658596 | Branded (SWEET EARTH), 2023-10-26 | 3 oz (85 g) | 22.0 | 340 | not listed | 100 | us, veg, desi |
+| powder-pea-now | NOW pea protein powder | 2586352 | Branded (NOW), 2023-06-29 | 1 scoop (33 g) | 24.0 | 320 | not listed | 85 | us, veg, desi |
+| bar-aloha-cookie-dough | ALOHA organic protein bar, chocolate chip cookie dough | 2652715 | Branded (ALOHA), 2023-10-26 | 1 bar (56 g) | 14.0 | 105 | not listed | 110 | us, veg, desi |
+| bar-iqbar-choc-sea-salt | IQBAR, chocolate sea salt | 2663640 | Branded (IQBAR), 2023-11-16 | 1 bar (45 g) | 12.0 | 140 | not listed | 140 | us, veg, desi |
+| bar-larabar-protein-pb-choc | Larabar Protein, peanut butter chocolate | 2772242 | Branded (Larabar), 2026-07-23 | 1 bar (45 g) | 12.0 | 180 | not listed | 200 | us, veg, desi |
+| bar-gomacro-oatmeal-choc | GoMacro MacroBar, oatmeal chocolate chip | 2664498 | Branded (GOMACRO), 2023-11-16 | 1 bar (65 g) | 12.0 | 60 | not listed | 155 | us, veg, desi |
+
+Notes:
+- **Ascent**: newest USDA Vanilla Bean record (FDC 2608632). The older Vanilla Bean record FDC 1383893 (2021) has the same 80.65 g protein / 129 mg Na per 100 g.
+- **Barebells**: contains collagen, so it is on Everyday US only (same rule as Built Bar).
+- **Whey powders (Ascent, ON)**: dairy, placed like the existing whey powders (Everyday US + Vegetarian, not Desi). Dry powders are snack-tagged and kept out of Play rounds. The ON card name includes "powder" so the existing Play rule excludes it.
+- **Seitan**: prepared, ready-to-eat slices; 340 mg sodium per 3 oz. Contains wheat and soy.
+- **NOW pea protein powder**: 320 mg sodium per scoop (label 970 mg / 100 g).
+- **Soya chunks / Nutrela**: still no branded soya-chunk record in USDA FoodData Central. The existing FNDDS *Textured vegetable protein, dry* card (`tvp-dry`, FDC 2707451) remains the stand-in.
+- Meal-role tags are editorial. Please confirm.
+- Counts now: Everyday US **228**, Vegetarian **171**, Desi vegetarian **132**, total **246** (was 217 / 161 / 124 / 235).
+- `DRAFT = true` stays on. Nothing merged to `main`.
