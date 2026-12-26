@@ -85,7 +85,7 @@ function load() {
       quizKidney: s.quizKidney || null,
       quizAge: s.quizAge || null,
       quizActivity: s.quizActivity || null,
-      foodSet: ["us","veg","desi"].includes(s.foodSet) ? s.foodSet : "us",
+      foodSet: ["us","veg","desi","desinv"].includes(s.foodSet) ? s.foodSet : "us",
       mealSlots: Math.min(6, Math.max(2, s.mealSlots || 3)),
       activeMeal: s.activeMeal || 0,
       plan: Array.isArray(s.plan) ? s.plan.map(x => ({id: x.id, servings: x.servings, meal: x.meal ?? 0})) : [],
@@ -341,12 +341,55 @@ function addFood(id) {
   if (existing) existing.servings += 1;
   else state.plan.push({ id, servings: 1, meal: state.activeMeal });
   markAdded(id);
+  queueProteinPop(id);
   save();
   if (dayComplete()) flash(DAY_DONE[Math.floor(Math.random() * DAY_DONE.length)]);
   else if (!mealBefore && mealComplete(state.activeMeal)) flash(MEAL_DONE[Math.floor(Math.random() * MEAL_DONE.length)]);
   else flash(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
   checkPlannerAchievements(achBefore);
   render();
+}
+
+/** Floating "+Xg" that rises from the tapped food after it is added (visual only; uses the food's own USDA protein). */
+let pendingPop = null;
+let lastPointer = null;
+document.addEventListener("pointerdown", (e) => { lastPointer = { x: e.clientX, y: e.clientY, t: Date.now() }; }, { passive: true, capture: true });
+function queueProteinPop(id) {
+  const f = foodById(id);
+  if (!f || prefersReducedMotion()) return;
+  pendingPop = { text: "+" + fmtG(f.protein), at: lastPointer && Date.now() - lastPointer.t < 1500 ? lastPointer : null };
+}
+function showProteinPop() {
+  if (!pendingPop) return;
+  const pop = pendingPop; pendingPop = null;
+  const node = el("div", { class: "proteinPop", "aria-hidden": "true", text: pop.text });
+  const x = pop.at ? pop.at.x : window.innerWidth / 2;
+  const y = pop.at ? pop.at.y : window.innerHeight * 0.6;
+  node.style.left = Math.max(36, Math.min(window.innerWidth - 36, x)) + "px";
+  node.style.top = Math.max(60, y - 10) + "px";
+  document.body.append(node);
+  setTimeout(() => node.remove(), 1000);
+}
+
+/** Animate the progress ring / compact bar from the previous value to the new one after a re-render. */
+let lastRing = null; // { dash, c, pct }
+function animateProgress() {
+  const ring = document.querySelector(".plateFill");
+  if (!ring) { lastRing = null; return; }
+  const parts = String(ring.style.strokeDasharray || "").split(/\s+/).map(parseFloat);
+  if (parts.length < 2 || !Number.isFinite(parts[0])) return;
+  const cur = { dash: parts[0], c: parts[1] };
+  const prev = lastRing;
+  lastRing = cur;
+  if (!prev || prefersReducedMotion() || Math.abs(prev.dash - cur.dash) < 0.5) return;
+  ring.style.transition = "none";
+  ring.style.strokeDasharray = prev.dash + " " + cur.c;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    ring.style.transition = "";
+    ring.style.strokeDasharray = cur.dash + " " + cur.c;
+  }));
+  const wrap = ring.closest(".plateWrap");
+  if (wrap && cur.dash > prev.dash) { wrap.classList.add("bump"); setTimeout(() => wrap.classList.remove("bump"), 450); }
 }
 
 function changeServings(id, delta) {
@@ -436,8 +479,9 @@ function profileScore(f) {
     if (pid === "dialysis" && pro >= 15) score += 2;
     return score;
   }
-  if (state.foodSet === "desi") {
+  if (state.foodSet === "desi" || state.foodSet === "desinv") {
     let score = pro;
+    if (state.foodSet === "desinv" && (f.cat === "egg" || f.cat === "fish" || /^chicken|curry$|biryani|kabob|goat|lamb/.test(f.id))) score += 6;
     if (["moong", "lentils", "chickpeas", "kidney-beans", "toor", "lobia", "urad", "paneer", "palak-paneer", "dal", "sambar", "split-peas", "greek-yogurt", "tofu-firm", "tofu-extra-firm", "peanuts", "idli", "dosa-plain", "paratha", "buttermilk", "yogurt-skim"].includes(f.id)) score += 10;
     if (f.cat === "plant" || f.cat === "dairy") score += 4;
     if (f.id.startsWith("shake-")) score += 3;
@@ -456,7 +500,7 @@ function profileScore(f) {
 /** Editorial boosts so eggs / yogurt / quinoa / whole-food proteins lead over shakes & bars.
  *  No new nutrient inventing. Desi never boosts eggs. */
 function healthyProteinBoost(f, role) {
-  const set = state.foodSet;
+  const set = state.foodSet === "desinv" ? "desi-nonveg" : state.foodSet; // Desi non-veg keeps egg boosts (only "desi" is egg-free)
   const id = f.id;
   const isYogurt = id === "greek-yogurt" || id === "greek-yogurt-lowfat" || id === "greek-yogurt-whole"
     || id === "yogurt-lf" || id === "yogurt-whole" || id === "yogurt-skim" || id === "buttermilk"
@@ -1395,9 +1439,9 @@ function mineralChips(na, compact) {
 
 
 function setSwitch() {
-  const order = ["us", "veg", "desi"];
+  const order = ["us", "veg", "desi", "desinv"];
   const sets = CONTENT.foodSets || {};
-  const labels = { us: "Everyday US", veg: "Vegetarian", desi: "Desi veg" };
+  const labels = { us: "Everyday US", veg: "Vegetarian", desi: "Desi veg", desinv: "Desi non-veg" };
   const counts = {};
   for (const f of CONTENT.foods) for (const sid of (f.sets || ["us"])) counts[sid] = (counts[sid] || 0) + 1;
   const cur = sets[state.foodSet];
@@ -2823,7 +2867,7 @@ function renderMoreTab() {
 
 /* ---------- 🎮 Play: protein games, streaks & badges (draft). Reads USDA values only; never changes them. ---------- */
 const PLAY_KEY = "protein-planner-play-v1";
-const PLAY_SET_LABELS = { us: "Everyday US", veg: "Vegetarian", desi: "Desi veg" };
+const PLAY_SET_LABELS = { us: "Everyday US", veg: "Vegetarian", desi: "Desi veg", desinv: "Desi non-veg" };
 const GUESS_BUCKETS = [
   { id: 0, label: "Under 8g" },
   { id: 1, label: "8–15g" },
@@ -3255,6 +3299,23 @@ function streakPills(streak, best) {
   );
 }
 
+/** Combo / momentum meter: fills with the current streak (5 steps), glows when hot, marks a new personal best. */
+function comboMeter(streak, best, isNewBest) {
+  const steps = 5;
+  const filled = Math.min(steps, streak);
+  const hot = streak >= 3;
+  return el("div", { class: "comboMeter" + (hot ? " hot" : "") + (streak === 0 ? " cold" : ""), id: "comboMeter",
+      role: "img", "aria-label": "Streak " + streak + ", best " + best },
+    el("div", { class: "comboTop" },
+      el("span", { class: "comboLabel" }, hot ? "🔥 Combo ×" + streak : streak > 0 ? "🔥 Streak " + streak : "🔥 Start a streak"),
+      el("span", { class: "comboBest" + (isNewBest ? " newBest" : ""), id: "comboBest" }, isNewBest ? "⭐ New best! " + best : "⭐ Best " + best)
+    ),
+    el("div", { class: "comboTrack", "aria-hidden": "true" },
+      ...Array.from({ length: steps }, (_, i) => el("i", { class: "comboSeg" + (i < filled ? " on" : "") + (i === filled - 1 ? " lead" : "") }))
+    )
+  );
+}
+
 function gameTopBar(title) {
   return el("div", { class: "gameTop" },
     el("button", { type: "button", class: "gameBack", id: "gameBackBtn",
@@ -3269,7 +3330,7 @@ function playSetSwitcher() {
   return el("div", { class: "playSets", id: "playSets", role: "tablist", "aria-label": "Food list for games" },
     el("span", { class: "playSetsLabel", text: "Playing with" }),
     el("div", { class: "playSetBtns" },
-      ...["us", "veg", "desi"].filter((id) => sets[id]).map((id) => el("button", {
+      ...["us", "veg", "desi", "desinv"].filter((id) => sets[id]).map((id) => el("button", {
         type: "button", role: "tab", id: "play-set-" + id,
         "aria-selected": state.foodSet === id ? "true" : "false",
         class: "playSetBtn" + (state.foodSet === id ? " on" : ""),
@@ -3373,8 +3434,14 @@ function dailyResultCard(run) {
         } }, "Share score")
     ),
     el("pre", { class: "sharePreview dailySharePreview", id: "dailySharePreview", text }),
-    el("button", { type: "button", class: "btn btnGhost btnBlock", id: "dailyBackHubBtn",
-      onclick: () => { state.gameMode = "hub"; state.dailyReveal = null; render(); } }, "Back to Play")
+    el("div", { class: "shareActions two" },
+        el("button", { type: "button", class: "btn btnPrimary btnBlock", id: "dailyNextChallengeBtn",
+          onclick: () => openGameMode("duel") }, "⚔️ Play Higher or Lower"),
+        el("button", { type: "button", class: "btn btnGhost btnBlock", id: "dailyGuessChallengeBtn",
+          onclick: () => openGameMode("guess") }, "🎯 Guess the Protein")
+      ),
+      el("button", { type: "button", class: "btn btnGhost btnBlock", id: "dailyBackHubBtn",
+        onclick: () => { state.gameMode = "hub"; state.dailyReveal = null; render(); } }, "Back to Play")
   );
 }
 
@@ -3450,11 +3517,11 @@ function renderDuel() {
     card.append(reactionLine(d.correct, play.duelStreak, "duel"));
     card.append(gameTip([foodById(d.a), foodById(d.b)]));
     card.append(el("div", { class: "gameNextBar" }, el("button", { type: "button", class: "btn btnPrimary btnBlock", id: "duelNextBtn",
-      onclick: () => { newDuelRound(); render(); }, text: "Next duel →" })));
+      onclick: () => { newDuelRound(); render(); }, text: "Next challenge →" })));
   }
   return el("div", { class: "gameScreen", id: "duelScreen" },
     gameTopBar("Higher or Lower"),
-    streakPills(play.duelStreak, play.duelBest),
+    comboMeter(play.duelStreak, play.duelBest, !!d.pick && d.correct && play.duelStreak >= 2 && play.duelStreak === play.duelBest),
     card
   );
 }
@@ -3477,11 +3544,11 @@ function renderGuess() {
     card.append(reactionLine(g.correct, play.guessStreak, "guess"));
     card.append(gameTip([f]));
     card.append(el("div", { class: "gameNextBar" }, el("button", { type: "button", class: "btn btnPrimary btnBlock", id: "guessNextBtn",
-      onclick: () => { newGuessRound(); render(); }, text: "Next food →" })));
+      onclick: () => { newGuessRound(); render(); }, text: "Next challenge →" })));
   }
   return el("div", { class: "gameScreen", id: "guessScreen" },
     gameTopBar("Guess the Protein"),
-    streakPills(play.guessStreak, play.guessBest),
+    comboMeter(play.guessStreak, play.guessBest, g.pick != null && g.correct && play.guessStreak >= 2 && play.guessStreak === play.guessBest),
     card
   );
 }
@@ -3562,6 +3629,11 @@ function render() {
   const parts = state.screen === "play" ? renderPlay() : renderOpening();
   for (const part of parts) app.append(part);
   maybeCountUp();
+  animateProgress();
+  showProteinPop();
+  if (!sameView && !prefersReducedMotion()) {
+    app.classList.remove("viewIn"); void app.offsetWidth; app.classList.add("viewIn");
+  }
   if (state.screen === "play") syncPlannerBadgesQuiet();
   if (state.celebrate) {
     const old = document.getElementById("confettiLayer");

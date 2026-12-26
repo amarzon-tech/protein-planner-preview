@@ -1027,6 +1027,88 @@
   @media (max-width: 340px){ .openUnits button{ min-width:44px; padding-left:.4rem; padding-right:.4rem; } }
   .badge.locked{ opacity:1; background:#f1f5f9; }
   .badge.locked .badgeName{ color:#334155; }
+
+  /* ===== v0.3.19: Desi non-veg (4 diet options) + smoothness polish ===== */
+  /* 4 diet options: balanced 2×2 grid on phones */
+  .setBlock .setSwitch{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem; }
+  .setBlock .setBtn{ flex-direction:row; flex-wrap:wrap; gap:.1rem .4rem; min-height:48px; padding:.4rem .5rem; }
+  .setBlock .setBtn .setEmoji{ font-size:1.15rem; }
+  .setBlock .setBtn .setName{ font-size:.9rem; white-space:nowrap; }
+  .setBlock .setBtn .setCount{ font-size:.82rem; color:#475569; background:#e2e8f0; border-radius:999px; padding:.02rem .42rem; }
+  .setBlock .setBtn.on .setCount{ color:#fff; background:rgba(255,255,255,.22); }
+  .setBlockNote{ font-size:.82rem; color:#475569; }
+  .setBlockHead{ flex-wrap:wrap; align-items:baseline; row-gap:.1rem; }
+  .setBlockLabel{ flex:none; white-space:nowrap; }
+  .setBlockNote{ flex:1 1 12rem; min-width:0; }
+  .playSetBtns{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem; }
+  .playSetBtn{ font-size:.86rem; padding:.4rem .4rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .playSetsLabel{ font-size:.82rem; }
+  @media (min-width: 600px){
+    .setBlock .setSwitch{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .playSetBtns{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  }
+
+  /* Springy press feedback */
+  button, .suggestCardBtn, .modeCard, .duelCard, .guessBtn, .foodItem{ -webkit-tap-highlight-color:transparent; }
+  button{ transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, background .15s ease, border-color .15s ease, color .15s ease; }
+  button:active:not(:disabled){ transform:scale(.955); transition-duration:.06s; }
+  .suggestCardBtn:active, .modeCard:active, .duelCard:active:not(.revealed), .guessBtn:active:not(:disabled){ transform:scale(.965); }
+  .addBtn:active:not(:disabled){ transform:scale(.88); }
+
+  /* View transitions between tabs / screens */
+  @keyframes viewIn{ from{ opacity:.35; transform:translateY(8px) } to{ opacity:1; transform:none } }
+  #app.viewIn > :not(header):not(.draftBanner){ animation:viewIn .26s cubic-bezier(.22,1,.36,1) both; }
+
+  /* Progress ring bump when protein goes up */
+  @keyframes ringBump{ 0%{ transform:scale(1) } 45%{ transform:scale(1.07) } 100%{ transform:scale(1) } }
+  .plateWrap.bump{ animation:ringBump .45s cubic-bezier(.34,1.56,.64,1); }
+  .plateWrap.hit .plateFill{ filter:drop-shadow(0 0 4px rgba(20,184,166,.55)); }
+
+  /* Floating +Xg */
+  @keyframes proteinFloat{ 0%{ opacity:0; transform:translate(-50%,0) scale(.7) } 18%{ opacity:1; transform:translate(-50%,-10px) scale(1.12) } 35%{ transform:translate(-50%,-18px) scale(1) } 100%{ opacity:0; transform:translate(-50%,-64px) scale(.95) } }
+  .proteinPop{ position:fixed; z-index:90; pointer-events:none; transform:translate(-50%,0);
+    background:linear-gradient(135deg,#0f766e,#14b8a6); color:#fff; font-weight:900; font-size:1rem;
+    padding:.28rem .7rem; border-radius:999px; box-shadow:0 .35rem 1rem rgba(15,118,110,.35);
+    animation:proteinFloat .95s cubic-bezier(.22,1,.36,1) forwards; }
+
+  /* Card hierarchy + crisp protein pills + count badge */
+  .foodItem{ border-radius:1.05rem; }
+  .foodItem.added{ border-color:#99f6e4; background:linear-gradient(180deg,#ffffff,#f0fdfa); }
+  .protBadge{ border-radius:999px; padding:.08rem .5rem; background:#ccfbf1; color:#115e59; letter-spacing:-.01em; box-shadow:inset 0 0 0 1px rgba(15,118,110,.12); }
+  .addBtn .addCount{ font-size:.74rem; min-width:1.25rem; height:1.25rem; padding:0 .25rem; border-radius:999px; display:inline-flex; align-items:center; justify-content:center;
+    box-shadow:0 0 0 2px #fff; animation:popIn .25s cubic-bezier(.34,1.56,.64,1); }
+  .browseList .addBtn.inPlan{ background:linear-gradient(135deg,#0f766e,#0d9488); }
+
+  /* Combo meter */
+  .comboMeter{ background:rgba(255,255,255,.92); border-radius:1rem; padding:.5rem .7rem .55rem; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:.35rem; }
+  .comboTop{ display:flex; justify-content:space-between; align-items:center; gap:.5rem; font-size:.86rem; font-weight:800; color:#334155; }
+  .comboMeter.hot .comboLabel{ color:#c2410c; }
+  .comboBest{ color:#475569; font-weight:800; }
+  .comboBest.newBest{ color:#b45309; animation:popIn .35s cubic-bezier(.34,1.56,.64,1); }
+  .comboTrack{ display:grid; grid-template-columns:repeat(5,1fr); gap:.25rem; }
+  .comboSeg{ height:.42rem; border-radius:999px; background:#e2e8f0; transition:background .25s ease, transform .25s ease; }
+  .comboSeg.on{ background:linear-gradient(90deg,#f59e0b,#f97316); }
+  .comboMeter.hot .comboSeg.on{ background:linear-gradient(90deg,#f97316,#ef4444); }
+  @keyframes comboLead{ 0%{ transform:scaleY(1) } 50%{ transform:scaleY(1.7) } 100%{ transform:scaleY(1) } }
+  .comboSeg.lead{ animation:comboLead .4s ease; }
+
+  /* Snappier game cards + reveal */
+  @keyframes gameCardIn{ from{ opacity:0; transform:translateX(18px) scale(.985) } to{ opacity:1; transform:none } }
+  .gameCard{ animation:gameCardIn .24s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes revealPop{ 0%{ transform:scale(.6); opacity:0 } 70%{ transform:scale(1.12) } 100%{ transform:scale(1); opacity:1 } }
+  .duelCard.revealed .duelProt, .guessReveal b{ animation:revealPop .32s cubic-bezier(.34,1.56,.64,1) both; }
+  @keyframes winnerPulse{ 0%{ box-shadow:0 0 0 0 rgba(34,197,94,.45) } 100%{ box-shadow:0 0 0 10px rgba(34,197,94,0) } }
+  .duelCard.winner{ animation:winnerPulse .7s ease-out; }
+  .guessBtn.correct{ animation:winnerPulse .7s ease-out; }
+  @keyframes shakeX{ 0%,100%{ transform:none } 25%{ transform:translateX(-4px) } 75%{ transform:translateX(4px) } }
+  .duelCard.picked.loser, .guessBtn.wrong{ animation:shakeX .3s ease; }
+
+  @media (prefers-reduced-motion: reduce){
+    button, .proteinPop, .plateWrap.bump, #app.viewIn > *, .gameCard, .comboSeg.lead, .comboBest.newBest,
+    .duelCard.revealed .duelProt, .guessReveal b, .duelCard.winner, .guessBtn.correct, .duelCard.picked.loser, .guessBtn.wrong,
+    .addBtn .addCount{ animation:none !important; transition:none !important; }
+    .proteinPop{ display:none; }
+  }
 </style>
 </head>
 <body>

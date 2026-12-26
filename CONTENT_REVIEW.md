@@ -71,7 +71,8 @@
 - **Everyday US (`us`)**: groceries + common US restaurant items + branded shakes/bars.
 - **I'm a vegetarian (`veg`)**: no meat or fish; eggs and dairy included. Meaty restaurant items and gelatin bars excluded.
 - **Desi vegetarian (`desi`)**: lacto-vegetarian (dairy ok). No meat, fish, or eggs. Split moong dal is not a separate USDA cooked record — whole cooked moong is used.
-- Counts: us=228, veg=171, desi=132, total=246 (after Dec 26 additions; was us=217, veg=161, desi=124, total=235)
+- **Desi non-veg (`desinv`)**: added Dec 26 2026 at Dr D's request. All Desi vegetarian staples, plus eggs, chicken, fish & seafood (including shrimp), lamb/goat, whey / milk-based shakes and powders, and 10 new USDA Desi non-veg dishes. Beef, pork, turkey, duck and US fast-food items are not included (editorial choice — NEEDS VERIFICATION).
+- Counts: us=228, veg=172, desi=132, desinv=210, total=256 (Desi non-veg update; Vegetarian went 171 → 172 because the new vegetable omelet is an egg dish)
 
 ## Meal pattern suggestion (NEEDS VERIFICATION)
 
@@ -93,73 +94,73 @@
 
 ## Food cards
 
-Total foods: **246** (235 before the Dec 26 additions)
+Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 additions)
 
 | ID | Sets | Meals | Food | Serving | g | Protein g | P mg | K mg | Na mg | Source | Flags |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---|---|
-| chicken-breast | us | lunch,dinner | 🍗 Chicken breast, roasted | 3 oz cooked (≈½ breast) | 85 | 26.4 | 195 | 220 | 65 | SR 171477 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| chicken-thigh | us | lunch,dinner | 🍗 Chicken thigh, roasted, meat only | 3 oz cooked | 85 | 21.0 | 195 | 230 | 90 | SR 172388 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| chicken-breast | us,desinv | lunch,dinner | 🍗 Chicken breast, roasted | 3 oz cooked (≈½ breast) | 85 | 26.4 | 195 | 220 | 65 | SR 171477 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| chicken-thigh | us,desinv | lunch,dinner | 🍗 Chicken thigh, roasted, meat only | 3 oz cooked | 85 | 21.0 | 195 | 230 | 90 | SR 172388 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | turkey-breast | us | lunch,dinner | 🦃 Turkey breast, roasted | 3 oz cooked | 85 | 25.6 | 195 | 210 | 85 | SR 171496 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | ground-beef-90 | us | lunch,dinner | 🥩 Ground beef 90% lean, broiled | 3 oz cooked patty | 85 | 22.2 | 170 | 285 | 60 | SR 174031 | NEEDS VERIFICATION |
 | sirloin | us | dinner | 🥩 Top sirloin steak, broiled, lean | 3 oz cooked | 85 | 25.7 | 200 | 325 | 55 | SR 168635 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | pork-loin | us | dinner | 🐷 Pork loin chop, lean, broiled | 3 oz cooked | 85 | 22.7 | 195 | 305 | 50 | SR 168240 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | pork-tenderloin | us | dinner | 🐷 Pork tenderloin, roasted, lean | 3 oz cooked | 85 | 22.2 | 225 | 360 | 50 | SR 168250 | NEEDS VERIFICATION |
 | ham-deli | us | breakfast,lunch | 🥓 Deli ham, sliced (96% fat free) | 2 oz (56 g) | 56 | 9.4 | 140 | 260 | 530 | SR 173863 | CHOSEN SERVING; See nv; See note; NEEDS VERIFICATION |
-| salmon | us | lunch,dinner | 🐟 Atlantic salmon, farmed, cooked | 3 oz cooked | 85 | 18.8 | 215 | 325 | 50 | SR 175168 | NEEDS VERIFICATION |
-| cod | us | dinner | 🐟 Atlantic cod, cooked | 3 oz cooked | 85 | 19.4 | 115 | 205 | 65 | SR 171956 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| tuna-canned | us | lunch,dinner,snack | 🐟 Canned light tuna in water, drained | 3 oz drained | 85 | 16.5 | 120 | 150 | 210 | SR 173709 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| shrimp | us | lunch,dinner | 🦐 Shrimp, cooked | 3 oz cooked | 85 | 20.4 | 200 | 220 | 95 | SR 175180 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| tilapia | us | dinner | 🐟 Tilapia, cooked, dry heat | 1 fillet (87 g) | 87 | 22.8 | 175 | 330 | 50 | SR 175177 | NEEDS VERIFICATION |
-| catfish | us | dinner | 🐟 Catfish, farmed, cooked, dry heat | 3 oz cooked | 85 | 15.7 | 210 | 310 | 100 | SR 175166 | NEEDS VERIFICATION |
-| trout | us | dinner | 🐟 Rainbow trout, farmed, cooked, dry heat | 3 oz cooked | 85 | 20.2 | 230 | 380 | 50 | SR 173718 | NEEDS VERIFICATION |
-| tuna-fresh | us | dinner | 🐟 Yellowfin tuna, fresh, cooked, dry heat | 3 oz cooked | 85 | 24.8 | 285 | 450 | 45 | SR 172006 | NEEDS VERIFICATION |
-| sardines-oil | us | lunch,dinner | 🐟 Sardines, Atlantic, canned in oil, drained | 1 can drained (~3.2 oz / 92 g) | 92 | 22.7 | 450 | 365 | 280 | SR 175139 | NEEDS VERIFICATION |
-| pollock | us | dinner | 🐟 Alaska pollock, cooked | 3 oz cooked | 85 | 16.5 | 175 | 310 | 140 | SR 173726 | NEEDS VERIFICATION |
-| halibut | us | dinner | 🐟 Halibut, Atlantic & Pacific, cooked, dry heat | 3 oz cooked | 85 | 19.2 | 245 | 450 | 70 | SR 174201 | NEEDS VERIFICATION |
-| mahi | us | dinner | 🐟 Mahi-mahi, cooked, dry heat | 3 oz cooked | 85 | 20.2 | 155 | 455 | 95 | SR 171992 | NEEDS VERIFICATION |
-| egg | us,veg | breakfast,lunch | 🥚 Hard-boiled egg | 1 large | 50 | 6.3 | 85 | 65 | 60 | SR 173424 | NEEDS VERIFICATION |
-| egg-white | us,veg | breakfast,lunch,snack | 🥚 Egg white, raw | 3 large whites (≈99 g) | 99 | 10.8 | 15 | 160 | 165 | SR 172183 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| greek-yogurt | us,desi,veg | breakfast,lunch,snack | 🥛 Greek yogurt, plain, nonfat | 1 container (170 g) | 170 | 17.3 | 230 | 240 | 60 | SR 170894 | NEEDS VERIFICATION |
-| greek-yogurt-lowfat | us,desi,veg | breakfast,lunch,snack | 🥛 Greek yogurt, plain, lowfat | 1 container (200 g) | 200 | 19.9 | 275 | 280 | 70 | SR 170903 | NEEDS VERIFICATION |
-| greek-yogurt-whole | us,desi,veg | breakfast,lunch,snack | 🥛 Greek yogurt, plain, whole milk | ¾ cup (170 g) | 170 | 15.3 | 230 | 240 | 60 | SR 171304 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| yogurt-lf | us,desi,veg | breakfast,lunch,snack | 🥛 Yogurt (dahi-style), plain, low fat | 1 cup (245 g) | 245 | 12.9 | 355 | 575 | 170 | SR 170886 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| yogurt-whole | us,desi,veg | breakfast,lunch,snack | 🥛 Yogurt (dahi), plain, whole milk | 1 cup (245 g) | 245 | 8.5 | 235 | 380 | 115 | SR 171284 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| cottage | us,veg,desi | breakfast,lunch,snack | 🧀 Cottage cheese, 2% milkfat | ½ cup (113 g) | 113 | 11.8 | 170 | 140 | 350 | SR 172182 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| cottage-1pct | us,veg,desi | breakfast,lunch,snack | 🧀 Cottage cheese, 1% milkfat | ½ cup (113 g) | 113 | 14.0 | 150 | 95 | 460 | SR 173417 | NEEDS VERIFICATION |
-| cheddar | us,veg,desi | lunch,snack | 🧀 Cheddar cheese | 1 oz (28 g) | 28 | 6.8 | 130 | 20 | 180 | SR 170899 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| mozzarella | us,veg,desi | lunch,snack | 🧀 Mozzarella, part-skim | 1 oz (28 g) | 28 | 6.8 | 130 | 25 | 175 | SR 170847 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| milk-2pct | us,desi,veg | breakfast,snack | 🥛 Milk, 2% reduced fat | 1 cup (244 g) | 244 | 8.1 | 225 | 340 | 115 | SR 171267 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| buttermilk | us,desi,veg | breakfast,lunch,snack | 🥛 Buttermilk (chaas-style), cultured, reduced fat | 1 cup (245 g) | 245 | 10.0 | 200 | 440 | 255 | SR 167697 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| paneer | desi,veg | lunch,dinner | 🧀 Paneer | 3 oz (85 g) | 85 | 13.5 | 415 | 620 | 155 | FNDDS 2705740 | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| tofu-firm | us,desi,veg | lunch,dinner | 🧈 Firm tofu (calcium-set) | ¼ cup (63 g) | 63 | 10.9 | 120 | 150 | 10 | SR 172475 | NEEDS VERIFICATION |
-| tempeh | us,veg,desi | lunch,dinner | 🫘 Tempeh | 3 oz (85 g) | 85 | 17.2 | 225 | 350 | 10 | SR 174272 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| edamame | us,veg,desi | lunch,snack | 🫛 Edamame, prepared from frozen | ½ cup (78 g) | 78 | 9.3 | 130 | 340 | 0 | SR 168411 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| black-beans | us,veg,desi | lunch,dinner | 🫘 Black beans, boiled, no salt | ½ cup (86 g) | 86 | 7.6 | 120 | 305 | 0 | SR 173735 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| lentils | us,desi,veg | lunch,dinner | 🥣 Lentils (masoor), boiled, no salt | ½ cup (99 g) | 99 | 8.9 | 180 | 365 | 0 | SR 172421 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| chickpeas | us,desi,veg | lunch,dinner | 🫘 Chickpeas (chana), boiled, no salt | ½ cup (82 g) | 82 | 7.3 | 140 | 240 | 5 | SR 173757 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| kidney-beans | us,desi,veg | lunch,dinner | 🫘 Kidney beans (rajma), boiled, no salt | ½ cup (89 g) | 89 | 7.7 | 125 | 360 | 0 | SR 173740 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| moong | us,desi,veg | breakfast,lunch,dinner | 🫘 Moong (mung beans), boiled, no salt | ½ cup (101 g) | 101 | 7.1 | 100 | 270 | 0 | SR 174257 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| moong-sprouts | desi,veg | breakfast,lunch,snack | 🌱 Moong sprouts, boiled, no salt | 1 cup (124 g) | 124 | 2.5 | 35 | 125 | 10 | SR 169137 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| toor | desi,veg | lunch,dinner | 🥣 Toor / arhar (pigeon peas), boiled, no salt | ½ cup (84 g) | 84 | 5.7 | 100 | 325 | 0 | SR 172437 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| lobia | desi,veg | lunch,dinner | 🫘 Lobia (black-eyed peas), boiled, no salt | ½ cup (86 g) | 86 | 6.6 | 135 | 240 | 0 | SR 173759 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| urad | desi,veg | lunch,dinner | 🥣 Urad (mungo beans), boiled, no salt | ½ cup (90 g) | 90 | 6.8 | 140 | 210 | 5 | SR 172427 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| peanut-butter | us,desi,veg | breakfast,snack | 🥜 Peanut butter, smooth, no salt | 2 tbsp (32 g) | 32 | 7.1 | 105 | 180 | 5 | SR 172470 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| peanuts | us,desi,veg | snack | 🥜 Peanuts, dry-roasted, no salt | 1 oz (28 g) | 28 | 6.8 | 100 | 180 | 0 | SR 173806 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| almonds | us,veg,desi | snack | 🌰 Almonds | 1 oz (28 g) | 28 | 5.9 | 135 | 205 | 0 | SR 170567 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| quinoa | us,veg,desi | lunch,dinner | 🍚 Quinoa, cooked | 1 cup (185 g) | 185 | 8.1 | 280 | 320 | 15 | SR 168917 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| soymilk | us,desi,veg | breakfast,snack | 🥛 Soymilk, original, unfortified | 1 cup (243 g) | 243 | 7.9 | 125 | 285 | 125 | SR 172446 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| soy-isolate | desi,veg | lunch,dinner,snack | 🥤 Soy protein isolate (dry) | 1 oz (28 g) | 28 | 24.7 | 215 | 25 | 280 | SR 174276 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| oats | us,veg,desi | breakfast | 🥣 Oatmeal, cooked in water, no salt | 1 cup (234 g) | 234 | 5.9 | 180 | 165 | 10 | SR 173905 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| ww-bread | us,veg,desi | breakfast,lunch | 🍞 Whole-wheat bread | 1 slice (28 g) | 28 | 3.5 | 60 | 70 | 125 | SR 172688 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| rice | us,desi,veg | lunch,dinner | 🍚 White rice, cooked | 1 cup (158 g) | 158 | 4.3 | 70 | 55 | 0 | SR 168878 | NEEDS VERIFICATION |
-| potato | us,veg,desi | lunch,dinner | 🥔 Potato, boiled in skin, flesh only | 1 medium (167 g) | 167 | 3.1 | 75 | 635 | 5 | SR 170438 | CHOSEN SERVING; See nv; See note; NEEDS VERIFICATION |
-| broccoli | us,veg,desi | lunch,dinner | 🥦 Broccoli, boiled, no salt | ½ cup (78 g) | 78 | 1.9 | 50 | 230 | 30 | SR 169967 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| spinach | us,desi,veg | lunch,dinner | 🥬 Spinach, boiled, no salt | ½ cup (90 g) | 90 | 2.7 | 50 | 420 | 65 | SR 168463 | CHOSEN SERVING; See nv; See note; NEEDS VERIFICATION |
-| avocado | us,veg,desi | breakfast,lunch | 🥑 Avocado | ½ fruit (68 g) | 68 | 1.4 | 35 | 330 | 0 | SR 171705 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| banana | us,veg,desi | breakfast,snack | 🍌 Banana | 1 medium (118 g) | 118 | 1.3 | 25 | 420 | 0 | SR 173944 | See note; NEEDS VERIFICATION |
-| apple | us,veg,desi | snack | 🍎 Apple, with skin | 1 medium (182 g) | 182 | 0.5 | 20 | 195 | 0 | SR 171688 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| idli | desi,veg | breakfast | 🍚 Idli (USDA recipe) | 2 idli (76 g) | 76 | 4.8 | 50 | 175 | 190 | FNDDS 2708346 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| dosa-plain | desi,veg | breakfast | 🥞 Plain dosa (USDA recipe) | 1 medium (80 g) | 80 | 4.6 | 60 | 85 | 245 | FNDDS 2708347 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| salmon | us,desinv | lunch,dinner | 🐟 Atlantic salmon, farmed, cooked | 3 oz cooked | 85 | 18.8 | 215 | 325 | 50 | SR 175168 | NEEDS VERIFICATION |
+| cod | us,desinv | dinner | 🐟 Atlantic cod, cooked | 3 oz cooked | 85 | 19.4 | 115 | 205 | 65 | SR 171956 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| tuna-canned | us,desinv | lunch,dinner,snack | 🐟 Canned light tuna in water, drained | 3 oz drained | 85 | 16.5 | 120 | 150 | 210 | SR 173709 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| shrimp | us,desinv | lunch,dinner | 🦐 Shrimp, cooked | 3 oz cooked | 85 | 20.4 | 200 | 220 | 95 | SR 175180 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| tilapia | us,desinv | dinner | 🐟 Tilapia, cooked, dry heat | 1 fillet (87 g) | 87 | 22.8 | 175 | 330 | 50 | SR 175177 | NEEDS VERIFICATION |
+| catfish | us,desinv | dinner | 🐟 Catfish, farmed, cooked, dry heat | 3 oz cooked | 85 | 15.7 | 210 | 310 | 100 | SR 175166 | NEEDS VERIFICATION |
+| trout | us,desinv | dinner | 🐟 Rainbow trout, farmed, cooked, dry heat | 3 oz cooked | 85 | 20.2 | 230 | 380 | 50 | SR 173718 | NEEDS VERIFICATION |
+| tuna-fresh | us,desinv | dinner | 🐟 Yellowfin tuna, fresh, cooked, dry heat | 3 oz cooked | 85 | 24.8 | 285 | 450 | 45 | SR 172006 | NEEDS VERIFICATION |
+| sardines-oil | us,desinv | lunch,dinner | 🐟 Sardines, Atlantic, canned in oil, drained | 1 can drained (~3.2 oz / 92 g) | 92 | 22.7 | 450 | 365 | 280 | SR 175139 | NEEDS VERIFICATION |
+| pollock | us,desinv | dinner | 🐟 Alaska pollock, cooked | 3 oz cooked | 85 | 16.5 | 175 | 310 | 140 | SR 173726 | NEEDS VERIFICATION |
+| halibut | us,desinv | dinner | 🐟 Halibut, Atlantic & Pacific, cooked, dry heat | 3 oz cooked | 85 | 19.2 | 245 | 450 | 70 | SR 174201 | NEEDS VERIFICATION |
+| mahi | us,desinv | dinner | 🐟 Mahi-mahi, cooked, dry heat | 3 oz cooked | 85 | 20.2 | 155 | 455 | 95 | SR 171992 | NEEDS VERIFICATION |
+| egg | us,veg,desinv | breakfast,lunch | 🥚 Hard-boiled egg | 1 large | 50 | 6.3 | 85 | 65 | 60 | SR 173424 | NEEDS VERIFICATION |
+| egg-white | us,veg,desinv | breakfast,lunch,snack | 🥚 Egg white, raw | 3 large whites (≈99 g) | 99 | 10.8 | 15 | 160 | 165 | SR 172183 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| greek-yogurt | us,desi,veg,desinv | breakfast,lunch,snack | 🥛 Greek yogurt, plain, nonfat | 1 container (170 g) | 170 | 17.3 | 230 | 240 | 60 | SR 170894 | NEEDS VERIFICATION |
+| greek-yogurt-lowfat | us,desi,veg,desinv | breakfast,lunch,snack | 🥛 Greek yogurt, plain, lowfat | 1 container (200 g) | 200 | 19.9 | 275 | 280 | 70 | SR 170903 | NEEDS VERIFICATION |
+| greek-yogurt-whole | us,desi,veg,desinv | breakfast,lunch,snack | 🥛 Greek yogurt, plain, whole milk | ¾ cup (170 g) | 170 | 15.3 | 230 | 240 | 60 | SR 171304 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| yogurt-lf | us,desi,veg,desinv | breakfast,lunch,snack | 🥛 Yogurt (dahi-style), plain, low fat | 1 cup (245 g) | 245 | 12.9 | 355 | 575 | 170 | SR 170886 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| yogurt-whole | us,desi,veg,desinv | breakfast,lunch,snack | 🥛 Yogurt (dahi), plain, whole milk | 1 cup (245 g) | 245 | 8.5 | 235 | 380 | 115 | SR 171284 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| cottage | us,veg,desi,desinv | breakfast,lunch,snack | 🧀 Cottage cheese, 2% milkfat | ½ cup (113 g) | 113 | 11.8 | 170 | 140 | 350 | SR 172182 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| cottage-1pct | us,veg,desi,desinv | breakfast,lunch,snack | 🧀 Cottage cheese, 1% milkfat | ½ cup (113 g) | 113 | 14.0 | 150 | 95 | 460 | SR 173417 | NEEDS VERIFICATION |
+| cheddar | us,veg,desi,desinv | lunch,snack | 🧀 Cheddar cheese | 1 oz (28 g) | 28 | 6.8 | 130 | 20 | 180 | SR 170899 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| mozzarella | us,veg,desi,desinv | lunch,snack | 🧀 Mozzarella, part-skim | 1 oz (28 g) | 28 | 6.8 | 130 | 25 | 175 | SR 170847 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| milk-2pct | us,desi,veg,desinv | breakfast,snack | 🥛 Milk, 2% reduced fat | 1 cup (244 g) | 244 | 8.1 | 225 | 340 | 115 | SR 171267 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| buttermilk | us,desi,veg,desinv | breakfast,lunch,snack | 🥛 Buttermilk (chaas-style), cultured, reduced fat | 1 cup (245 g) | 245 | 10.0 | 200 | 440 | 255 | SR 167697 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| paneer | desi,veg,desinv | lunch,dinner | 🧀 Paneer | 3 oz (85 g) | 85 | 13.5 | 415 | 620 | 155 | FNDDS 2705740 | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| tofu-firm | us,desi,veg,desinv | lunch,dinner | 🧈 Firm tofu (calcium-set) | ¼ cup (63 g) | 63 | 10.9 | 120 | 150 | 10 | SR 172475 | NEEDS VERIFICATION |
+| tempeh | us,veg,desi,desinv | lunch,dinner | 🫘 Tempeh | 3 oz (85 g) | 85 | 17.2 | 225 | 350 | 10 | SR 174272 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| edamame | us,veg,desi,desinv | lunch,snack | 🫛 Edamame, prepared from frozen | ½ cup (78 g) | 78 | 9.3 | 130 | 340 | 0 | SR 168411 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| black-beans | us,veg,desi,desinv | lunch,dinner | 🫘 Black beans, boiled, no salt | ½ cup (86 g) | 86 | 7.6 | 120 | 305 | 0 | SR 173735 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| lentils | us,desi,veg,desinv | lunch,dinner | 🥣 Lentils (masoor), boiled, no salt | ½ cup (99 g) | 99 | 8.9 | 180 | 365 | 0 | SR 172421 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| chickpeas | us,desi,veg,desinv | lunch,dinner | 🫘 Chickpeas (chana), boiled, no salt | ½ cup (82 g) | 82 | 7.3 | 140 | 240 | 5 | SR 173757 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| kidney-beans | us,desi,veg,desinv | lunch,dinner | 🫘 Kidney beans (rajma), boiled, no salt | ½ cup (89 g) | 89 | 7.7 | 125 | 360 | 0 | SR 173740 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| moong | us,desi,veg,desinv | breakfast,lunch,dinner | 🫘 Moong (mung beans), boiled, no salt | ½ cup (101 g) | 101 | 7.1 | 100 | 270 | 0 | SR 174257 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| moong-sprouts | desi,veg,desinv | breakfast,lunch,snack | 🌱 Moong sprouts, boiled, no salt | 1 cup (124 g) | 124 | 2.5 | 35 | 125 | 10 | SR 169137 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| toor | desi,veg,desinv | lunch,dinner | 🥣 Toor / arhar (pigeon peas), boiled, no salt | ½ cup (84 g) | 84 | 5.7 | 100 | 325 | 0 | SR 172437 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| lobia | desi,veg,desinv | lunch,dinner | 🫘 Lobia (black-eyed peas), boiled, no salt | ½ cup (86 g) | 86 | 6.6 | 135 | 240 | 0 | SR 173759 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| urad | desi,veg,desinv | lunch,dinner | 🥣 Urad (mungo beans), boiled, no salt | ½ cup (90 g) | 90 | 6.8 | 140 | 210 | 5 | SR 172427 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| peanut-butter | us,desi,veg,desinv | breakfast,snack | 🥜 Peanut butter, smooth, no salt | 2 tbsp (32 g) | 32 | 7.1 | 105 | 180 | 5 | SR 172470 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| peanuts | us,desi,veg,desinv | snack | 🥜 Peanuts, dry-roasted, no salt | 1 oz (28 g) | 28 | 6.8 | 100 | 180 | 0 | SR 173806 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| almonds | us,veg,desi,desinv | snack | 🌰 Almonds | 1 oz (28 g) | 28 | 5.9 | 135 | 205 | 0 | SR 170567 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| quinoa | us,veg,desi,desinv | lunch,dinner | 🍚 Quinoa, cooked | 1 cup (185 g) | 185 | 8.1 | 280 | 320 | 15 | SR 168917 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| soymilk | us,desi,veg,desinv | breakfast,snack | 🥛 Soymilk, original, unfortified | 1 cup (243 g) | 243 | 7.9 | 125 | 285 | 125 | SR 172446 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| soy-isolate | desi,veg,desinv | lunch,dinner,snack | 🥤 Soy protein isolate (dry) | 1 oz (28 g) | 28 | 24.7 | 215 | 25 | 280 | SR 174276 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| oats | us,veg,desi,desinv | breakfast | 🥣 Oatmeal, cooked in water, no salt | 1 cup (234 g) | 234 | 5.9 | 180 | 165 | 10 | SR 173905 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| ww-bread | us,veg,desi,desinv | breakfast,lunch | 🍞 Whole-wheat bread | 1 slice (28 g) | 28 | 3.5 | 60 | 70 | 125 | SR 172688 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| rice | us,desi,veg,desinv | lunch,dinner | 🍚 White rice, cooked | 1 cup (158 g) | 158 | 4.3 | 70 | 55 | 0 | SR 168878 | NEEDS VERIFICATION |
+| potato | us,veg,desi,desinv | lunch,dinner | 🥔 Potato, boiled in skin, flesh only | 1 medium (167 g) | 167 | 3.1 | 75 | 635 | 5 | SR 170438 | CHOSEN SERVING; See nv; See note; NEEDS VERIFICATION |
+| broccoli | us,veg,desi,desinv | lunch,dinner | 🥦 Broccoli, boiled, no salt | ½ cup (78 g) | 78 | 1.9 | 50 | 230 | 30 | SR 169967 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| spinach | us,desi,veg,desinv | lunch,dinner | 🥬 Spinach, boiled, no salt | ½ cup (90 g) | 90 | 2.7 | 50 | 420 | 65 | SR 168463 | CHOSEN SERVING; See nv; See note; NEEDS VERIFICATION |
+| avocado | us,veg,desi,desinv | breakfast,lunch | 🥑 Avocado | ½ fruit (68 g) | 68 | 1.4 | 35 | 330 | 0 | SR 171705 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| banana | us,veg,desi,desinv | breakfast,snack | 🍌 Banana | 1 medium (118 g) | 118 | 1.3 | 25 | 420 | 0 | SR 173944 | See note; NEEDS VERIFICATION |
+| apple | us,veg,desi,desinv | snack | 🍎 Apple, with skin | 1 medium (182 g) | 182 | 0.5 | 20 | 195 | 0 | SR 171688 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| idli | desi,veg,desinv | breakfast | 🍚 Idli (USDA recipe) | 2 idli (76 g) | 76 | 4.8 | 50 | 175 | 190 | FNDDS 2708346 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| dosa-plain | desi,veg,desinv | breakfast | 🥞 Plain dosa (USDA recipe) | 1 medium (80 g) | 80 | 4.6 | 60 | 85 | 245 | FNDDS 2708347 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | mcdonalds-burger | us | lunch,dinner | 🍔 Hamburger (McDonald's style, USDA) | 1 hamburger (100 g) | 100 | 13.3 | 110 | 195 | 485 | FNDDS 2706924 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | cheeseburger-ff | us | lunch,dinner | 🍔 Cheeseburger, fast food, small patty | 1 cheeseburger (115 g) | 115 | 18.9 | 245 | 220 | 585 | FNDDS 2706889 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | grilled-chicken-sandwich | us | lunch,dinner | 🥪 Grilled chicken sandwich, fast food | 1 regular sandwich (140 g) | 140 | 30.1 | 240 | 360 | 600 | FNDDS 2707005 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
@@ -171,13 +172,13 @@ Total foods: **246** (235 before the Dec 26 additions)
 | pad-thai-chicken | us | lunch,dinner | 🍜 Pad Thai with chicken (USDA recipe) | 1 cup (200 g) | 200 | 16.3 | 180 | 305 | 770 | FNDDS 2708806 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | beef-veg-stirfry | us | dinner | 🥡 Beef and vegetables, soy-based sauce | 1 cup (217 g) | 217 | 25.4 | 210 | 510 | 540 | FNDDS 2706737 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | california-roll | us | lunch,dinner | 🍣 California sushi roll | 6 pieces (180 g) | 180 | 5.3 | 110 | 85 | 770 | FNDDS 2708961 | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| protein-shake-rtd | us,veg | breakfast,lunch,snack | 🥤 High-protein shake, ready-to-drink (NFS) | 1 cup / ~8 fl oz (256 g) | 256 | 16.9 | 350 | 460 | 185 | FNDDS 2710726 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| shake-premier-chocolate | us,veg | breakfast,lunch,snack | 🥤 Premier Protein shake, chocolate | 1 shake (330 ml ≈ 330 g) | 330 | 30.0 | 620 | 420 | 180 | BRAND 2666265 | See nv; NEEDS VERIFICATION |
-| shake-premier-vanilla | us,veg | breakfast,lunch,snack | 🥤 Premier Protein shake, vanilla | 1 shake (330 ml ≈ 330 g) | 330 | 30.0 | 550 | 180 | 230 | BRAND 2622649 | See nv; NEEDS VERIFICATION |
-| shake-orgain-chocolate | us,veg | breakfast,lunch,snack | 🥤 Orgain grass-fed protein shake, chocolate fudge (16 g) | 1 carton (330 ml ≈ 330 g) | 330 | 16.0 | 390 | 320 | 270 | BRAND 2665167 | See nv; NEEDS VERIFICATION |
-| shake-orgain-plant-vanilla | us,desi,veg | breakfast,lunch,snack | 🥤 Orgain plant protein shake, vanilla bean (16 g) | 1 carton (330 ml ≈ 330 g) | 330 | 16.0 | 100 | 120 | 260 | BRAND 2640564 | See nv; NEEDS VERIFICATION |
-| shake-on-vanilla | us,veg | breakfast,lunch,snack | 🥤 Optimum Nutrition Gold Standard shake, vanilla (24 g) | 1 carton (325 ml ≈ 325 g) | 325 | 24.0 | 400 | 300 | 250 | BRAND 2627740 | See nv; NEEDS VERIFICATION |
-| shake-ensure-max-chocolate | us,veg | breakfast,lunch,snack | 🥤 Ensure Max Protein shake, milk chocolate (30 g) | 1 carton (330 ml ≈ 330 g) | 330 | 30.0 | 400 | 420 | 240 | BRAND 2381365 | See nv; NEEDS VERIFICATION |
+| protein-shake-rtd | us,veg,desinv | breakfast,lunch,snack | 🥤 High-protein shake, ready-to-drink (NFS) | 1 cup / ~8 fl oz (256 g) | 256 | 16.9 | 350 | 460 | 185 | FNDDS 2710726 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| shake-premier-chocolate | us,veg,desinv | breakfast,lunch,snack | 🥤 Premier Protein shake, chocolate | 1 shake (330 ml ≈ 330 g) | 330 | 30.0 | 620 | 420 | 180 | BRAND 2666265 | See nv; NEEDS VERIFICATION |
+| shake-premier-vanilla | us,veg,desinv | breakfast,lunch,snack | 🥤 Premier Protein shake, vanilla | 1 shake (330 ml ≈ 330 g) | 330 | 30.0 | 550 | 180 | 230 | BRAND 2622649 | See nv; NEEDS VERIFICATION |
+| shake-orgain-chocolate | us,veg,desinv | breakfast,lunch,snack | 🥤 Orgain grass-fed protein shake, chocolate fudge (16 g) | 1 carton (330 ml ≈ 330 g) | 330 | 16.0 | 390 | 320 | 270 | BRAND 2665167 | See nv; NEEDS VERIFICATION |
+| shake-orgain-plant-vanilla | us,desi,veg,desinv | breakfast,lunch,snack | 🥤 Orgain plant protein shake, vanilla bean (16 g) | 1 carton (330 ml ≈ 330 g) | 330 | 16.0 | 100 | 120 | 260 | BRAND 2640564 | See nv; NEEDS VERIFICATION |
+| shake-on-vanilla | us,veg,desinv | breakfast,lunch,snack | 🥤 Optimum Nutrition Gold Standard shake, vanilla (24 g) | 1 carton (325 ml ≈ 325 g) | 325 | 24.0 | 400 | 300 | 250 | BRAND 2627740 | See nv; NEEDS VERIFICATION |
+| shake-ensure-max-chocolate | us,veg,desinv | breakfast,lunch,snack | 🥤 Ensure Max Protein shake, milk chocolate (30 g) | 1 carton (330 ml ≈ 330 g) | 330 | 30.0 | 400 | 420 | 240 | BRAND 2381365 | See nv; NEEDS VERIFICATION |
 | bar-clif-builders-mint | us,veg | snack,breakfast | 🍫 Clif Builder's Max protein bar, mint chocolate chip | 1 bar (97 g) | 97 | 30.0 | 200 | 240 | 390 | BRAND 498022 | See nv; NEEDS VERIFICATION |
 | bar-kirkland-pb-choc | us,veg | snack,breakfast | 🍫 Kirkland Signature protein bar, chocolate peanut butter chunk | 1 bar (60 g) | 60 | 21.0 | 100 | 140 | 250 | BRAND 2160566 | See nv; NEEDS VERIFICATION |
 | bar-one-cookie-dough | us,veg | snack,breakfast | 🍫 ONE protein bar, chocolate chip cookie dough | 1 bar (60 g) | 60 | 20.0 | 155 | 115 | 130 | BRAND 2666696 | See nv; NEEDS VERIFICATION |
@@ -193,17 +194,17 @@ Total foods: **246** (235 before the Dec 26 additions)
 | bar-rxbar-blueberry | us,veg | snack | 🍫 RXBAR protein bar, blueberry | 1 bar (52 g) | 52 | 12.0 | 80 | 330 | 115 | BRAND 641086 | See nv; NEEDS VERIFICATION |
 | bar-perfect-pb | us,veg | snack | 🍫 Perfect Bar, peanut butter | 1 bar (71 g) | 71 | 17.0 | 200 | 350 | 50 | BRAND 2664698 | See nv; NEEDS VERIFICATION |
 | bar-perfect-choc-pb | us,veg | snack | 🍫 Perfect Bar, dark chocolate chip peanut butter with sea salt | 1 bar (65 g) | 65 | 15.0 | 200 | 400 | 105 | BRAND 2664730 | See nv; NEEDS VERIFICATION |
-| bar-kind-protein-plus-awm | us,desi,veg | snack | 🍫 KIND Protein Plus bar, almond walnut macadamia | 1 bar (40 g) | 40 | 10.0 | 150 | 160 | 65 | BRAND 1291127 | See nv; NEEDS VERIFICATION |
-| bar-kind-crunchy-pb | us,desi,veg | snack | 🍫 KIND protein bar, crunchy peanut butter | 1 bar (50 g) | 50 | 12.0 | 100 | 140 | 140 | BRAND 2585614 | See nv; NEEDS VERIFICATION |
-| mushrooms-white | us,desi,veg | lunch,dinner | 🍄 White mushrooms, boiled, no salt | ½ cup pieces (78 g) | 78 | 1.7 | 70 | 280 | 0 | SR 169252 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| mushrooms-portabella | us,desi,veg | lunch,dinner | 🍄 Portabella mushrooms, grilled | 1 cup sliced (121 g) | 121 | 4.0 | 165 | 530 | 15 | SR 169243 | NEEDS VERIFICATION |
-| mushrooms-shiitake | us,desi,veg | lunch,dinner | 🍄 Shiitake mushrooms, cooked, no salt | 4 mushrooms (72 g) | 72 | 1.1 | 20 | 85 | 0 | SR 168437 | NEEDS VERIFICATION |
-| mushrooms-oyster | us,desi,veg | lunch,dinner | 🍄 Oyster mushrooms, raw | 1 cup sliced (86 g) | 86 | 2.8 | 105 | 360 | 15 | SR 168580 | See nv; NEEDS VERIFICATION |
-| mushrooms-crimini | us,desi,veg | lunch,dinner | 🍄 Crimini (brown) mushrooms, raw | 1 cup whole (87 g) | 87 | 2.2 | 105 | 390 | 5 | SR 168434 | See nv; NEEDS VERIFICATION |
-| chicken-drumstick | us | lunch,dinner | 🍗 Chicken drumstick, roasted, meat only | 1 drumstick (~3.4 oz / 96 g) | 96 | 23.3 | 190 | 245 | 125 | SR 172376 | NEEDS VERIFICATION |
-| chicken-wing | us | lunch,dinner | 🍗 Chicken wing, roasted, meat only | 4 wings meat only (≈84 g) | 84 | 25.6 | 140 | 175 | 75 | SR 172392 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| chicken-dark | us | lunch,dinner | 🍗 Chicken dark meat, roasted, meat only | 3 oz cooked | 85 | 23.3 | 150 | 205 | 80 | SR 171069 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| chicken-rotisserie-breast | us | lunch,dinner | 🍗 Rotisserie chicken breast, BBQ, meat only | 3 oz cooked | 85 | 23.8 | 210 | 240 | 280 | SR 171445 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| bar-kind-protein-plus-awm | us,desi,veg,desinv | snack | 🍫 KIND Protein Plus bar, almond walnut macadamia | 1 bar (40 g) | 40 | 10.0 | 150 | 160 | 65 | BRAND 1291127 | See nv; NEEDS VERIFICATION |
+| bar-kind-crunchy-pb | us,desi,veg,desinv | snack | 🍫 KIND protein bar, crunchy peanut butter | 1 bar (50 g) | 50 | 12.0 | 100 | 140 | 140 | BRAND 2585614 | See nv; NEEDS VERIFICATION |
+| mushrooms-white | us,desi,veg,desinv | lunch,dinner | 🍄 White mushrooms, boiled, no salt | ½ cup pieces (78 g) | 78 | 1.7 | 70 | 280 | 0 | SR 169252 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| mushrooms-portabella | us,desi,veg,desinv | lunch,dinner | 🍄 Portabella mushrooms, grilled | 1 cup sliced (121 g) | 121 | 4.0 | 165 | 530 | 15 | SR 169243 | NEEDS VERIFICATION |
+| mushrooms-shiitake | us,desi,veg,desinv | lunch,dinner | 🍄 Shiitake mushrooms, cooked, no salt | 4 mushrooms (72 g) | 72 | 1.1 | 20 | 85 | 0 | SR 168437 | NEEDS VERIFICATION |
+| mushrooms-oyster | us,desi,veg,desinv | lunch,dinner | 🍄 Oyster mushrooms, raw | 1 cup sliced (86 g) | 86 | 2.8 | 105 | 360 | 15 | SR 168580 | See nv; NEEDS VERIFICATION |
+| mushrooms-crimini | us,desi,veg,desinv | lunch,dinner | 🍄 Crimini (brown) mushrooms, raw | 1 cup whole (87 g) | 87 | 2.2 | 105 | 390 | 5 | SR 168434 | See nv; NEEDS VERIFICATION |
+| chicken-drumstick | us,desinv | lunch,dinner | 🍗 Chicken drumstick, roasted, meat only | 1 drumstick (~3.4 oz / 96 g) | 96 | 23.3 | 190 | 245 | 125 | SR 172376 | NEEDS VERIFICATION |
+| chicken-wing | us,desinv | lunch,dinner | 🍗 Chicken wing, roasted, meat only | 4 wings meat only (≈84 g) | 84 | 25.6 | 140 | 175 | 75 | SR 172392 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| chicken-dark | us,desinv | lunch,dinner | 🍗 Chicken dark meat, roasted, meat only | 3 oz cooked | 85 | 23.3 | 150 | 205 | 80 | SR 171069 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| chicken-rotisserie-breast | us,desinv | lunch,dinner | 🍗 Rotisserie chicken breast, BBQ, meat only | 3 oz cooked | 85 | 23.8 | 210 | 240 | 280 | SR 171445 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | ground-turkey | us | lunch,dinner | 🦃 Ground turkey, cooked | 3 oz cooked | 85 | 23.3 | 215 | 250 | 65 | SR 171506 | NEEDS VERIFICATION |
 | turkey-deli | us | breakfast,lunch | 🦃 Turkey breast, deli sliced | 2 oz (≈2 slices / 56 g) | 56 | 8.3 | 140 | 210 | 505 | SR 172941 | CHOSEN SERVING; See nv; See note; NEEDS VERIFICATION |
 | duck-roast | us | dinner | 🦆 Duck, roasted, meat only | 3 oz cooked | 85 | 20.0 | 175 | 215 | 55 | SR 172411 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
@@ -211,138 +212,138 @@ Total foods: **246** (235 before the Dec 26 additions)
 | ground-beef-95 | us | lunch,dinner | 🥩 Ground beef 95% lean, broiled | 3 oz cooked patty | 85 | 22.3 | 175 | 295 | 55 | SR 171791 | NEEDS VERIFICATION |
 | beef-tenderloin | us | dinner | 🥩 Beef tenderloin steak, broiled, lean | 3 oz cooked | 85 | 26.1 | 240 | 330 | 50 | SR 170641 | NEEDS VERIFICATION |
 | pot-roast | us | dinner | 🥩 Beef pot roast (arm), braised, lean | 3 oz cooked | 85 | 28.4 | 170 | 225 | 45 | SR 170615 | NEEDS VERIFICATION |
-| lamb-leg | us | dinner | 🐑 Lamb leg, roasted, lean | 3 oz cooked | 85 | 24.1 | 175 | 285 | 60 | SR 174314 | NEEDS VERIFICATION |
+| lamb-leg | us,desinv | dinner | 🐑 Lamb leg, roasted, lean | 3 oz cooked | 85 | 24.1 | 175 | 285 | 60 | SR 174314 | NEEDS VERIFICATION |
 | ground-pork | us | lunch,dinner | 🐷 Ground pork, cooked | 3 oz cooked | 85 | 21.8 | 190 | 310 | 60 | SR 167903 | NEEDS VERIFICATION |
 | ham-roast | us | lunch,dinner | 🥓 Ham, boneless, extra lean, roasted | 3 oz cooked | 85 | 17.8 | 165 | 245 | 1025 | SR 167871 | See note; NEEDS VERIFICATION |
-| egg-scrambled | us,veg | breakfast,lunch | 🍳 Scrambled egg | 1 large | 61 | 6.1 | 100 | 80 | 90 | SR 172187 | NEEDS VERIFICATION |
-| egg-fried | us,veg | breakfast | 🍳 Fried egg | 1 large | 46 | 6.3 | 100 | 70 | 95 | SR 173423 | NEEDS VERIFICATION |
-| egg-omelet | us,veg | breakfast,lunch | 🍳 Omelet (1 large egg) | 1 large | 61 | 6.4 | 100 | 70 | 95 | SR 172185 | NEEDS VERIFICATION |
-| egg-substitute | us,veg | breakfast,lunch,snack | 🥚 Egg substitute, liquid, fat free | ¼ cup (60 g) | 60 | 6.0 | 45 | 130 | 120 | SR 173462 | NEEDS VERIFICATION |
-| cottage-nonfat | us,veg,desi | breakfast,lunch,snack | 🧀 Cottage cheese, nonfat (dry curd) | ½ cup (113 g) | 113 | 11.7 | 215 | 155 | 420 | SR 172181 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| cottage-creamed | us,veg,desi | breakfast,lunch,snack | 🧀 Cottage cheese, creamed | ½ cup (113 g) | 113 | 12.6 | 180 | 120 | 355 | SR 172179 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| ricotta-skim | us,veg,desi | breakfast,lunch,snack | 🧀 Ricotta cheese, part-skim | ½ cup (124 g) | 124 | 14.1 | 225 | 155 | 125 | SR 171248 | NEEDS VERIFICATION |
-| ricotta-whole | us,veg,desi | breakfast,lunch,snack | 🧀 Ricotta cheese, whole milk | ½ cup (124 g) | 124 | 9.3 | 190 | 270 | 135 | SR 170851 | NEEDS VERIFICATION |
-| swiss | us,veg,desi | lunch,snack | 🧀 Swiss cheese | 1 oz (28 g) | 28 | 7.5 | 160 | 20 | 50 | SR 171251 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| feta | us,veg,desi | lunch,snack | 🧀 Feta cheese | 1 oz (28 g) | 28 | 4.0 | 95 | 15 | 320 | SR 173420 | CHOSEN SERVING; See nv; See note; NEEDS VERIFICATION |
-| parmesan | us,veg,desi | lunch,dinner | 🧀 Parmesan cheese, grated | 2 tbsp (10 g) | 10 | 2.8 | 65 | 20 | 180 | SR 171247 | See note; NEEDS VERIFICATION |
-| provolone | us,veg,desi | lunch,snack | 🧀 Provolone cheese | 1 oz (28 g) | 28 | 7.2 | 140 | 40 | 205 | SR 170850 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| goat-cheese | us,veg,desi | lunch,snack | 🧀 Goat cheese, soft | 1 oz (28 g) | 28 | 6.0 | 105 | 45 | 115 | SR 173433 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| mozzarella-whole | us,veg,desi | lunch,snack | 🧀 Mozzarella, whole milk | 1 oz (28 g) | 28 | 6.2 | 100 | 20 | 135 | SR 170845 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| milk-skim | us,desi,veg | breakfast,snack | 🥛 Milk, nonfat (skim) | 1 cup (245 g) | 245 | 8.3 | 245 | 380 | 105 | SR 171269 | NEEDS VERIFICATION |
-| milk-whole | us,desi,veg | breakfast,snack | 🥛 Milk, whole (3.25%) | 1 cup (244 g) | 244 | 7.7 | 205 | 320 | 105 | SR 171265 | NEEDS VERIFICATION |
-| yogurt-skim | us,desi,veg | breakfast,lunch,snack | 🥛 Yogurt, plain, skim milk | 1 cup (245 g) | 245 | 14.0 | 385 | 625 | 190 | SR 170887 | NEEDS VERIFICATION |
-| tuna-oil | us | lunch,dinner,snack | 🐟 Canned light tuna in oil, drained | 3 oz drained | 85 | 24.8 | 265 | 175 | 355 | SR 173708 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| mackerel | us | dinner | 🐟 Atlantic mackerel, cooked | 3 oz cooked | 85 | 20.3 | 235 | 340 | 70 | SR 175120 | NEEDS VERIFICATION |
-| anchovies | us | lunch,dinner | 🐟 Anchovies, canned in oil, drained | 1 can drained (45 g) | 45 | 13.0 | 115 | 245 | 1650 | SR 174183 | See note; NEEDS VERIFICATION |
-| striped-bass | us | dinner | 🐟 Striped bass, cooked | 3 oz cooked | 85 | 19.3 | 215 | 280 | 75 | SR 174228 | NEEDS VERIFICATION |
-| snapper | us | dinner | 🐟 Snapper, cooked | 3 oz cooked | 85 | 22.4 | 170 | 445 | 50 | SR 173699 | NEEDS VERIFICATION |
-| swordfish | us | dinner | 🐟 Swordfish, cooked | 3 oz cooked | 85 | 19.9 | 260 | 425 | 80 | SR 173704 | NEEDS VERIFICATION |
-| haddock | us | dinner | 🐟 Haddock, cooked | 3 oz cooked | 85 | 17.0 | 235 | 300 | 220 | SR 174198 | NEEDS VERIFICATION |
-| grouper | us | dinner | 🐟 Grouper, cooked | 3 oz cooked | 85 | 21.1 | 120 | 405 | 45 | SR 171963 | NEEDS VERIFICATION |
-| perch | us | dinner | 🐟 Perch, cooked | 3 oz cooked | 85 | 21.1 | 220 | 290 | 65 | SR 173679 | NEEDS VERIFICATION |
-| flounder | us | dinner | 🐟 Flounder / sole, cooked | 3 oz cooked | 85 | 13.0 | 265 | 165 | 310 | SR 174197 | NEEDS VERIFICATION |
-| crab | us | lunch,dinner | 🦀 Blue crab, cooked | 3 oz cooked | 85 | 15.2 | 200 | 220 | 335 | SR 174205 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| lobster | us | dinner | 🦞 Lobster, cooked | 3 oz cooked | 85 | 16.1 | 155 | 195 | 415 | SR 174209 | NEEDS VERIFICATION |
-| scallops | us | lunch,dinner | 🐚 Scallops, steamed | 3 oz cooked | 85 | 17.5 | 360 | 265 | 565 | SR 167742 | See note; NEEDS VERIFICATION |
-| clams | us | lunch,dinner | 🐚 Clams, cooked, moist heat | 3 oz cooked | 85 | 21.7 | 285 | 535 | 1025 | SR 171975 | NEEDS VERIFICATION |
-| tofu-soft | us,desi,veg | lunch,dinner | 🧈 Soft tofu (nigari) | ½ cup cubes (124 g) | 124 | 8.9 | 115 | 150 | 10 | SR 172449 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| tofu-extra-firm | us,desi,veg | lunch,dinner | 🧈 Extra-firm tofu (nigari) | ≈⅕ block (91 g) | 91 | 9.1 | 100 | 120 | 0 | SR 174290 | NEEDS VERIFICATION |
-| natto | us,veg,desi | breakfast,lunch | 🫘 Natto (fermented soybeans) | ½ cup (88 g) | 88 | 17.1 | 155 | 640 | 5 | SR 172443 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| navy-beans | us,veg,desi | lunch,dinner | 🫘 Navy beans, boiled, no salt | ½ cup (91 g) | 91 | 7.5 | 130 | 355 | 0 | SR 173746 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| pinto-beans | us,veg,desi | lunch,dinner | 🫘 Pinto beans, boiled, no salt | ½ cup (86 g) | 86 | 7.7 | 125 | 375 | 0 | SR 175200 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| great-northern | us,veg,desi | lunch,dinner | 🫘 Great northern beans, boiled, no salt | ½ cup (89 g) | 89 | 7.4 | 145 | 350 | 0 | SR 175191 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| white-beans | us,desi,veg | lunch,dinner | 🫘 White beans, boiled, no salt | ½ cup (90 g) | 90 | 8.8 | 100 | 505 | 5 | SR 175203 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| lima-beans | us,veg,desi | lunch,dinner | 🫘 Lima beans, boiled, no salt | ½ cup (94 g) | 94 | 7.3 | 105 | 480 | 0 | SR 174253 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| split-peas | us,desi,veg | lunch,dinner | 🥣 Split peas (matar dal-style), boiled, no salt | ½ cup (98 g) | 98 | 8.2 | 95 | 355 | 0 | SR 172429 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| green-soybeans | us,veg,desi | lunch,snack | 🫛 Green soybeans, boiled | ½ cup (90 g) | 90 | 11.1 | 140 | 485 | 15 | SR 169283 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| pumpkin-seeds | us,veg,desi | snack | 🎃 Pumpkin seeds, roasted, no salt | 1 oz (28 g) | 28 | 8.4 | 330 | 220 | 5 | SR 170557 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| hemp-seeds | us,veg,desi | breakfast,snack | 🌱 Hemp seeds, hulled | 3 tbsp (30 g) | 30 | 9.5 | 495 | 360 | 0 | SR 170148 | NEEDS VERIFICATION |
-| sunflower-seeds | us,veg,desi | snack | 🌻 Sunflower seeds, dry roasted, no salt | 1 oz (28 g) | 28 | 5.4 | 325 | 240 | 0 | SR 170563 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| chia-seeds | us,veg,desi | breakfast,snack | 🌱 Chia seeds, dried | 1 oz (28 g) | 28.35 | 4.7 | 245 | 115 | 0 | SR 170554 | NEEDS VERIFICATION |
-| cashews | us,desi,veg | snack | 🥜 Cashews, dry roasted, no salt | 1 oz (28 g) | 28 | 4.3 | 135 | 160 | 0 | SR 170571 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| pistachios | us,veg,desi | snack | 🥜 Pistachios, dry roasted, no salt | 1 oz (28 g) | 28 | 5.9 | 130 | 280 | 0 | SR 170185 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| hummus | us,veg,desi | lunch,snack | 🥣 Hummus, commercial | ¼ cup (60 g) | 60 | 4.7 | 110 | 185 | 255 | SR 174289 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| brown-rice | us,desi,veg | lunch,dinner | 🍚 Brown rice, cooked | 1 cup (202 g) | 202 | 5.5 | 210 | 175 | 10 | SR 169704 | NEEDS VERIFICATION |
-| dal | desi,veg | lunch,dinner | 🥣 Dal (USDA recipe) | 1 cup (240 g) | 240 | 20.6 | 415 | 845 | 740 | FNDDS 2707427 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| sambar | desi,veg | lunch,dinner | 🥣 Sambar (vegetable stew, USDA recipe) | 1 cup (248 g) | 248 | 10.7 | 225 | 590 | 515 | FNDDS 2707430 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| naan | desi,veg | lunch,dinner | 🫓 Naan bread (USDA recipe) | 1 piece (¼ of 10″ / 44 g) | 44 | 4.9 | 90 | 90 | 225 | FNDDS 2707613 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| paratha | desi,veg | breakfast,lunch | 🫓 Paratha (USDA recipe) | 1 paratha (70 g) | 70 | 4.5 | 85 | 95 | 315 | FNDDS 2707715 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| palak-paneer | desi,veg | lunch,dinner | 🧀 Palak paneer (USDA recipe) | 1 cup (200 g) | 200 | 10.8 | 150 | 490 | 485 | FNDDS 2709631 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| veggie-burger | us,veg,desi | lunch,dinner | 🍔 Veggie burger patty (no bun) | 1 patty (100 g) | 100 | 15.7 | 205 | 335 | 570 | FNDDS 2707473 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| falafel | us,veg,desi | lunch,dinner | 🧆 Falafel patties | 3 small patties (≈51 g) | 51 | 4.2 | 55 | 130 | 255 | FNDDS 2707408 | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| shake-fairlife-chocolate | us,veg | breakfast,lunch,snack | 🥤 fairlife Core Power / Nutrition shake, chocolate (30 g) | 1 bottle (340 ml ≈ 340 g) | 340 | 30.0 | 510 | 460 | 230 | BRAND 2482477 | See nv; NEEDS VERIFICATION |
-| shake-fairlife-vanilla | us,veg | breakfast,lunch,snack | 🥤 fairlife Nutrition shake, vanilla (30 g) | 1 bottle (340 ml ≈ 340 g) | 340 | 30.0 | 510 | 410 | 190 | BRAND 2624250 | See nv; NEEDS VERIFICATION |
-| chicken-breast-grilled | us | lunch,dinner | 🍗 Chicken breast, grilled, skinless | 3 oz cooked | 85 | 26.0 | 220 | 330 | 45 | SR 171534 | NEEDS VERIFICATION |
-| chicken-rotisserie-thigh | us | lunch,dinner | 🍗 Rotisserie chicken thigh, BBQ, meat only | 3 oz cooked | 85 | 20.5 | 185 | 225 | 285 | SR 171118 | See note; NEEDS VERIFICATION |
+| egg-scrambled | us,veg,desinv | breakfast,lunch | 🍳 Scrambled egg | 1 large | 61 | 6.1 | 100 | 80 | 90 | SR 172187 | NEEDS VERIFICATION |
+| egg-fried | us,veg,desinv | breakfast | 🍳 Fried egg | 1 large | 46 | 6.3 | 100 | 70 | 95 | SR 173423 | NEEDS VERIFICATION |
+| egg-omelet | us,veg,desinv | breakfast,lunch | 🍳 Omelet (1 large egg) | 1 large | 61 | 6.4 | 100 | 70 | 95 | SR 172185 | NEEDS VERIFICATION |
+| egg-substitute | us,veg,desinv | breakfast,lunch,snack | 🥚 Egg substitute, liquid, fat free | ¼ cup (60 g) | 60 | 6.0 | 45 | 130 | 120 | SR 173462 | NEEDS VERIFICATION |
+| cottage-nonfat | us,veg,desi,desinv | breakfast,lunch,snack | 🧀 Cottage cheese, nonfat (dry curd) | ½ cup (113 g) | 113 | 11.7 | 215 | 155 | 420 | SR 172181 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| cottage-creamed | us,veg,desi,desinv | breakfast,lunch,snack | 🧀 Cottage cheese, creamed | ½ cup (113 g) | 113 | 12.6 | 180 | 120 | 355 | SR 172179 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| ricotta-skim | us,veg,desi,desinv | breakfast,lunch,snack | 🧀 Ricotta cheese, part-skim | ½ cup (124 g) | 124 | 14.1 | 225 | 155 | 125 | SR 171248 | NEEDS VERIFICATION |
+| ricotta-whole | us,veg,desi,desinv | breakfast,lunch,snack | 🧀 Ricotta cheese, whole milk | ½ cup (124 g) | 124 | 9.3 | 190 | 270 | 135 | SR 170851 | NEEDS VERIFICATION |
+| swiss | us,veg,desi,desinv | lunch,snack | 🧀 Swiss cheese | 1 oz (28 g) | 28 | 7.5 | 160 | 20 | 50 | SR 171251 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| feta | us,veg,desi,desinv | lunch,snack | 🧀 Feta cheese | 1 oz (28 g) | 28 | 4.0 | 95 | 15 | 320 | SR 173420 | CHOSEN SERVING; See nv; See note; NEEDS VERIFICATION |
+| parmesan | us,veg,desi,desinv | lunch,dinner | 🧀 Parmesan cheese, grated | 2 tbsp (10 g) | 10 | 2.8 | 65 | 20 | 180 | SR 171247 | See note; NEEDS VERIFICATION |
+| provolone | us,veg,desi,desinv | lunch,snack | 🧀 Provolone cheese | 1 oz (28 g) | 28 | 7.2 | 140 | 40 | 205 | SR 170850 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| goat-cheese | us,veg,desi,desinv | lunch,snack | 🧀 Goat cheese, soft | 1 oz (28 g) | 28 | 6.0 | 105 | 45 | 115 | SR 173433 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| mozzarella-whole | us,veg,desi,desinv | lunch,snack | 🧀 Mozzarella, whole milk | 1 oz (28 g) | 28 | 6.2 | 100 | 20 | 135 | SR 170845 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| milk-skim | us,desi,veg,desinv | breakfast,snack | 🥛 Milk, nonfat (skim) | 1 cup (245 g) | 245 | 8.3 | 245 | 380 | 105 | SR 171269 | NEEDS VERIFICATION |
+| milk-whole | us,desi,veg,desinv | breakfast,snack | 🥛 Milk, whole (3.25%) | 1 cup (244 g) | 244 | 7.7 | 205 | 320 | 105 | SR 171265 | NEEDS VERIFICATION |
+| yogurt-skim | us,desi,veg,desinv | breakfast,lunch,snack | 🥛 Yogurt, plain, skim milk | 1 cup (245 g) | 245 | 14.0 | 385 | 625 | 190 | SR 170887 | NEEDS VERIFICATION |
+| tuna-oil | us,desinv | lunch,dinner,snack | 🐟 Canned light tuna in oil, drained | 3 oz drained | 85 | 24.8 | 265 | 175 | 355 | SR 173708 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| mackerel | us,desinv | dinner | 🐟 Atlantic mackerel, cooked | 3 oz cooked | 85 | 20.3 | 235 | 340 | 70 | SR 175120 | NEEDS VERIFICATION |
+| anchovies | us,desinv | lunch,dinner | 🐟 Anchovies, canned in oil, drained | 1 can drained (45 g) | 45 | 13.0 | 115 | 245 | 1650 | SR 174183 | See note; NEEDS VERIFICATION |
+| striped-bass | us,desinv | dinner | 🐟 Striped bass, cooked | 3 oz cooked | 85 | 19.3 | 215 | 280 | 75 | SR 174228 | NEEDS VERIFICATION |
+| snapper | us,desinv | dinner | 🐟 Snapper, cooked | 3 oz cooked | 85 | 22.4 | 170 | 445 | 50 | SR 173699 | NEEDS VERIFICATION |
+| swordfish | us,desinv | dinner | 🐟 Swordfish, cooked | 3 oz cooked | 85 | 19.9 | 260 | 425 | 80 | SR 173704 | NEEDS VERIFICATION |
+| haddock | us,desinv | dinner | 🐟 Haddock, cooked | 3 oz cooked | 85 | 17.0 | 235 | 300 | 220 | SR 174198 | NEEDS VERIFICATION |
+| grouper | us,desinv | dinner | 🐟 Grouper, cooked | 3 oz cooked | 85 | 21.1 | 120 | 405 | 45 | SR 171963 | NEEDS VERIFICATION |
+| perch | us,desinv | dinner | 🐟 Perch, cooked | 3 oz cooked | 85 | 21.1 | 220 | 290 | 65 | SR 173679 | NEEDS VERIFICATION |
+| flounder | us,desinv | dinner | 🐟 Flounder / sole, cooked | 3 oz cooked | 85 | 13.0 | 265 | 165 | 310 | SR 174197 | NEEDS VERIFICATION |
+| crab | us,desinv | lunch,dinner | 🦀 Blue crab, cooked | 3 oz cooked | 85 | 15.2 | 200 | 220 | 335 | SR 174205 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| lobster | us,desinv | dinner | 🦞 Lobster, cooked | 3 oz cooked | 85 | 16.1 | 155 | 195 | 415 | SR 174209 | NEEDS VERIFICATION |
+| scallops | us,desinv | lunch,dinner | 🐚 Scallops, steamed | 3 oz cooked | 85 | 17.5 | 360 | 265 | 565 | SR 167742 | See note; NEEDS VERIFICATION |
+| clams | us,desinv | lunch,dinner | 🐚 Clams, cooked, moist heat | 3 oz cooked | 85 | 21.7 | 285 | 535 | 1025 | SR 171975 | NEEDS VERIFICATION |
+| tofu-soft | us,desi,veg,desinv | lunch,dinner | 🧈 Soft tofu (nigari) | ½ cup cubes (124 g) | 124 | 8.9 | 115 | 150 | 10 | SR 172449 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| tofu-extra-firm | us,desi,veg,desinv | lunch,dinner | 🧈 Extra-firm tofu (nigari) | ≈⅕ block (91 g) | 91 | 9.1 | 100 | 120 | 0 | SR 174290 | NEEDS VERIFICATION |
+| natto | us,veg,desi,desinv | breakfast,lunch | 🫘 Natto (fermented soybeans) | ½ cup (88 g) | 88 | 17.1 | 155 | 640 | 5 | SR 172443 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| navy-beans | us,veg,desi,desinv | lunch,dinner | 🫘 Navy beans, boiled, no salt | ½ cup (91 g) | 91 | 7.5 | 130 | 355 | 0 | SR 173746 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| pinto-beans | us,veg,desi,desinv | lunch,dinner | 🫘 Pinto beans, boiled, no salt | ½ cup (86 g) | 86 | 7.7 | 125 | 375 | 0 | SR 175200 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| great-northern | us,veg,desi,desinv | lunch,dinner | 🫘 Great northern beans, boiled, no salt | ½ cup (89 g) | 89 | 7.4 | 145 | 350 | 0 | SR 175191 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| white-beans | us,desi,veg,desinv | lunch,dinner | 🫘 White beans, boiled, no salt | ½ cup (90 g) | 90 | 8.8 | 100 | 505 | 5 | SR 175203 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| lima-beans | us,veg,desi,desinv | lunch,dinner | 🫘 Lima beans, boiled, no salt | ½ cup (94 g) | 94 | 7.3 | 105 | 480 | 0 | SR 174253 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| split-peas | us,desi,veg,desinv | lunch,dinner | 🥣 Split peas (matar dal-style), boiled, no salt | ½ cup (98 g) | 98 | 8.2 | 95 | 355 | 0 | SR 172429 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| green-soybeans | us,veg,desi,desinv | lunch,snack | 🫛 Green soybeans, boiled | ½ cup (90 g) | 90 | 11.1 | 140 | 485 | 15 | SR 169283 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| pumpkin-seeds | us,veg,desi,desinv | snack | 🎃 Pumpkin seeds, roasted, no salt | 1 oz (28 g) | 28 | 8.4 | 330 | 220 | 5 | SR 170557 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| hemp-seeds | us,veg,desi,desinv | breakfast,snack | 🌱 Hemp seeds, hulled | 3 tbsp (30 g) | 30 | 9.5 | 495 | 360 | 0 | SR 170148 | NEEDS VERIFICATION |
+| sunflower-seeds | us,veg,desi,desinv | snack | 🌻 Sunflower seeds, dry roasted, no salt | 1 oz (28 g) | 28 | 5.4 | 325 | 240 | 0 | SR 170563 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| chia-seeds | us,veg,desi,desinv | breakfast,snack | 🌱 Chia seeds, dried | 1 oz (28 g) | 28.35 | 4.7 | 245 | 115 | 0 | SR 170554 | NEEDS VERIFICATION |
+| cashews | us,desi,veg,desinv | snack | 🥜 Cashews, dry roasted, no salt | 1 oz (28 g) | 28 | 4.3 | 135 | 160 | 0 | SR 170571 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| pistachios | us,veg,desi,desinv | snack | 🥜 Pistachios, dry roasted, no salt | 1 oz (28 g) | 28 | 5.9 | 130 | 280 | 0 | SR 170185 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| hummus | us,veg,desi,desinv | lunch,snack | 🥣 Hummus, commercial | ¼ cup (60 g) | 60 | 4.7 | 110 | 185 | 255 | SR 174289 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| brown-rice | us,desi,veg,desinv | lunch,dinner | 🍚 Brown rice, cooked | 1 cup (202 g) | 202 | 5.5 | 210 | 175 | 10 | SR 169704 | NEEDS VERIFICATION |
+| dal | desi,veg,desinv | lunch,dinner | 🥣 Dal (USDA recipe) | 1 cup (240 g) | 240 | 20.6 | 415 | 845 | 740 | FNDDS 2707427 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| sambar | desi,veg,desinv | lunch,dinner | 🥣 Sambar (vegetable stew, USDA recipe) | 1 cup (248 g) | 248 | 10.7 | 225 | 590 | 515 | FNDDS 2707430 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| naan | desi,veg,desinv | lunch,dinner | 🫓 Naan bread (USDA recipe) | 1 piece (¼ of 10″ / 44 g) | 44 | 4.9 | 90 | 90 | 225 | FNDDS 2707613 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| paratha | desi,veg,desinv | breakfast,lunch | 🫓 Paratha (USDA recipe) | 1 paratha (70 g) | 70 | 4.5 | 85 | 95 | 315 | FNDDS 2707715 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| palak-paneer | desi,veg,desinv | lunch,dinner | 🧀 Palak paneer (USDA recipe) | 1 cup (200 g) | 200 | 10.8 | 150 | 490 | 485 | FNDDS 2709631 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| veggie-burger | us,veg,desi,desinv | lunch,dinner | 🍔 Veggie burger patty (no bun) | 1 patty (100 g) | 100 | 15.7 | 205 | 335 | 570 | FNDDS 2707473 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| falafel | us,veg,desi,desinv | lunch,dinner | 🧆 Falafel patties | 3 small patties (≈51 g) | 51 | 4.2 | 55 | 130 | 255 | FNDDS 2707408 | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| shake-fairlife-chocolate | us,veg,desinv | breakfast,lunch,snack | 🥤 fairlife Core Power / Nutrition shake, chocolate (30 g) | 1 bottle (340 ml ≈ 340 g) | 340 | 30.0 | 510 | 460 | 230 | BRAND 2482477 | See nv; NEEDS VERIFICATION |
+| shake-fairlife-vanilla | us,veg,desinv | breakfast,lunch,snack | 🥤 fairlife Nutrition shake, vanilla (30 g) | 1 bottle (340 ml ≈ 340 g) | 340 | 30.0 | 510 | 410 | 190 | BRAND 2624250 | See nv; NEEDS VERIFICATION |
+| chicken-breast-grilled | us,desinv | lunch,dinner | 🍗 Chicken breast, grilled, skinless | 3 oz cooked | 85 | 26.0 | 220 | 330 | 45 | SR 171534 | NEEDS VERIFICATION |
+| chicken-rotisserie-thigh | us,desinv | lunch,dinner | 🍗 Rotisserie chicken thigh, BBQ, meat only | 3 oz cooked | 85 | 20.5 | 185 | 225 | 285 | SR 171118 | See note; NEEDS VERIFICATION |
 | turkey-deli-low-salt | us | breakfast,lunch | 🦃 Deli turkey breast, low salt | 2 oz (57 g) | 57 | 12.4 | 90 | 120 | 440 | SR 174572 | See note; NEEDS VERIFICATION |
 | bison-ground | us | lunch,dinner | 🥩 Ground bison, grass-fed, cooked | 3 oz cooked | 85 | 21.6 | 180 | 300 | 65 | SR 173847 | NEEDS VERIFICATION |
-| salmon-wild | us | lunch,dinner | 🐟 Atlantic salmon, wild, cooked | 3 oz cooked | 85 | 21.6 | 220 | 535 | 50 | SR 171998 | NEEDS VERIFICATION |
-| salmon-canned | us | lunch,dinner,snack | 🐟 Canned pink salmon, drained, no skin or bones | 3 oz drained | 85 | 20.9 | 215 | 275 | 320 | SR 173724 | NEEDS VERIFICATION |
-| cod-pacific | us | dinner | 🐟 Pacific cod, cooked | 3 oz cooked | 85 | 17.4 | 175 | 315 | 115 | SR 175178 | NEEDS VERIFICATION |
-| tuna-white-canned | us | lunch,dinner,snack | 🐟 Canned white (albacore) tuna in water, drained | 3 oz drained | 85 | 20.1 | 185 | 200 | 320 | SR 175158 | NEEDS VERIFICATION |
-| tuna-light-no-salt | us | lunch,dinner,snack | 🐟 Canned light tuna in water, no salt added, drained | 3 oz drained | 85 | 21.7 | 140 | 200 | 40 | SR 171986 | NEEDS VERIFICATION |
-| sea-bass | us | dinner | 🐟 Sea bass, cooked | 3 oz cooked | 85 | 20.1 | 210 | 280 | 75 | SR 173694 | NEEDS VERIFICATION |
-| rockfish | us | dinner | 🐟 Pacific rockfish, cooked | 3 oz cooked | 85 | 18.9 | 210 | 395 | 75 | SR 175131 | NEEDS VERIFICATION |
-| orange-roughy | us | dinner | 🐟 Orange roughy, cooked | 3 oz cooked | 85 | 19.2 | 85 | 155 | 60 | SR 174251 | NEEDS VERIFICATION |
-| mussels | us | lunch,dinner | 🦪 Mussels, cooked | 3 oz cooked | 85 | 20.2 | 240 | 230 | 315 | SR 174217 | NEEDS VERIFICATION |
-| spiny-lobster | us | dinner | 🦞 Spiny lobster, cooked | 3 oz cooked | 85 | 22.4 | 195 | 175 | 195 | SR 172009 | NEEDS VERIFICATION |
-| egg-poached | us,veg | breakfast,lunch | 🥚 Poached egg | 1 large | 50 | 6.3 | 100 | 70 | 150 | SR 172186 | NEEDS VERIFICATION |
-| egg-white-liquid | us,veg | breakfast,lunch,snack | 🥚 Liquid egg whites, pasteurized | 3 tbsp (≈3 oz / 84 g) | 84 | 8.6 | 10 | 140 | 140 | SR 172203 | NEEDS VERIFICATION |
-| kefir-plain | us,desi,veg | breakfast,snack | 🥛 Kefir, plain, lowfat | 1 cup (243 g) | 243 | 9.2 | 255 | 400 | 95 | SR 170904 | NEEDS VERIFICATION |
-| milk-1pct | us,desi,veg | breakfast,snack | 🥛 Milk, 1% lowfat | 1 cup (244 g) | 244 | 8.2 | 230 | 365 | 105 | SR 170872 | NEEDS VERIFICATION |
-| milk-fairlife | us,desi,veg | breakfast,snack | 🥛 fairlife ultra-filtered milk, 2% | 1 cup (240 ml ≈ 240 g) | 240 | 13.0 | 250 | 400 | 120 | BRAND 1789480 | See nv; NEEDS VERIFICATION |
-| string-cheese | us,desi,veg | lunch,snack | 🧀 String cheese, reduced fat (Sargento) | 1 stick (21 g) | 21 | 6.0 | 100 | 20 | 160 | BRAND 393370 | See nv; NEEDS VERIFICATION |
-| mozzarella-low-moisture | us,desi,veg | lunch,snack | 🧀 Mozzarella, low-moisture, part-skim | 1 oz (28 g) | 28 | 6.7 | 155 | 55 | 185 | SR 171244 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| cheddar-reduced-fat | us,desi,veg | lunch,snack | 🧀 Cheddar cheese, reduced fat | 1 slice (21 g) | 21 | 5.7 | 110 | 15 | 130 | SR 171292 | NEEDS VERIFICATION |
-| cottage-no-salt | us,desi,veg | breakfast,lunch,snack | 🧀 Cottage cheese, 1% milkfat, no salt added | ½ cup (113 g) | 113 | 14.0 | 150 | 95 | 15 | SR 168114 | NEEDS VERIFICATION |
-| besan | us,desi,veg | breakfast,lunch,dinner | 🥣 Besan (chickpea flour), dry | ¼ cup dry (23 g) | 23 | 5.1 | 75 | 195 | 15 | SR 174288 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| chana-dal-dry | us,desi,veg | lunch,dinner | 🥣 Chana dal (split chickpeas), dry (Bob's Red Mill) | ¼ cup dry (51 g) | 51 | 11.0 | 250 | 560 | 0 | BRAND 2055007 | See nv; NEEDS VERIFICATION |
-| chickpeas-canned-rinsed | us,desi,veg | lunch,dinner | 🫘 Chickpeas (chana), canned, drained and rinsed | ½ cup (76 g) | 76 | 5.4 | 60 | 85 | 160 | SR 173801 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| kidney-beans-canned-rinsed | us,desi,veg | lunch,dinner | 🫘 Kidney beans (rajma), canned, drained and rinsed | ½ cup (79 g) | 79 | 6.4 | 95 | 200 | 165 | SR 175243 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| roasted-chickpeas | us,desi,veg | snack | 🫘 Roasted chickpeas, barbecue (Three Farmers) | ⅓ cup (30 g) | 30 | 6.0 | 70 | 150 | 85 | BRAND 2428635 | See nv; NEEDS VERIFICATION |
-| green-peas | us,desi,veg | lunch,dinner | 🟢 Green peas, boiled, no salt | ½ cup (80 g) | 80 | 4.3 | 95 | 215 | 0 | SR 170420 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| fava-beans | us,desi,veg | lunch,dinner | 🫘 Fava beans (broad beans), boiled, no salt | ½ cup (85 g) | 85 | 6.5 | 105 | 230 | 0 | SR 173753 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| moth-beans | us,desi,veg | breakfast,lunch,dinner | 🫘 Moth beans (matki), boiled, no salt | ½ cup (88.5 g) | 88.5 | 6.9 | 135 | 270 | 10 | SR 172426 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| adzuki-beans | us,desi,veg | lunch,dinner | 🫘 Adzuki beans, boiled, no salt | ½ cup (115 g) | 115 | 8.6 | 195 | 610 | 10 | SR 173728 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| salmon-wild | us,desinv | lunch,dinner | 🐟 Atlantic salmon, wild, cooked | 3 oz cooked | 85 | 21.6 | 220 | 535 | 50 | SR 171998 | NEEDS VERIFICATION |
+| salmon-canned | us,desinv | lunch,dinner,snack | 🐟 Canned pink salmon, drained, no skin or bones | 3 oz drained | 85 | 20.9 | 215 | 275 | 320 | SR 173724 | NEEDS VERIFICATION |
+| cod-pacific | us,desinv | dinner | 🐟 Pacific cod, cooked | 3 oz cooked | 85 | 17.4 | 175 | 315 | 115 | SR 175178 | NEEDS VERIFICATION |
+| tuna-white-canned | us,desinv | lunch,dinner,snack | 🐟 Canned white (albacore) tuna in water, drained | 3 oz drained | 85 | 20.1 | 185 | 200 | 320 | SR 175158 | NEEDS VERIFICATION |
+| tuna-light-no-salt | us,desinv | lunch,dinner,snack | 🐟 Canned light tuna in water, no salt added, drained | 3 oz drained | 85 | 21.7 | 140 | 200 | 40 | SR 171986 | NEEDS VERIFICATION |
+| sea-bass | us,desinv | dinner | 🐟 Sea bass, cooked | 3 oz cooked | 85 | 20.1 | 210 | 280 | 75 | SR 173694 | NEEDS VERIFICATION |
+| rockfish | us,desinv | dinner | 🐟 Pacific rockfish, cooked | 3 oz cooked | 85 | 18.9 | 210 | 395 | 75 | SR 175131 | NEEDS VERIFICATION |
+| orange-roughy | us,desinv | dinner | 🐟 Orange roughy, cooked | 3 oz cooked | 85 | 19.2 | 85 | 155 | 60 | SR 174251 | NEEDS VERIFICATION |
+| mussels | us,desinv | lunch,dinner | 🦪 Mussels, cooked | 3 oz cooked | 85 | 20.2 | 240 | 230 | 315 | SR 174217 | NEEDS VERIFICATION |
+| spiny-lobster | us,desinv | dinner | 🦞 Spiny lobster, cooked | 3 oz cooked | 85 | 22.4 | 195 | 175 | 195 | SR 172009 | NEEDS VERIFICATION |
+| egg-poached | us,veg,desinv | breakfast,lunch | 🥚 Poached egg | 1 large | 50 | 6.3 | 100 | 70 | 150 | SR 172186 | NEEDS VERIFICATION |
+| egg-white-liquid | us,veg,desinv | breakfast,lunch,snack | 🥚 Liquid egg whites, pasteurized | 3 tbsp (≈3 oz / 84 g) | 84 | 8.6 | 10 | 140 | 140 | SR 172203 | NEEDS VERIFICATION |
+| kefir-plain | us,desi,veg,desinv | breakfast,snack | 🥛 Kefir, plain, lowfat | 1 cup (243 g) | 243 | 9.2 | 255 | 400 | 95 | SR 170904 | NEEDS VERIFICATION |
+| milk-1pct | us,desi,veg,desinv | breakfast,snack | 🥛 Milk, 1% lowfat | 1 cup (244 g) | 244 | 8.2 | 230 | 365 | 105 | SR 170872 | NEEDS VERIFICATION |
+| milk-fairlife | us,desi,veg,desinv | breakfast,snack | 🥛 fairlife ultra-filtered milk, 2% | 1 cup (240 ml ≈ 240 g) | 240 | 13.0 | 250 | 400 | 120 | BRAND 1789480 | See nv; NEEDS VERIFICATION |
+| string-cheese | us,desi,veg,desinv | lunch,snack | 🧀 String cheese, reduced fat (Sargento) | 1 stick (21 g) | 21 | 6.0 | 100 | 20 | 160 | BRAND 393370 | See nv; NEEDS VERIFICATION |
+| mozzarella-low-moisture | us,desi,veg,desinv | lunch,snack | 🧀 Mozzarella, low-moisture, part-skim | 1 oz (28 g) | 28 | 6.7 | 155 | 55 | 185 | SR 171244 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| cheddar-reduced-fat | us,desi,veg,desinv | lunch,snack | 🧀 Cheddar cheese, reduced fat | 1 slice (21 g) | 21 | 5.7 | 110 | 15 | 130 | SR 171292 | NEEDS VERIFICATION |
+| cottage-no-salt | us,desi,veg,desinv | breakfast,lunch,snack | 🧀 Cottage cheese, 1% milkfat, no salt added | ½ cup (113 g) | 113 | 14.0 | 150 | 95 | 15 | SR 168114 | NEEDS VERIFICATION |
+| besan | us,desi,veg,desinv | breakfast,lunch,dinner | 🥣 Besan (chickpea flour), dry | ¼ cup dry (23 g) | 23 | 5.1 | 75 | 195 | 15 | SR 174288 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| chana-dal-dry | us,desi,veg,desinv | lunch,dinner | 🥣 Chana dal (split chickpeas), dry (Bob's Red Mill) | ¼ cup dry (51 g) | 51 | 11.0 | 250 | 560 | 0 | BRAND 2055007 | See nv; NEEDS VERIFICATION |
+| chickpeas-canned-rinsed | us,desi,veg,desinv | lunch,dinner | 🫘 Chickpeas (chana), canned, drained and rinsed | ½ cup (76 g) | 76 | 5.4 | 60 | 85 | 160 | SR 173801 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| kidney-beans-canned-rinsed | us,desi,veg,desinv | lunch,dinner | 🫘 Kidney beans (rajma), canned, drained and rinsed | ½ cup (79 g) | 79 | 6.4 | 95 | 200 | 165 | SR 175243 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| roasted-chickpeas | us,desi,veg,desinv | snack | 🫘 Roasted chickpeas, barbecue (Three Farmers) | ⅓ cup (30 g) | 30 | 6.0 | 70 | 150 | 85 | BRAND 2428635 | See nv; NEEDS VERIFICATION |
+| green-peas | us,desi,veg,desinv | lunch,dinner | 🟢 Green peas, boiled, no salt | ½ cup (80 g) | 80 | 4.3 | 95 | 215 | 0 | SR 170420 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| fava-beans | us,desi,veg,desinv | lunch,dinner | 🫘 Fava beans (broad beans), boiled, no salt | ½ cup (85 g) | 85 | 6.5 | 105 | 230 | 0 | SR 173753 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| moth-beans | us,desi,veg,desinv | breakfast,lunch,dinner | 🫘 Moth beans (matki), boiled, no salt | ½ cup (88.5 g) | 88.5 | 6.9 | 135 | 270 | 10 | SR 172426 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| adzuki-beans | us,desi,veg,desinv | lunch,dinner | 🫘 Adzuki beans, boiled, no salt | ½ cup (115 g) | 115 | 8.6 | 195 | 610 | 10 | SR 173728 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | lupins | us,veg | snack,lunch | 🫘 Lupini beans, boiled, no salt | ½ cup (83 g) | 83 | 12.9 | 105 | 205 | 0 | SR 172424 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| soybeans-boiled | us,desi,veg | lunch,dinner | 🫘 Soybeans, mature, boiled, no salt | ½ cup (86 g) | 86 | 15.7 | 210 | 445 | 0 | SR 174271 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| soybeans-roasted | us,desi,veg | snack | 🫘 Roasted soybeans (soy nuts), no salt | 1 oz (28 g) | 28 | 10.8 | 100 | 410 | 0 | SR 174300 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| tofu-silken-extra-firm | us,desi,veg | lunch,dinner | 🧈 Silken tofu, extra firm (Mori-Nu) | 1 slice (84 g) | 84 | 6.2 | 85 | 130 | 55 | SR 172462 | NEEDS VERIFICATION |
-| tofu-hard | us,desi,veg | lunch,dinner | 🧈 Hard tofu (nigari) | ¼ block (122 g) | 122 | 15.5 | 280 | 180 | 0 | SR 174291 | NEEDS VERIFICATION |
-| tvp-dry | us,desi,veg | lunch,dinner | 🫘 Soya chunks / TVP (textured vegetable protein), dry | ¼ cup dry (17 g) | 17 | 8.7 | 125 | 420 | 0 | FNDDS 2707451 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| lentil-curry | desi,veg | lunch,dinner | 🥣 Lentil curry (USDA recipe) | 1 cup (240 g) | 240 | 8.8 | 185 | 700 | 920 | FNDDS 2707431 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| flaxseed | us,desi,veg | breakfast,snack | 🌱 Flaxseed, ground | 2 tbsp ground (14 g) | 14 | 2.6 | 90 | 115 | 0 | SR 169414 | NEEDS VERIFICATION |
-| walnuts | us,desi,veg | snack | 🌰 Walnuts | 1 oz (28 g) | 28.35 | 4.3 | 100 | 125 | 0 | SR 170187 | NEEDS VERIFICATION |
-| tahini | us,desi,veg | lunch,snack | 🥣 Tahini (sesame butter) | 2 tbsp (30 g) | 30 | 5.1 | 220 | 125 | 35 | SR 170189 | NEEDS VERIFICATION |
-| sesame-seeds | us,desi,veg | snack | 🌱 Sesame seeds, roasted | 1 oz (28 g) | 28.35 | 4.8 | 180 | 135 | 0 | SR 170151 | NEEDS VERIFICATION |
-| ezekiel-bread | us,desi,veg | breakfast,lunch | 🍞 Ezekiel 4:9 sprouted grain bread, sesame | 1 slice (34 g) | 34 | 4.0 | 80 | 75 | 80 | BRAND 372404 | See nv; NEEDS VERIFICATION |
-| ezekiel-bread-low-sodium | us,desi,veg | breakfast,lunch | 🍞 Ezekiel 4:9 sprouted grain bread, low sodium | 1 slice (34 g) | 34 | 4.0 | 80 | 75 | 0 | BRAND 372408 | See nv; NEEDS VERIFICATION |
-| sprouted-wheat-bread | us,desi,veg | breakfast,lunch | 🍞 Sprouted wheat bread | 1 slice (38 g) | 38 | 5.0 | 65 | 75 | 180 | SR 171850 | NEEDS VERIFICATION |
-| roti | desi,veg | breakfast,lunch,dinner | 🫓 Chapati / roti (USDA recipe) | 1 medium roti (7" / 40 g) | 40 | 3.1 | 65 | 80 | 120 | FNDDS 2707713 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| dosa-masala | desi,veg | breakfast,lunch | 🥞 Masala dosa (dosa with filling, USDA recipe) | 1 small (113 g) | 113 | 6.2 | 80 | 155 | 375 | FNDDS 2709129 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| samosa | desi,veg | snack | 🥟 Samosa (USDA recipe) | 1 small (25 g) | 25 | 1.3 | 20 | 40 | 95 | FNDDS 2708730 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| pakora | desi,veg | snack | 🧆 Pakora (USDA recipe) | 4 pakoras (48 g) | 48 | 2.4 | 30 | 105 | 180 | FNDDS 2710066 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| powder-whey | us,veg | snack | 🥤 Whey protein powder (USDA generic) | ⅓ cup (32 g) | 32 | 25.0 | 425 | 160 | 50 | SR 173180 | See nv; NEEDS VERIFICATION |
-| powder-whey-isolate | us,veg | snack | 🥤 Whey protein isolate powder (USDA generic) | 1 scoop (≈30 g) | 30 | 17.4 | 175 | 260 | 110 | SR 173177 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| powder-soy | us,desi,veg | snack | 🥤 Soy protein powder (USDA generic) | 1 scoop (45 g) | 45 | 25.0 | 570 | 420 | 330 | SR 173181 | See nv; NEEDS VERIFICATION |
-| powder-quest-pb | us,veg | snack | 🥤 Quest protein powder, peanut butter | 1 scoop (30 g) | 30 | 23.0 | 200 | 110 | 190 | BRAND 2338652 | See nv; NEEDS VERIFICATION |
-| powder-isopure | us,veg | snack | 🥤 Isopure whey protein isolate powder | 2 scoops (61 g) | 61 | 50.0 | 500 | 750 | 340 | BRAND 2339518 | See nv; NEEDS VERIFICATION |
-| powder-casein | us,veg | snack | 🥤 Nutricost micellar casein powder, vanilla | ⅓ cup (32 g) | 32 | 24.0 | 335 | 130 | 190 | BRAND 2412811 | See nv; NEEDS VERIFICATION |
-| powder-gol-plant | us,desi,veg | snack | 🥤 Garden of Life organic plant protein powder, coffee | 1 packet (24 g) | 24 | 15.0 | 200 | 50 | 170 | BRAND 2340283 | See nv; NEEDS VERIFICATION |
-| powder-orgain-plant | us,desi,veg | snack | 🥤 Orgain plant-based protein & greens powder, vanilla bean | 2 scoops (49 g) | 49 | 21.0 | 250 | 200 | 320 | BRAND 2338335 | See nv; NEEDS VERIFICATION |
-| bar-quest-mixed-berry | us,desi,veg | snack,breakfast | 🍫 Quest protein bar, mixed berry bliss | 1 bar (60 g) | 60 | 20.0 | 60 | 40 | 210 | BRAND 2669757 | See nv; NEEDS VERIFICATION |
+| soybeans-boiled | us,desi,veg,desinv | lunch,dinner | 🫘 Soybeans, mature, boiled, no salt | ½ cup (86 g) | 86 | 15.7 | 210 | 445 | 0 | SR 174271 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| soybeans-roasted | us,desi,veg,desinv | snack | 🫘 Roasted soybeans (soy nuts), no salt | 1 oz (28 g) | 28 | 10.8 | 100 | 410 | 0 | SR 174300 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| tofu-silken-extra-firm | us,desi,veg,desinv | lunch,dinner | 🧈 Silken tofu, extra firm (Mori-Nu) | 1 slice (84 g) | 84 | 6.2 | 85 | 130 | 55 | SR 172462 | NEEDS VERIFICATION |
+| tofu-hard | us,desi,veg,desinv | lunch,dinner | 🧈 Hard tofu (nigari) | ¼ block (122 g) | 122 | 15.5 | 280 | 180 | 0 | SR 174291 | NEEDS VERIFICATION |
+| tvp-dry | us,desi,veg,desinv | lunch,dinner | 🫘 Soya chunks / TVP (textured vegetable protein), dry | ¼ cup dry (17 g) | 17 | 8.7 | 125 | 420 | 0 | FNDDS 2707451 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| lentil-curry | desi,veg,desinv | lunch,dinner | 🥣 Lentil curry (USDA recipe) | 1 cup (240 g) | 240 | 8.8 | 185 | 700 | 920 | FNDDS 2707431 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| flaxseed | us,desi,veg,desinv | breakfast,snack | 🌱 Flaxseed, ground | 2 tbsp ground (14 g) | 14 | 2.6 | 90 | 115 | 0 | SR 169414 | NEEDS VERIFICATION |
+| walnuts | us,desi,veg,desinv | snack | 🌰 Walnuts | 1 oz (28 g) | 28.35 | 4.3 | 100 | 125 | 0 | SR 170187 | NEEDS VERIFICATION |
+| tahini | us,desi,veg,desinv | lunch,snack | 🥣 Tahini (sesame butter) | 2 tbsp (30 g) | 30 | 5.1 | 220 | 125 | 35 | SR 170189 | NEEDS VERIFICATION |
+| sesame-seeds | us,desi,veg,desinv | snack | 🌱 Sesame seeds, roasted | 1 oz (28 g) | 28.35 | 4.8 | 180 | 135 | 0 | SR 170151 | NEEDS VERIFICATION |
+| ezekiel-bread | us,desi,veg,desinv | breakfast,lunch | 🍞 Ezekiel 4:9 sprouted grain bread, sesame | 1 slice (34 g) | 34 | 4.0 | 80 | 75 | 80 | BRAND 372404 | See nv; NEEDS VERIFICATION |
+| ezekiel-bread-low-sodium | us,desi,veg,desinv | breakfast,lunch | 🍞 Ezekiel 4:9 sprouted grain bread, low sodium | 1 slice (34 g) | 34 | 4.0 | 80 | 75 | 0 | BRAND 372408 | See nv; NEEDS VERIFICATION |
+| sprouted-wheat-bread | us,desi,veg,desinv | breakfast,lunch | 🍞 Sprouted wheat bread | 1 slice (38 g) | 38 | 5.0 | 65 | 75 | 180 | SR 171850 | NEEDS VERIFICATION |
+| roti | desi,veg,desinv | breakfast,lunch,dinner | 🫓 Chapati / roti (USDA recipe) | 1 medium roti (7" / 40 g) | 40 | 3.1 | 65 | 80 | 120 | FNDDS 2707713 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| dosa-masala | desi,veg,desinv | breakfast,lunch | 🥞 Masala dosa (dosa with filling, USDA recipe) | 1 small (113 g) | 113 | 6.2 | 80 | 155 | 375 | FNDDS 2709129 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| samosa | desi,veg,desinv | snack | 🥟 Samosa (USDA recipe) | 1 small (25 g) | 25 | 1.3 | 20 | 40 | 95 | FNDDS 2708730 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| pakora | desi,veg,desinv | snack | 🧆 Pakora (USDA recipe) | 4 pakoras (48 g) | 48 | 2.4 | 30 | 105 | 180 | FNDDS 2710066 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| powder-whey | us,veg,desinv | snack | 🥤 Whey protein powder (USDA generic) | ⅓ cup (32 g) | 32 | 25.0 | 425 | 160 | 50 | SR 173180 | See nv; NEEDS VERIFICATION |
+| powder-whey-isolate | us,veg,desinv | snack | 🥤 Whey protein isolate powder (USDA generic) | 1 scoop (≈30 g) | 30 | 17.4 | 175 | 260 | 110 | SR 173177 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| powder-soy | us,desi,veg,desinv | snack | 🥤 Soy protein powder (USDA generic) | 1 scoop (45 g) | 45 | 25.0 | 570 | 420 | 330 | SR 173181 | See nv; NEEDS VERIFICATION |
+| powder-quest-pb | us,veg,desinv | snack | 🥤 Quest protein powder, peanut butter | 1 scoop (30 g) | 30 | 23.0 | 200 | 110 | 190 | BRAND 2338652 | See nv; NEEDS VERIFICATION |
+| powder-isopure | us,veg,desinv | snack | 🥤 Isopure whey protein isolate powder | 2 scoops (61 g) | 61 | 50.0 | 500 | 750 | 340 | BRAND 2339518 | See nv; NEEDS VERIFICATION |
+| powder-casein | us,veg,desinv | snack | 🥤 Nutricost micellar casein powder, vanilla | ⅓ cup (32 g) | 32 | 24.0 | 335 | 130 | 190 | BRAND 2412811 | See nv; NEEDS VERIFICATION |
+| powder-gol-plant | us,desi,veg,desinv | snack | 🥤 Garden of Life organic plant protein powder, coffee | 1 packet (24 g) | 24 | 15.0 | 200 | 50 | 170 | BRAND 2340283 | See nv; NEEDS VERIFICATION |
+| powder-orgain-plant | us,desi,veg,desinv | snack | 🥤 Orgain plant-based protein & greens powder, vanilla bean | 2 scoops (49 g) | 49 | 21.0 | 250 | 200 | 320 | BRAND 2338335 | See nv; NEEDS VERIFICATION |
+| bar-quest-mixed-berry | us,desi,veg,desinv | snack,breakfast | 🍫 Quest protein bar, mixed berry bliss | 1 bar (60 g) | 60 | 20.0 | 60 | 40 | 210 | BRAND 2669757 | See nv; NEEDS VERIFICATION |
 | bar-built-banana | us | snack,breakfast | 🍫 Built Bar puff, banana cream pie | 1 bar (40 g) | 40 | 17.0 | 35 | 150 | 80 | BRAND 2272146 | See nv; NEEDS VERIFICATION |
-| powder-ascent-vanilla | us,veg | snack | 🥤 Ascent whey protein powder, vanilla bean | 1 scoop (31 g) | 31 | 25.0 | not listed | 160 | 40 | BRAND 2608632 | See nv; NEEDS VERIFICATION |
-| powder-on-gold-vanilla | us,veg | snack | 🥤 Optimum Nutrition Gold Standard 100% Whey powder, vanilla ice cream | 1 scoop (31 g) | 31 | 24.0 | not listed | 150 | 105 | BRAND 2508555 | See nv; NEEDS VERIFICATION |
+| powder-ascent-vanilla | us,veg,desinv | snack | 🥤 Ascent whey protein powder, vanilla bean | 1 scoop (31 g) | 31 | 25.0 | not listed | 160 | 40 | BRAND 2608632 | See nv; NEEDS VERIFICATION |
+| powder-on-gold-vanilla | us,veg,desinv | snack | 🥤 Optimum Nutrition Gold Standard 100% Whey powder, vanilla ice cream | 1 scoop (31 g) | 31 | 24.0 | not listed | 150 | 105 | BRAND 2508555 | See nv; NEEDS VERIFICATION |
 | bar-barebells-caramel-cashew | us | snack,breakfast | 🍫 Barebells protein bar, caramel cashew | 1 bar (55 g) | 55 | 20.0 | not listed | None | 50 | BRAND 2663833 | See nv; NEEDS VERIFICATION |
-| skyr-siggis-plain | us,desi,veg | breakfast,lunch,snack | 🥛 Siggi's Icelandic skyr, plain nonfat | 1 container (150 g) | 150 | 16.0 | not listed | 190 | 55 | BRAND 2744861 | See nv; NEEDS VERIFICATION |
-| skyr-siggis-vanilla | us,desi,veg | breakfast,lunch,snack | 🥛 Siggi's Icelandic skyr, vanilla nonfat | 1 container (150 g) | 150 | 15.0 | not listed | None | 55 | BRAND 2756761 | See nv; NEEDS VERIFICATION |
-| seitan-sweet-earth | us,desi,veg | lunch,dinner | 🌾 Seitan slices, traditional (Sweet Earth) | 3 oz (85 g) | 85 | 22.0 | not listed | 100 | 340 | BRAND 2658596 | See nv; NEEDS VERIFICATION |
-| powder-pea-now | us,desi,veg | snack | 🥤 NOW pea protein powder | 1 scoop (33 g) | 33 | 24.0 | not listed | 85 | 320 | BRAND 2586352 | See nv; NEEDS VERIFICATION |
-| bar-aloha-cookie-dough | us,desi,veg | snack,breakfast | 🍫 ALOHA organic protein bar, chocolate chip cookie dough | 1 bar (56 g) | 56 | 14.0 | not listed | 110 | 105 | BRAND 2652715 | See nv; NEEDS VERIFICATION |
-| bar-iqbar-choc-sea-salt | us,desi,veg | snack,breakfast | 🍫 IQBAR, chocolate sea salt | 1 bar (45 g) | 45 | 12.0 | not listed | 140 | 140 | BRAND 2663640 | See nv; NEEDS VERIFICATION |
-| bar-larabar-protein-pb-choc | us,desi,veg | snack,breakfast | 🍫 Larabar Protein, peanut butter chocolate | 1 bar (45 g) | 45 | 12.0 | not listed | 200 | 180 | BRAND 2772242 | See nv; NEEDS VERIFICATION |
-| bar-gomacro-oatmeal-choc | us,desi,veg | snack,breakfast | 🍫 GoMacro MacroBar, oatmeal chocolate chip | 1 bar (65 g) | 65 | 12.0 | not listed | 155 | 60 | BRAND 2664498 | See nv; NEEDS VERIFICATION |
+| skyr-siggis-plain | us,desi,veg,desinv | breakfast,lunch,snack | 🥛 Siggi's Icelandic skyr, plain nonfat | 1 container (150 g) | 150 | 16.0 | not listed | 190 | 55 | BRAND 2744861 | See nv; NEEDS VERIFICATION |
+| skyr-siggis-vanilla | us,desi,veg,desinv | breakfast,lunch,snack | 🥛 Siggi's Icelandic skyr, vanilla nonfat | 1 container (150 g) | 150 | 15.0 | not listed | None | 55 | BRAND 2756761 | See nv; NEEDS VERIFICATION |
+| seitan-sweet-earth | us,desi,veg,desinv | lunch,dinner | 🌾 Seitan slices, traditional (Sweet Earth) | 3 oz (85 g) | 85 | 22.0 | not listed | 100 | 340 | BRAND 2658596 | See nv; NEEDS VERIFICATION |
+| powder-pea-now | us,desi,veg,desinv | snack | 🥤 NOW pea protein powder | 1 scoop (33 g) | 33 | 24.0 | not listed | 85 | 320 | BRAND 2586352 | See nv; NEEDS VERIFICATION |
+| bar-aloha-cookie-dough | us,desi,veg,desinv | snack,breakfast | 🍫 ALOHA organic protein bar, chocolate chip cookie dough | 1 bar (56 g) | 56 | 14.0 | not listed | 110 | 105 | BRAND 2652715 | See nv; NEEDS VERIFICATION |
+| bar-iqbar-choc-sea-salt | us,desi,veg,desinv | snack,breakfast | 🍫 IQBAR, chocolate sea salt | 1 bar (45 g) | 45 | 12.0 | not listed | 140 | 140 | BRAND 2663640 | See nv; NEEDS VERIFICATION |
+| bar-larabar-protein-pb-choc | us,desi,veg,desinv | snack,breakfast | 🍫 Larabar Protein, peanut butter chocolate | 1 bar (45 g) | 45 | 12.0 | not listed | 200 | 180 | BRAND 2772242 | See nv; NEEDS VERIFICATION |
+| bar-gomacro-oatmeal-choc | us,desi,veg,desinv | snack,breakfast | 🍫 GoMacro MacroBar, oatmeal chocolate chip | 1 bar (65 g) | 65 | 12.0 | not listed | 155 | 60 | BRAND 2664498 | See nv; NEEDS VERIFICATION |
 
 ## Per-card source text and notes
 
@@ -2244,6 +2245,85 @@ Total foods: **246** (235 before the Dec 26 additions)
 - Card source line: USDA FoodData Central, Branded Foods (GOMACRO), FDC 2664498: OATMEAL CHOCOLATE CHIP MACROBAR, OATMEAL CHOCOLATE CHIP; 18.46 g protein / P not listed / 237 mg K / 92 mg Na per 100 g; serving label serving 65 GRM
 - Meal roles (editorial): snack, breakfast
 - NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). USDA lists no phosphorus for this product; potassium is listed.
+### 🍛 Chicken curry (USDA recipe) (`chicken-curry`)
+- USDA description: Chicken curry
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 6.48 g; P 78.0 mg; K 280.0 mg; Na 376.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706437: Chicken curry; 6.48 g protein / 78 mg P / 280 mg K / 376 mg Na per 100 g; serving 1 × 240 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍛 Fish curry (USDA recipe) (`fish-curry`)
+- USDA description: Fish curry
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 4.94 g; P 90.0 mg; K 275.0 mg; Na 351.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706460: Fish curry; 4.94 g protein / 90 mg P / 275 mg K / 351 mg Na per 100 g; serving 1 × 240 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍚 Chicken biryani (USDA recipe) (`chicken-biryani`)
+- USDA description: Biryani with chicken
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 7.15 g; P 93.0 mg; K 256.0 mg; Na 161.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706538: Biryani with chicken; 7.15 g protein / 93 mg P / 256 mg K / 161 mg Na per 100 g; serving 1 × 196 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍚 Meat biryani (USDA recipe) (`meat-biryani`)
+- USDA description: Biryani with meat
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 8.5 g; P 76.0 mg; K 229.0 mg; Na 98.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706490: Biryani with meat; 8.5 g protein / 76 mg P / 229 mg K / 98 mg Na per 100 g; serving 1 × 196 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary. USDA description is 'Biryani with meat'; the meat type is not specified.
+
+### 🐐 Goat, roasted (`goat-roasted`)
+- USDA description: Game meat, goat, cooked, roasted
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 27.1 g; P 201.0 mg; K 405.0 mg; Na 86.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 175304: Game meat, goat, cooked, roasted; 27.1 g protein / 201 mg P / 405 mg K / 86 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🍖 Lamb or mutton with gravy (USDA recipe) (`lamb-mutton-gravy`)
+- USDA description: Lamb or mutton with gravy
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 17.29 g; P 137.0 mg; K 228.0 mg; Na 359.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706413: Lamb or mutton with gravy; 17.29 g protein / 137 mg P / 228 mg K / 359 mg Na per 100 g; serving 1 × 244 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary. Closest USDA survey record to a lamb/mutton curry; it is gravy-based, not labeled curry.
+
+### 🍢 Chicken shish kabob with vegetables (USDA recipe) (`chicken-kabob`)
+- USDA description: Chicken or turkey shish kabob with vegetables, excluding potatoes
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 13.04 g; P 133.0 mg; K 250.0 mg; Na 346.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706783: Chicken or turkey shish kabob with vegetables, excluding potatoes; 13.04 g protein / 133 mg P / 250 mg K / 346 mg Na per 100 g; serving 1 × 202 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary. USDA description says 'Chicken or turkey'.
+
+### 🍢 Lamb shish kabob with vegetables (USDA recipe) (`lamb-kabob`)
+- USDA description: Lamb shish kabob with vegetables, excluding potatoes
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 12.02 g; P 111.0 mg; K 265.0 mg; Na 222.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706780: Lamb shish kabob with vegetables, excluding potatoes; 12.02 g protein / 111 mg P / 265 mg K / 222 mg Na per 100 g; serving 1 × 202 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍢 Shrimp shish kabob with vegetables (USDA recipe) (`shrimp-kabob`)
+- USDA description: Shrimp shish kabob with vegetables, excluding potatoes
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 11.23 g; P 164.0 mg; K 201.0 mg; Na 240.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706855: Shrimp shish kabob with vegetables, excluding potatoes; 11.23 g protein / 164 mg P / 201 mg K / 240 mg Na per 100 g; serving 1 × 202 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍳 Vegetable omelet / scrambled eggs with tomato & greens (USDA recipe) (`egg-omelet-veg`)
+- USDA description: Egg omelet or scrambled egg, with tomatoes and dark-green vegetables, NS as to fat
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 10.34 g; P 155.0 mg; K 155.0 mg; Na 222.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2707237: Egg omelet or scrambled egg, with tomatoes and dark-green vegetables,…; 10.34 g protein / 155 mg P / 155 mg K / 222 mg Na per 100 g; serving 1 × 75 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): breakfast, lunch
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary. Closest USDA survey record to a masala omelet / egg bhurji; not labeled as either.
+
 
 ## Sign-off
 
@@ -2426,65 +2506,65 @@ New foods by tab: us 55, veg 45, desi 37.
 
 | ID | Sets | Food | Serving | Protein g | P mg | K mg | Na mg | Dataset | FDC ID | Flag |
 |---|---|---|---|---:|---:|---:|---:|---|---:|---|
-| chicken-breast-grilled | us | 🍗 Chicken breast, grilled, skinless | 3 oz cooked | 26.0 | 220 | 330 | 45 | SR Legacy | 171534 |  |
-| chicken-rotisserie-thigh | us | 🍗 Rotisserie chicken thigh, BBQ, meat only | 3 oz cooked | 20.5 | 185 | 225 | 285 | SR Legacy | 171118 |  |
+| chicken-breast-grilled | us,desinv | 🍗 Chicken breast, grilled, skinless | 3 oz cooked | 26.0 | 220 | 330 | 45 | SR Legacy | 171534 |  |
+| chicken-rotisserie-thigh | us,desinv | 🍗 Rotisserie chicken thigh, BBQ, meat only | 3 oz cooked | 20.5 | 185 | 225 | 285 | SR Legacy | 171118 |  |
 | turkey-deli-low-salt | us | 🦃 Deli turkey breast, low salt | 2 oz (57 g) | 12.4 | 90 | 120 | 440 | SR Legacy | 174572 | HIGH SODIUM |
 | bison-ground | us | 🥩 Ground bison, grass-fed, cooked | 3 oz cooked | 21.6 | 180 | 300 | 65 | SR Legacy | 173847 |  |
-| salmon-wild | us | 🐟 Atlantic salmon, wild, cooked | 3 oz cooked | 21.6 | 220 | 535 | 50 | SR Legacy | 171998 |  |
-| salmon-canned | us | 🐟 Canned pink salmon, drained, no skin or bones | 3 oz drained | 20.9 | 215 | 275 | 320 | SR Legacy | 173724 |  |
-| cod-pacific | us | 🐟 Pacific cod, cooked | 3 oz cooked | 17.4 | 175 | 315 | 115 | SR Legacy | 175178 |  |
-| tuna-white-canned | us | 🐟 Canned white (albacore) tuna in water, drained | 3 oz drained | 20.1 | 185 | 200 | 320 | SR Legacy | 175158 |  |
-| tuna-light-no-salt | us | 🐟 Canned light tuna in water, no salt added, drained | 3 oz drained | 21.7 | 140 | 200 | 40 | SR Legacy | 171986 |  |
-| sea-bass | us | 🐟 Sea bass, cooked | 3 oz cooked | 20.1 | 210 | 280 | 75 | SR Legacy | 173694 |  |
-| rockfish | us | 🐟 Pacific rockfish, cooked | 3 oz cooked | 18.9 | 210 | 395 | 75 | SR Legacy | 175131 |  |
-| orange-roughy | us | 🐟 Orange roughy, cooked | 3 oz cooked | 19.2 | 85 | 155 | 60 | SR Legacy | 174251 |  |
-| mussels | us | 🦪 Mussels, cooked | 3 oz cooked | 20.2 | 240 | 230 | 315 | SR Legacy | 174217 |  |
-| spiny-lobster | us | 🦞 Spiny lobster, cooked | 3 oz cooked | 22.4 | 195 | 175 | 195 | SR Legacy | 172009 |  |
-| egg-poached | us,veg | 🥚 Poached egg | 1 large | 6.3 | 100 | 70 | 150 | SR Legacy | 172186 |  |
-| egg-white-liquid | us,veg | 🥚 Liquid egg whites, pasteurized | 3 tbsp (≈3 oz / 84 g) | 8.6 | 10 | 140 | 140 | SR Legacy | 172203 |  |
-| kefir-plain | us,desi,veg | 🥛 Kefir, plain, lowfat | 1 cup (243 g) | 9.2 | 255 | 400 | 95 | SR Legacy | 170904 |  |
-| milk-1pct | us,desi,veg | 🥛 Milk, 1% lowfat | 1 cup (244 g) | 8.2 | 230 | 365 | 105 | SR Legacy | 170872 |  |
-| milk-fairlife | us,desi,veg | 🥛 fairlife ultra-filtered milk, 2% | 1 cup (240 ml ≈ 240 g) | 13.0 | 250 | 400 | 120 | Branded Foods (label) | 1789480 | BRANDED LABEL |
-| string-cheese | us,desi,veg | 🧀 String cheese, reduced fat (Sargento) | 1 stick (21 g) | 6.0 | 100 | 20 | 160 | Branded Foods (label) | 393370 | BRANDED LABEL |
-| mozzarella-low-moisture | us,desi,veg | 🧀 Mozzarella, low-moisture, part-skim | 1 oz (28 g) | 6.7 | 155 | 55 | 185 | SR Legacy | 171244 |  |
-| cheddar-reduced-fat | us,desi,veg | 🧀 Cheddar cheese, reduced fat | 1 slice (21 g) | 5.7 | 110 | 15 | 130 | SR Legacy | 171292 |  |
-| cottage-no-salt | us,desi,veg | 🧀 Cottage cheese, 1% milkfat, no salt added | ½ cup (113 g) | 14.0 | 150 | 95 | 15 | SR Legacy | 168114 |  |
-| besan | us,desi,veg | 🥣 Besan (chickpea flour), dry | ¼ cup dry (23 g) | 5.1 | 75 | 195 | 15 | SR Legacy | 174288 | DRY / UNCOOKED |
-| chana-dal-dry | us,desi,veg | 🥣 Chana dal (split chickpeas), dry (Bob's Red Mill) | ¼ cup dry (51 g) | 11.0 | 250 | 560 | 0 | Branded Foods (label) | 2055007 | BRANDED LABEL; DRY / UNCOOKED |
-| chickpeas-canned-rinsed | us,desi,veg | 🫘 Chickpeas (chana), canned, drained and rinsed | ½ cup (76 g) | 5.4 | 60 | 85 | 160 | SR Legacy | 173801 |  |
-| kidney-beans-canned-rinsed | us,desi,veg | 🫘 Kidney beans (rajma), canned, drained and rinsed | ½ cup (79 g) | 6.4 | 95 | 200 | 165 | SR Legacy | 175243 |  |
-| roasted-chickpeas | us,desi,veg | 🫘 Roasted chickpeas, barbecue (Three Farmers) | ⅓ cup (30 g) | 6.0 | 70 | 150 | 85 | Branded Foods (label) | 2428635 | BRANDED LABEL |
-| green-peas | us,desi,veg | 🟢 Green peas, boiled, no salt | ½ cup (80 g) | 4.3 | 95 | 215 | 0 | SR Legacy | 170420 |  |
-| fava-beans | us,desi,veg | 🫘 Fava beans (broad beans), boiled, no salt | ½ cup (85 g) | 6.5 | 105 | 230 | 0 | SR Legacy | 173753 |  |
-| moth-beans | us,desi,veg | 🫘 Moth beans (matki), boiled, no salt | ½ cup (88.5 g) | 6.9 | 135 | 270 | 10 | SR Legacy | 172426 |  |
-| adzuki-beans | us,desi,veg | 🫘 Adzuki beans, boiled, no salt | ½ cup (115 g) | 8.6 | 195 | 610 | 10 | SR Legacy | 173728 |  |
+| salmon-wild | us,desinv | 🐟 Atlantic salmon, wild, cooked | 3 oz cooked | 21.6 | 220 | 535 | 50 | SR Legacy | 171998 |  |
+| salmon-canned | us,desinv | 🐟 Canned pink salmon, drained, no skin or bones | 3 oz drained | 20.9 | 215 | 275 | 320 | SR Legacy | 173724 |  |
+| cod-pacific | us,desinv | 🐟 Pacific cod, cooked | 3 oz cooked | 17.4 | 175 | 315 | 115 | SR Legacy | 175178 |  |
+| tuna-white-canned | us,desinv | 🐟 Canned white (albacore) tuna in water, drained | 3 oz drained | 20.1 | 185 | 200 | 320 | SR Legacy | 175158 |  |
+| tuna-light-no-salt | us,desinv | 🐟 Canned light tuna in water, no salt added, drained | 3 oz drained | 21.7 | 140 | 200 | 40 | SR Legacy | 171986 |  |
+| sea-bass | us,desinv | 🐟 Sea bass, cooked | 3 oz cooked | 20.1 | 210 | 280 | 75 | SR Legacy | 173694 |  |
+| rockfish | us,desinv | 🐟 Pacific rockfish, cooked | 3 oz cooked | 18.9 | 210 | 395 | 75 | SR Legacy | 175131 |  |
+| orange-roughy | us,desinv | 🐟 Orange roughy, cooked | 3 oz cooked | 19.2 | 85 | 155 | 60 | SR Legacy | 174251 |  |
+| mussels | us,desinv | 🦪 Mussels, cooked | 3 oz cooked | 20.2 | 240 | 230 | 315 | SR Legacy | 174217 |  |
+| spiny-lobster | us,desinv | 🦞 Spiny lobster, cooked | 3 oz cooked | 22.4 | 195 | 175 | 195 | SR Legacy | 172009 |  |
+| egg-poached | us,veg,desinv | 🥚 Poached egg | 1 large | 6.3 | 100 | 70 | 150 | SR Legacy | 172186 |  |
+| egg-white-liquid | us,veg,desinv | 🥚 Liquid egg whites, pasteurized | 3 tbsp (≈3 oz / 84 g) | 8.6 | 10 | 140 | 140 | SR Legacy | 172203 |  |
+| kefir-plain | us,desi,veg,desinv | 🥛 Kefir, plain, lowfat | 1 cup (243 g) | 9.2 | 255 | 400 | 95 | SR Legacy | 170904 |  |
+| milk-1pct | us,desi,veg,desinv | 🥛 Milk, 1% lowfat | 1 cup (244 g) | 8.2 | 230 | 365 | 105 | SR Legacy | 170872 |  |
+| milk-fairlife | us,desi,veg,desinv | 🥛 fairlife ultra-filtered milk, 2% | 1 cup (240 ml ≈ 240 g) | 13.0 | 250 | 400 | 120 | Branded Foods (label) | 1789480 | BRANDED LABEL |
+| string-cheese | us,desi,veg,desinv | 🧀 String cheese, reduced fat (Sargento) | 1 stick (21 g) | 6.0 | 100 | 20 | 160 | Branded Foods (label) | 393370 | BRANDED LABEL |
+| mozzarella-low-moisture | us,desi,veg,desinv | 🧀 Mozzarella, low-moisture, part-skim | 1 oz (28 g) | 6.7 | 155 | 55 | 185 | SR Legacy | 171244 |  |
+| cheddar-reduced-fat | us,desi,veg,desinv | 🧀 Cheddar cheese, reduced fat | 1 slice (21 g) | 5.7 | 110 | 15 | 130 | SR Legacy | 171292 |  |
+| cottage-no-salt | us,desi,veg,desinv | 🧀 Cottage cheese, 1% milkfat, no salt added | ½ cup (113 g) | 14.0 | 150 | 95 | 15 | SR Legacy | 168114 |  |
+| besan | us,desi,veg,desinv | 🥣 Besan (chickpea flour), dry | ¼ cup dry (23 g) | 5.1 | 75 | 195 | 15 | SR Legacy | 174288 | DRY / UNCOOKED |
+| chana-dal-dry | us,desi,veg,desinv | 🥣 Chana dal (split chickpeas), dry (Bob's Red Mill) | ¼ cup dry (51 g) | 11.0 | 250 | 560 | 0 | Branded Foods (label) | 2055007 | BRANDED LABEL; DRY / UNCOOKED |
+| chickpeas-canned-rinsed | us,desi,veg,desinv | 🫘 Chickpeas (chana), canned, drained and rinsed | ½ cup (76 g) | 5.4 | 60 | 85 | 160 | SR Legacy | 173801 |  |
+| kidney-beans-canned-rinsed | us,desi,veg,desinv | 🫘 Kidney beans (rajma), canned, drained and rinsed | ½ cup (79 g) | 6.4 | 95 | 200 | 165 | SR Legacy | 175243 |  |
+| roasted-chickpeas | us,desi,veg,desinv | 🫘 Roasted chickpeas, barbecue (Three Farmers) | ⅓ cup (30 g) | 6.0 | 70 | 150 | 85 | Branded Foods (label) | 2428635 | BRANDED LABEL |
+| green-peas | us,desi,veg,desinv | 🟢 Green peas, boiled, no salt | ½ cup (80 g) | 4.3 | 95 | 215 | 0 | SR Legacy | 170420 |  |
+| fava-beans | us,desi,veg,desinv | 🫘 Fava beans (broad beans), boiled, no salt | ½ cup (85 g) | 6.5 | 105 | 230 | 0 | SR Legacy | 173753 |  |
+| moth-beans | us,desi,veg,desinv | 🫘 Moth beans (matki), boiled, no salt | ½ cup (88.5 g) | 6.9 | 135 | 270 | 10 | SR Legacy | 172426 |  |
+| adzuki-beans | us,desi,veg,desinv | 🫘 Adzuki beans, boiled, no salt | ½ cup (115 g) | 8.6 | 195 | 610 | 10 | SR Legacy | 173728 |  |
 | lupins | us,veg | 🫘 Lupini beans, boiled, no salt | ½ cup (83 g) | 12.9 | 105 | 205 | 0 | SR Legacy | 172424 |  |
-| soybeans-boiled | us,desi,veg | 🫘 Soybeans, mature, boiled, no salt | ½ cup (86 g) | 15.7 | 210 | 445 | 0 | SR Legacy | 174271 |  |
-| soybeans-roasted | us,desi,veg | 🫘 Roasted soybeans (soy nuts), no salt | 1 oz (28 g) | 10.8 | 100 | 410 | 0 | SR Legacy | 174300 |  |
-| tofu-silken-extra-firm | us,desi,veg | 🧈 Silken tofu, extra firm (Mori-Nu) | 1 slice (84 g) | 6.2 | 85 | 130 | 55 | SR Legacy | 172462 |  |
-| tofu-hard | us,desi,veg | 🧈 Hard tofu (nigari) | ¼ block (122 g) | 15.5 | 280 | 180 | 0 | SR Legacy | 174291 |  |
-| tvp-dry | us,desi,veg | 🫘 Soya chunks / TVP (textured vegetable protein), dry | ¼ cup dry (17 g) | 8.7 | 125 | 420 | 0 | FNDDS 2021-2023 | 2707451 | FNDDS RECIPE; DRY / UNCOOKED |
-| lentil-curry | desi,veg | 🥣 Lentil curry (USDA recipe) | 1 cup (240 g) | 8.8 | 185 | 700 | 920 | FNDDS 2021-2023 | 2707431 | FNDDS RECIPE; HIGH SODIUM |
-| flaxseed | us,desi,veg | 🌱 Flaxseed, ground | 2 tbsp ground (14 g) | 2.6 | 90 | 115 | 0 | SR Legacy | 169414 |  |
-| walnuts | us,desi,veg | 🌰 Walnuts | 1 oz (28 g) | 4.3 | 100 | 125 | 0 | SR Legacy | 170187 |  |
-| tahini | us,desi,veg | 🥣 Tahini (sesame butter) | 2 tbsp (30 g) | 5.1 | 220 | 125 | 35 | SR Legacy | 170189 |  |
-| sesame-seeds | us,desi,veg | 🌱 Sesame seeds, roasted | 1 oz (28 g) | 4.8 | 180 | 135 | 0 | SR Legacy | 170151 |  |
-| ezekiel-bread | us,desi,veg | 🍞 Ezekiel 4:9 sprouted grain bread, sesame | 1 slice (34 g) | 4.0 | 80 | 75 | 80 | Branded Foods (label) | 372404 | BRANDED LABEL |
-| ezekiel-bread-low-sodium | us,desi,veg | 🍞 Ezekiel 4:9 sprouted grain bread, low sodium | 1 slice (34 g) | 4.0 | 80 | 75 | 0 | Branded Foods (label) | 372408 | BRANDED LABEL |
-| sprouted-wheat-bread | us,desi,veg | 🍞 Sprouted wheat bread | 1 slice (38 g) | 5.0 | 65 | 75 | 180 | SR Legacy | 171850 |  |
-| roti | desi,veg | 🫓 Chapati / roti (USDA recipe) | 1 medium roti (7" / 40 g) | 3.1 | 65 | 80 | 120 | FNDDS 2021-2023 | 2707713 | FNDDS RECIPE |
-| dosa-masala | desi,veg | 🥞 Masala dosa (dosa with filling, USDA recipe) | 1 small (113 g) | 6.2 | 80 | 155 | 375 | FNDDS 2021-2023 | 2709129 | FNDDS RECIPE |
-| samosa | desi,veg | 🥟 Samosa (USDA recipe) | 1 small (25 g) | 1.3 | 20 | 40 | 95 | FNDDS 2021-2023 | 2708730 | FNDDS RECIPE |
-| pakora | desi,veg | 🧆 Pakora (USDA recipe) | 4 pakoras (48 g) | 2.4 | 30 | 105 | 180 | FNDDS 2021-2023 | 2710066 | FNDDS RECIPE |
-| powder-whey | us,veg | 🥤 Whey protein powder (USDA generic) | ⅓ cup (32 g) | 25.0 | 425 | 160 | 50 | SR Legacy | 173180 |  |
-| powder-whey-isolate | us,veg | 🥤 Whey protein isolate powder (USDA generic) | 1 scoop (≈30 g) | 17.4 | 175 | 260 | 110 | SR Legacy | 173177 |  |
-| powder-soy | us,desi,veg | 🥤 Soy protein powder (USDA generic) | 1 scoop (45 g) | 25.0 | 570 | 420 | 330 | SR Legacy | 173181 |  |
-| powder-quest-pb | us,veg | 🥤 Quest protein powder, peanut butter | 1 scoop (30 g) | 23.0 | 200 | 110 | 190 | Branded Foods (label) | 2338652 | BRANDED LABEL |
-| powder-isopure | us,veg | 🥤 Isopure whey protein isolate powder | 2 scoops (61 g) | 50.0 | 500 | 750 | 340 | Branded Foods (label) | 2339518 | BRANDED LABEL |
-| powder-casein | us,veg | 🥤 Nutricost micellar casein powder, vanilla | ⅓ cup (32 g) | 24.0 | 335 | 130 | 190 | Branded Foods (label) | 2412811 | BRANDED LABEL |
-| powder-gol-plant | us,desi,veg | 🥤 Garden of Life organic plant protein powder, coffee | 1 packet (24 g) | 15.0 | 200 | 50 | 170 | Branded Foods (label) | 2340283 | BRANDED LABEL |
-| powder-orgain-plant | us,desi,veg | 🥤 Orgain plant-based protein & greens powder, vanilla bean | 2 scoops (49 g) | 21.0 | 250 | 200 | 320 | Branded Foods (label) | 2338335 | BRANDED LABEL |
-| bar-quest-mixed-berry | us,desi,veg | 🍫 Quest protein bar, mixed berry bliss | 1 bar (60 g) | 20.0 | 60 | 40 | 210 | Branded Foods (label) | 2669757 | BRANDED LABEL |
+| soybeans-boiled | us,desi,veg,desinv | 🫘 Soybeans, mature, boiled, no salt | ½ cup (86 g) | 15.7 | 210 | 445 | 0 | SR Legacy | 174271 |  |
+| soybeans-roasted | us,desi,veg,desinv | 🫘 Roasted soybeans (soy nuts), no salt | 1 oz (28 g) | 10.8 | 100 | 410 | 0 | SR Legacy | 174300 |  |
+| tofu-silken-extra-firm | us,desi,veg,desinv | 🧈 Silken tofu, extra firm (Mori-Nu) | 1 slice (84 g) | 6.2 | 85 | 130 | 55 | SR Legacy | 172462 |  |
+| tofu-hard | us,desi,veg,desinv | 🧈 Hard tofu (nigari) | ¼ block (122 g) | 15.5 | 280 | 180 | 0 | SR Legacy | 174291 |  |
+| tvp-dry | us,desi,veg,desinv | 🫘 Soya chunks / TVP (textured vegetable protein), dry | ¼ cup dry (17 g) | 8.7 | 125 | 420 | 0 | FNDDS 2021-2023 | 2707451 | FNDDS RECIPE; DRY / UNCOOKED |
+| lentil-curry | desi,veg,desinv | 🥣 Lentil curry (USDA recipe) | 1 cup (240 g) | 8.8 | 185 | 700 | 920 | FNDDS 2021-2023 | 2707431 | FNDDS RECIPE; HIGH SODIUM |
+| flaxseed | us,desi,veg,desinv | 🌱 Flaxseed, ground | 2 tbsp ground (14 g) | 2.6 | 90 | 115 | 0 | SR Legacy | 169414 |  |
+| walnuts | us,desi,veg,desinv | 🌰 Walnuts | 1 oz (28 g) | 4.3 | 100 | 125 | 0 | SR Legacy | 170187 |  |
+| tahini | us,desi,veg,desinv | 🥣 Tahini (sesame butter) | 2 tbsp (30 g) | 5.1 | 220 | 125 | 35 | SR Legacy | 170189 |  |
+| sesame-seeds | us,desi,veg,desinv | 🌱 Sesame seeds, roasted | 1 oz (28 g) | 4.8 | 180 | 135 | 0 | SR Legacy | 170151 |  |
+| ezekiel-bread | us,desi,veg,desinv | 🍞 Ezekiel 4:9 sprouted grain bread, sesame | 1 slice (34 g) | 4.0 | 80 | 75 | 80 | Branded Foods (label) | 372404 | BRANDED LABEL |
+| ezekiel-bread-low-sodium | us,desi,veg,desinv | 🍞 Ezekiel 4:9 sprouted grain bread, low sodium | 1 slice (34 g) | 4.0 | 80 | 75 | 0 | Branded Foods (label) | 372408 | BRANDED LABEL |
+| sprouted-wheat-bread | us,desi,veg,desinv | 🍞 Sprouted wheat bread | 1 slice (38 g) | 5.0 | 65 | 75 | 180 | SR Legacy | 171850 |  |
+| roti | desi,veg,desinv | 🫓 Chapati / roti (USDA recipe) | 1 medium roti (7" / 40 g) | 3.1 | 65 | 80 | 120 | FNDDS 2021-2023 | 2707713 | FNDDS RECIPE |
+| dosa-masala | desi,veg,desinv | 🥞 Masala dosa (dosa with filling, USDA recipe) | 1 small (113 g) | 6.2 | 80 | 155 | 375 | FNDDS 2021-2023 | 2709129 | FNDDS RECIPE |
+| samosa | desi,veg,desinv | 🥟 Samosa (USDA recipe) | 1 small (25 g) | 1.3 | 20 | 40 | 95 | FNDDS 2021-2023 | 2708730 | FNDDS RECIPE |
+| pakora | desi,veg,desinv | 🧆 Pakora (USDA recipe) | 4 pakoras (48 g) | 2.4 | 30 | 105 | 180 | FNDDS 2021-2023 | 2710066 | FNDDS RECIPE |
+| powder-whey | us,veg,desinv | 🥤 Whey protein powder (USDA generic) | ⅓ cup (32 g) | 25.0 | 425 | 160 | 50 | SR Legacy | 173180 |  |
+| powder-whey-isolate | us,veg,desinv | 🥤 Whey protein isolate powder (USDA generic) | 1 scoop (≈30 g) | 17.4 | 175 | 260 | 110 | SR Legacy | 173177 |  |
+| powder-soy | us,desi,veg,desinv | 🥤 Soy protein powder (USDA generic) | 1 scoop (45 g) | 25.0 | 570 | 420 | 330 | SR Legacy | 173181 |  |
+| powder-quest-pb | us,veg,desinv | 🥤 Quest protein powder, peanut butter | 1 scoop (30 g) | 23.0 | 200 | 110 | 190 | Branded Foods (label) | 2338652 | BRANDED LABEL |
+| powder-isopure | us,veg,desinv | 🥤 Isopure whey protein isolate powder | 2 scoops (61 g) | 50.0 | 500 | 750 | 340 | Branded Foods (label) | 2339518 | BRANDED LABEL |
+| powder-casein | us,veg,desinv | 🥤 Nutricost micellar casein powder, vanilla | ⅓ cup (32 g) | 24.0 | 335 | 130 | 190 | Branded Foods (label) | 2412811 | BRANDED LABEL |
+| powder-gol-plant | us,desi,veg,desinv | 🥤 Garden of Life organic plant protein powder, coffee | 1 packet (24 g) | 15.0 | 200 | 50 | 170 | Branded Foods (label) | 2340283 | BRANDED LABEL |
+| powder-orgain-plant | us,desi,veg,desinv | 🥤 Orgain plant-based protein & greens powder, vanilla bean | 2 scoops (49 g) | 21.0 | 250 | 200 | 320 | Branded Foods (label) | 2338335 | BRANDED LABEL |
+| bar-quest-mixed-berry | us,desi,veg,desinv | 🍫 Quest protein bar, mixed berry bliss | 1 bar (60 g) | 20.0 | 60 | 40 | 210 | Branded Foods (label) | 2669757 | BRANDED LABEL |
 | bar-built-banana | us | 🍫 Built Bar puff, banana cream pie | 1 bar (40 g) | 17.0 | 35 | 150 | 80 | Branded Foods (label) | 2272146 | BRANDED LABEL; GELATIN + COLLAGEN: Everyday US only |
 
 ### Existing foods newly added to the Desi vegetarian tab
@@ -2540,17 +2620,27 @@ All were skipped earlier only because USDA lists no phosphorus. Each has a verif
 
 | id | Food | USDA FDC ID | Dataset | Serving | Protein (g) | Sodium (mg) | P | K (mg) | Sets |
 |---|---|---:|---|---|---:|---:|---|---:|---|
-| powder-ascent-vanilla | Ascent whey protein powder, vanilla bean | 2608632 | Branded (ASCENT), 2023-07-13 | 1 scoop (31 g) | 25.0 | 40 | not listed | 160 | us, veg |
-| powder-on-gold-vanilla | Optimum Nutrition Gold Standard 100% Whey powder, vanilla ice cream | 2508555 | Branded (OPTIMUM NUTRITION), 2023-03-16 | 1 scoop (31 g) | 24.0 | 105 | not listed | 150 | us, veg |
-| bar-barebells-caramel-cashew | Barebells protein bar, caramel cashew | 2663833 | Branded (BAREBELLS), 2023-11-16 | 1 bar (55 g) | 20.0 | 50 | not listed | not listed | us |
-| skyr-siggis-plain | Siggi's Icelandic skyr, plain nonfat | 2744861 | Branded (siggi's), 2025-11-20 | 1 container (150 g) | 16.0 | 55 | not listed | 190 | us, veg, desi |
-| skyr-siggis-vanilla | Siggi's Icelandic skyr, vanilla nonfat | 2756761 | Branded (Siggi's), 2026-04-23 | 1 container (150 g) | 15.0 | 55 | not listed | not listed | us, veg, desi |
-| seitan-sweet-earth | Seitan slices, traditional (Sweet Earth) | 2658596 | Branded (SWEET EARTH), 2023-10-26 | 3 oz (85 g) | 22.0 | 340 | not listed | 100 | us, veg, desi |
-| powder-pea-now | NOW pea protein powder | 2586352 | Branded (NOW), 2023-06-29 | 1 scoop (33 g) | 24.0 | 320 | not listed | 85 | us, veg, desi |
-| bar-aloha-cookie-dough | ALOHA organic protein bar, chocolate chip cookie dough | 2652715 | Branded (ALOHA), 2023-10-26 | 1 bar (56 g) | 14.0 | 105 | not listed | 110 | us, veg, desi |
-| bar-iqbar-choc-sea-salt | IQBAR, chocolate sea salt | 2663640 | Branded (IQBAR), 2023-11-16 | 1 bar (45 g) | 12.0 | 140 | not listed | 140 | us, veg, desi |
-| bar-larabar-protein-pb-choc | Larabar Protein, peanut butter chocolate | 2772242 | Branded (Larabar), 2026-07-23 | 1 bar (45 g) | 12.0 | 180 | not listed | 200 | us, veg, desi |
-| bar-gomacro-oatmeal-choc | GoMacro MacroBar, oatmeal chocolate chip | 2664498 | Branded (GOMACRO), 2023-11-16 | 1 bar (65 g) | 12.0 | 60 | not listed | 155 | us, veg, desi |
+| powder-ascent-vanilla | us,veg,desinv | 2608632 | Branded (ASCENT), 2023-07-13 | 1 scoop (31 g) | 25.0 | 40 | not listed | 160 | us, veg |
+| powder-on-gold-vanilla | us,veg,desinv | 2508555 | Branded (OPTIMUM NUTRITION), 2023-03-16 | 1 scoop (31 g) | 24.0 | 105 | not listed | 150 | us, veg |
+| bar-barebells-caramel-cashew | us | 2663833 | Branded (BAREBELLS), 2023-11-16 | 1 bar (55 g) | 20.0 | 50 | not listed | not listed | us |
+| skyr-siggis-plain | us,desi,veg,desinv | 2744861 | Branded (siggi's), 2025-11-20 | 1 container (150 g) | 16.0 | 55 | not listed | 190 | us, veg, desi |
+| skyr-siggis-vanilla | us,desi,veg,desinv | 2756761 | Branded (Siggi's), 2026-04-23 | 1 container (150 g) | 15.0 | 55 | not listed | not listed | us, veg, desi |
+| seitan-sweet-earth | us,desi,veg,desinv | 2658596 | Branded (SWEET EARTH), 2023-10-26 | 3 oz (85 g) | 22.0 | 340 | not listed | 100 | us, veg, desi |
+| powder-pea-now | us,desi,veg,desinv | 2586352 | Branded (NOW), 2023-06-29 | 1 scoop (33 g) | 24.0 | 320 | not listed | 85 | us, veg, desi |
+| bar-aloha-cookie-dough | us,desi,veg,desinv | 2652715 | Branded (ALOHA), 2023-10-26 | 1 bar (56 g) | 14.0 | 105 | not listed | 110 | us, veg, desi |
+| bar-iqbar-choc-sea-salt | us,desi,veg,desinv | 2663640 | Branded (IQBAR), 2023-11-16 | 1 bar (45 g) | 12.0 | 140 | not listed | 140 | us, veg, desi |
+| bar-larabar-protein-pb-choc | us,desi,veg,desinv | 2772242 | Branded (Larabar), 2026-07-23 | 1 bar (45 g) | 12.0 | 180 | not listed | 200 | us, veg, desi |
+| bar-gomacro-oatmeal-choc | us,desi,veg,desinv | 2664498 | Branded (GOMACRO), 2023-11-16 | 1 bar (65 g) | 12.0 | 60 | not listed | 155 | us, veg, desi |
+| chicken-curry | desinv | lunch,dinner | 🍛 Chicken curry (USDA recipe) | 1 cup (240 g) | 240 | 15.6 | 185 | 670 | 900 | FNDDS 2706437 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| fish-curry | desinv | lunch,dinner | 🍛 Fish curry (USDA recipe) | 1 cup (240 g) | 240 | 11.9 | 215 | 660 | 840 | FNDDS 2706460 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chicken-biryani | desinv | lunch,dinner | 🍚 Chicken biryani (USDA recipe) | 1 cup (196 g) | 196 | 14.0 | 180 | 500 | 315 | FNDDS 2706538 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| meat-biryani | desinv | lunch,dinner | 🍚 Meat biryani (USDA recipe) | 1 cup (196 g) | 196 | 16.7 | 150 | 450 | 190 | FNDDS 2706490 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| goat-roasted | desinv | lunch,dinner | 🐐 Goat, roasted | 3 oz cooked | 85 | 23.0 | 170 | 345 | 75 | SR 175304 | NEEDS VERIFICATION |
+| lamb-mutton-gravy | desinv | lunch,dinner | 🍖 Lamb or mutton with gravy (USDA recipe) | 1 cup (244 g) | 244 | 42.2 | 335 | 555 | 875 | FNDDS 2706413 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chicken-kabob | desinv | lunch,dinner | 🍢 Chicken shish kabob with vegetables (USDA recipe) | 1 shish kabob (202 g) | 202 | 26.3 | 270 | 505 | 700 | FNDDS 2706783 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| lamb-kabob | desinv | lunch,dinner | 🍢 Lamb shish kabob with vegetables (USDA recipe) | 1 shish kabob (202 g) | 202 | 24.3 | 225 | 535 | 450 | FNDDS 2706780 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| shrimp-kabob | desinv | lunch,dinner | 🍢 Shrimp shish kabob with vegetables (USDA recipe) | 1 shish kabob (202 g) | 202 | 22.7 | 330 | 405 | 485 | FNDDS 2706855 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| egg-omelet-veg | desinv,veg | breakfast,lunch | 🍳 Vegetable omelet / scrambled eggs with tomato & greens (USDA recipe) | 1 egg portion (75 g) | 75 | 7.8 | 115 | 115 | 165 | FNDDS 2707237 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 
 Notes:
 - **Ascent**: newest USDA Vanilla Bean record (FDC 2608632). The older Vanilla Bean record FDC 1383893 (2021) has the same 80.65 g protein / 129 mg Na per 100 g.
@@ -2562,3 +2652,61 @@ Notes:
 - Meal-role tags are editorial. Please confirm.
 - Counts now: Everyday US **228**, Vegetarian **171**, Desi vegetarian **132**, total **246** (was 217 / 161 / 124 / 235).
 - `DRAFT = true` stays on. Nothing merged to `main`.
+
+## Desi non-veg option + smoothness polish (expand-food-database, Dec 26 2026) — NEEDS DR D SIGN-OFF
+
+Dr D asked for a **Desi non-veg** diet option (4 options: Everyday US, Vegetarian, Desi veg, Desi non-veg) and for the app to feel smoother and more appealing. `DRAFT = true` stays on. Nothing merged to `main`.
+
+### How the Desi non-veg list is built (EDITORIAL — NEEDS VERIFICATION)
+
+- Every food on the Desi vegetarian list (132 foods) is also on Desi non-veg.
+- Plus all egg foods (hard-boiled, scrambled, fried, omelet, poached, egg whites, egg substitute).
+- Plus all chicken cuts already in the app (breast, thigh, drumstick, wing, dark meat, grilled, rotisserie).
+- Plus all fish & seafood already in the app, including shrimp, crab, lobster, scallops, clams, mussels.
+- Plus lamb leg, and roasted goat (new).
+- Plus whey / milk-based protein shakes and powders (Premier, ON, fairlife, Ensure Max, Orgain grass-fed, generic RTD shake, whey, whey isolate, casein, Quest, Isopure, Ascent). Plant shakes/powders were already Desi vegetarian staples.
+- **Not included:** beef, pork, ham, turkey, duck, bison, and US fast-food items (burgers, sandwiches, tacos). Please confirm or change this choice.
+- The new vegetable omelet is an egg dish, so the existing vegetarian rule also puts it on the Vegetarian list (Vegetarian 171 → 172). It is not on Desi vegetarian.
+- Ranking: Desi non-veg uses the Desi staple boosts and keeps the egg boosts (only Desi vegetarian is egg-free). Editorial only; no nutrient values change.
+
+### New USDA foods (10) — values computed by `tools/build_content.py` from `/workspace/pp-db-work/fdc.sqlite`
+
+Protein rounded to 0.1 g; sodium rounded to nearest 5 mg. Calories are listed per serving for review only; the app does not show or track calories. Potassium and phosphorus are not tracked in the app.
+
+| ID | Food | FDC ID | USDA description | Serving | g | Protein g | Sodium mg | Calories kcal (per serving, review only) | Sets |
+|---|---|---|---|---|---:|---:|---:|---:|---|
+| chicken-curry | 🍛 Chicken curry (USDA recipe) | FNDDS 2706437 | Chicken curry | 1 cup (240 g) | 240 | 15.6 | 900 | 257 | desinv |
+| fish-curry | 🍛 Fish curry (USDA recipe) | FNDDS 2706460 | Fish curry | 1 cup (240 g) | 240 | 11.9 | 840 | 223 | desinv |
+| chicken-biryani | 🍚 Chicken biryani (USDA recipe) | FNDDS 2706538 | Biryani with chicken | 1 cup (196 g) | 196 | 14.0 | 315 | 204 | desinv |
+| meat-biryani | 🍚 Meat biryani (USDA recipe) | FNDDS 2706490 | Biryani with meat | 1 cup (196 g) | 196 | 16.7 | 190 | 284 | desinv |
+| goat-roasted | 🐐 Goat, roasted | SR 175304 | Game meat, goat, cooked, roasted | 3 oz cooked | 85 | 23.0 | 75 | 122 | desinv |
+| lamb-mutton-gravy | 🍖 Lamb or mutton with gravy (USDA recipe) | FNDDS 2706413 | Lamb or mutton with gravy | 1 cup (244 g) | 244 | 42.2 | 875 | 534 | desinv |
+| chicken-kabob | 🍢 Chicken shish kabob with vegetables (USDA recipe) | FNDDS 2706783 | Chicken or turkey shish kabob with vegetables, excluding potatoes | 1 shish kabob (202 g) | 202 | 26.3 | 700 | 210 | desinv |
+| lamb-kabob | 🍢 Lamb shish kabob with vegetables (USDA recipe) | FNDDS 2706780 | Lamb shish kabob with vegetables, excluding potatoes | 1 shish kabob (202 g) | 202 | 24.3 | 450 | 327 | desinv |
+| shrimp-kabob | 🍢 Shrimp shish kabob with vegetables (USDA recipe) | FNDDS 2706855 | Shrimp shish kabob with vegetables, excluding potatoes | 1 shish kabob (202 g) | 202 | 22.7 | 485 | 168 | desinv |
+| egg-omelet-veg | 🍳 Vegetable omelet / scrambled eggs with tomato & greens (USDA recipe) | FNDDS 2707237 | Egg omelet or scrambled egg, with tomatoes and dark-green vegetables, NS as to fat | 1 egg portion (75 g) | 75 | 7.8 | 165 | 124 | desinv,veg |
+
+Notes:
+- FNDDS rows are USDA standard-recipe / survey values, not measured home or restaurant dishes. Curries, biryanis and kabobs vary a lot by recipe; sodium is high in several (chicken curry 900 mg, lamb or mutton with gravy 875 mg, fish curry 840 mg per cup).
+- **Meat biryani**: USDA description is "Biryani with meat"; the meat type is not specified.
+- **Chicken shish kabob**: USDA description says "Chicken or turkey shish kabob with vegetables, excluding potatoes".
+- **Lamb or mutton with gravy** is the closest USDA survey record to a lamb/mutton curry; it is gravy-based and not labeled curry. No generic USDA "lamb curry" or "goat curry" record exists in SR Legacy / FNDDS.
+- **Vegetable omelet / scrambled eggs with tomato & greens** is the closest USDA survey record to a masala omelet / egg bhurji. Serving is the USDA "1 egg" portion (75 g).
+- **Not added — no generic USDA record:** SR Legacy and FNDDS have no record named tandoori chicken, chicken tikka, keema, egg bhurji or masala omelet. USDA Branded Foods has frozen packaged versions (e.g. Tandoor Chef chicken tikka masala, seekh kabab), but those are brand-specific products with rice/sauce included, so they were not added. Existing grilled/roasted chicken, omelet, scrambled eggs and hard-boiled egg cover those dishes approximately.
+- Goat: SR Legacy 175304 "Game meat, goat, cooked, roasted", 3 oz (85 g) portion from the USDA portion table.
+- Source records for the 10 new foods were copied from `fdc.sqlite` into `tools/source_data.json`; all 246 existing source records are unchanged and match `fdc.sqlite`.
+
+### Smoothness / visual polish (no medical content or protein math changed)
+
+- Springy press feedback on buttons, suggestion cards, game cards.
+- Short fade/slide when switching tabs, screens or games.
+- Progress ring animates from its previous value to the new value, with a small bump when protein goes up.
+- Floating "+Xg" pill rises from the tapped food when it is added (uses that food's own USDA protein).
+- Count badge on the + button for foods already in today's plan made larger/clearer; added foods get a light tint.
+- Play: combo / momentum meter (5 segments) with streak and personal best (stored locally), "New best!" marker, snappier card entry and reveal animations.
+- Play: Higher or Lower / Guess the Protein next button reads "Next challenge →"; Daily Challenge result adds "Play Higher or Lower" and "Guess the Protein" buttons.
+- Diet selector is a balanced 2×2 grid on phones (Build and Play).
+
+- Counts now: Everyday US **228**, Vegetarian **172**, Desi vegetarian **132**, Desi non-veg **210**, total **256**.
+- [ ] Desi non-veg food list and exclusions accepted or corrected
+- [ ] 10 new USDA Desi non-veg foods and servings accepted
