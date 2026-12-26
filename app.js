@@ -61,6 +61,8 @@ const state = {
   sortBy: "best", // best | protein | phos | potassium | sodium
   shopFoodId: null, // food shown in the quick-shop sheet
   lastAdded: null, // food id just added (brief highlight)
+  gameMode: "hub", // hub | daily | duel | guess
+  dailyReveal: null,
 };
 
 function load() {
@@ -312,6 +314,7 @@ function flash(msg) {
 }
 
 function addFood(id) {
+  const achBefore = plannerSnapshot();
   if (dayComplete()) {
     flash(DAY_DONE[Math.floor(Math.random() * DAY_DONE.length)]);
     render();
@@ -326,25 +329,30 @@ function addFood(id) {
   if (dayComplete()) flash(DAY_DONE[Math.floor(Math.random() * DAY_DONE.length)]);
   else if (!mealBefore && mealComplete(state.activeMeal)) flash(MEAL_DONE[Math.floor(Math.random() * MEAL_DONE.length)]);
   else flash(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+  checkPlannerAchievements(achBefore);
   render();
 }
 
 function changeServings(id, delta) {
+  const achBefore = plannerSnapshot();
   const item = state.plan.find((x) => x.id === id && (x.meal ?? 0) === state.activeMeal)
     || state.plan.find((x) => x.id === id);
   if (!item) return;
   item.servings = Math.round((item.servings + delta) * 10) / 10;
   if (item.servings <= 0) state.plan = state.plan.filter((x) => x !== item);
   save();
+  if (delta > 0) checkPlannerAchievements(achBefore);
   render();
 }
 
 function changeServingsAt(idx, delta) {
+  const achBefore = plannerSnapshot();
   const item = state.plan[idx];
   if (!item) return;
   item.servings = Math.round((item.servings + delta) * 10) / 10;
   if (item.servings <= 0) state.plan.splice(idx, 1);
   save();
+  if (delta > 0) checkPlannerAchievements(achBefore);
   render();
 }
 
@@ -2600,12 +2608,667 @@ function renderMoreTab() {
   );
 }
 
+
+/* ---------- 🎮 Play: protein games, streaks & badges (draft). Reads USDA values only; never changes them. ---------- */
+const PLAY_KEY = "protein-planner-play-v1";
+const PLAY_SET_LABELS = { us: "Everyday US", veg: "Vegetarian", desi: "Desi veg" };
+const GUESS_BUCKETS = [
+  { id: 0, label: "Under 8g" },
+  { id: 1, label: "8–15g" },
+  { id: 2, label: "16–25g" },
+  { id: 3, label: "25g+" },
+];
+/** Bucket edges follow the button labels: <8 · 8–15 · 16–25 · >25 (values between 15 and 16 → 8–15g). */
+function guessBucket(p) {
+  if (p < 8) return 0;
+  if (p < 16) return 1;
+  if (p <= 25) return 2;
+  return 3;
+}
+const BADGES = [
+  { id: "streak3", emoji: "🔥", name: "3-in-a-row", how: "Get 3 right in a row in Higher or Lower" },
+  { id: "pro", emoji: "🏆", name: "Protein Pro", how: "Get 7 right in a row in Higher or Lower" },
+  { id: "daily", emoji: "📅", name: "Daily Player", how: "Finish a Daily Challenge" },
+  { id: "plate", emoji: "🍽️", name: "Plate Builder", how: "Finish a meal in your plan" },
+  { id: "goal", emoji: "🎯", name: "Goal Crusher", how: "Hit today's protein goal" },
+  { id: "plant", emoji: "🌱", name: "Plant Power", how: "Add 3 different plant foods" },
+];
+
+function defaultPlay() {
+  return {
+    duelStreak: 0, duelBest: 0, guessStreak: 0, guessBest: 0,
+    dailyDone: {}, dailyStreak: 0, dailyLast: null,
+    badges: {}, plants: [], dailyRuns: {},
+  };
+}
+let play = loadPlay();
+function loadPlay() {
+  const d = defaultPlay();
+  try {
+    const raw = localStorage.getItem(PLAY_KEY);
+    if (!raw) return d;
+    const s = JSON.parse(raw) || {};
+    for (const k of ["duelStreak", "duelBest", "guessStreak", "guessBest", "dailyStreak"]) if (Number.isFinite(s[k])) d[k] = s[k];
+    for (const k of ["dailyDone", "badges", "dailyRuns"]) if (s[k] && typeof s[k] === "object") d[k] = s[k];
+    if (Array.isArray(s.plants)) d.plants = s.plants;
+    if (typeof s.dailyLast === "string") d.dailyLast = s.dailyLast;
+  } catch (_) { /* ignore */ }
+  return d;
+}
+function savePlay() {
+  try { localStorage.setItem(PLAY_KEY, JSON.stringify(play)); } catch (_) { /* ignore */ }
+}
+
+function dateKeyOffset(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function dailyStreakNow() {
+  if (!play.dailyLast) return 0;
+  if (play.dailyLast === todayKey() || play.dailyLast === dateKeyOffset(-1)) return play.dailyStreak || 0;
+  return 0;
+}
+
+/** Ready-to-eat foods from the active set: no dry/uncooked ingredients, no raw items, no dry protein powders. */
+function gameFoods() {
+  return activeSetFoods().filter((f) =>
+    !isDryIngredient(f)
+    && !/\braw\b/i.test(f.name)
+    && !(f.cat === "supplement" && /powder/i.test(f.name))
+  );
+}
+
+function hashSeed(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffled(arr, rnd) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+/** 5-round daily puzzle: seeded by local date + food set, always a mix of duels and guesses. */
+function buildDailyRounds(dateKey, setId) {
+  const rnd = mulberry32(hashSeed("pp-daily|" + dateKey + "|" + setId));
+  const pool = CONTENT.foods.filter((f) => (f.sets || ["us"]).includes(setId))
+    .filter((f) => !isDryIngredient(f) && !/\braw\b/i.test(f.name) && !(f.cat === "supplement" && /powder/i.test(f.name)))
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const nDuels = 2 + Math.floor(rnd() * 2); // 2 or 3 duels
+  const types = shuffled([...Array(nDuels).fill("duel"), ...Array(5 - nDuels).fill("guess")], rnd);
+  const used = new Set();
+  const rounds = [];
+  for (const type of types) {
+    if (type === "guess") {
+      // spread guesses across buckets when possible
+      const order = shuffled(pool.filter((f) => !used.has(f.id)), rnd);
+      const want = Math.floor(rnd() * 4);
+      const f = order.find((x) => guessBucket(x.protein) === want) || order[0];
+      used.add(f.id);
+      rounds.push({ type: "guess", id: f.id });
+    } else {
+      let pair = null;
+      for (let t = 0; t < 200 && !pair; t++) {
+        const a = pool[Math.floor(rnd() * pool.length)];
+        const b = pool[Math.floor(rnd() * pool.length)];
+        if (a.id === b.id || Math.abs(a.protein - b.protein) < 2) continue;
+        if (t < 120 && (used.has(a.id) || used.has(b.id))) continue;
+        pair = rnd() < 0.5 ? [a, b] : [b, a];
+      }
+      used.add(pair[0].id); used.add(pair[1].id);
+      rounds.push({ type: "duel", a: pair[0].id, b: pair[1].id });
+    }
+  }
+  return rounds;
+}
+
+function dailyRunKey() { return todayKey() + "|" + state.foodSet; }
+function dailyRun() {
+  const key = dailyRunKey();
+  let run = play.dailyRuns[key];
+  const valid = run && Array.isArray(run.rounds) && run.rounds.length === 5 && run.rounds.every((r) =>
+    r.type === "guess" ? !!foodById(r.id) : (!!foodById(r.a) && !!foodById(r.b)));
+  if (!valid) {
+    run = { rounds: buildDailyRounds(todayKey(), state.foodSet), answers: [], picks: [] };
+    play.dailyRuns[key] = run;
+    // prune old days
+    for (const k of Object.keys(play.dailyRuns)) if (!k.startsWith(todayKey())) delete play.dailyRuns[k];
+    savePlay();
+  }
+  if (!Array.isArray(run.answers)) run.answers = [];
+  if (!Array.isArray(run.picks)) run.picks = [];
+  return run;
+}
+function dailyScore(run) { return run.answers.filter(Boolean).length; }
+function dailyGrid(run) { return "💪" + run.answers.map((ok) => (ok ? "🟩" : "🟥")).join(""); }
+function dailyShareText(run) {
+  return "Protein Planner · Daily Challenge " + todayKey() + "\n" + dailyGrid(run) + "\n" + dailyScore(run) + "/5 · " + (PLAY_SET_LABELS[state.foodSet] || "");
+}
+
+function unlockBadge(id) {
+  if (play.badges[id]) return false;
+  play.badges[id] = todayKey();
+  return true;
+}
+let badgeToastQueue = [];
+function noteBadges(ids) {
+  const fresh = ids.filter((id) => id && unlockBadge(id));
+  if (fresh.length) {
+    savePlay();
+    badgeToastQueue.push(...fresh);
+  }
+}
+
+/** Called after plan changes: unlock planner badges + celebrate finished meals / daily goal. */
+function checkPlannerAchievements(before) {
+  const newly = [];
+  let mealNow = false, dayNow = false;
+  for (let i = 0; i < state.mealSlots; i++) if (mealComplete(i) && !before.meals[i]) mealNow = true;
+  dayNow = dayComplete() && !before.day;
+  if (mealNow || before.meals.some(Boolean) || state.plan.length && [...Array(state.mealSlots).keys()].some((i) => mealComplete(i))) newly.push("plate");
+  if (dayComplete()) newly.push("goal");
+  const plants = new Set(play.plants || []);
+  for (const item of state.plan) {
+    const f = foodById(item.id);
+    if (f && f.plant && browseGroup(f) === "beans" || (f && f.plant && browseGroup(f) === "nuts")) plants.add(f.id);
+  }
+  play.plants = [...plants];
+  if (plants.size >= 3) newly.push("plant");
+  noteBadges(newly);
+  savePlay();
+  if (dayNow) celebrate("goal");
+  else if (mealNow) celebrate("meal");
+}
+function plannerSnapshot() {
+  const meals = [];
+  for (let i = 0; i < state.mealSlots; i++) meals.push(mealComplete(i));
+  return { meals, day: dayComplete() };
+}
+
+function celebrate(kind) {
+  if (prefersReducedMotion()) { state.celebrateStatic = kind; return; }
+  state.celebrate = kind;
+}
+function confettiLayer(kind) {
+  const colors = ["#14b8a6", "#f59e0b", "#f43f5e", "#22c55e", "#38bdf8", "#a78bfa", "#fde047"];
+  const layer = el("div", { class: "confettiLayer", "aria-hidden": "true", id: "confettiLayer" });
+  for (let i = 0; i < 36; i++) {
+    const left = Math.random() * 100;
+    const delay = Math.random() * 0.25;
+    const dur = 1.3 + Math.random() * 0.9;
+    const rot = Math.floor(Math.random() * 360);
+    layer.append(el("i", { class: "confettiBit" + (i % 3 === 0 ? " round" : ""), style: {
+      left: left + "%", background: colors[i % colors.length], animationDelay: delay + "s",
+      animationDuration: dur + "s", transform: "rotate(" + rot + "deg)",
+    } }));
+  }
+  const msg = kind === "goal" ? "🎯 Daily goal hit!" : kind === "daily" ? "📅 Daily Challenge done!" : "🍽️ Meal complete!";
+  layer.append(el("div", { class: "confettiMsg", text: msg }));
+  setTimeout(() => layer.remove(), 2600);
+  return layer;
+}
+
+/* ----- endless modes (in-memory rounds) ----- */
+const endless = { duel: null, guess: null };
+
+function newDuelRound() {
+  const pool = gameFoods();
+  let a, b, tries = 0;
+  do {
+    a = pool[Math.floor(Math.random() * pool.length)];
+    b = pool[Math.floor(Math.random() * pool.length)];
+    tries++;
+  } while ((a.id === b.id || Math.abs(a.protein - b.protein) < 2) && tries < 500);
+  if (Math.random() < 0.5) [a, b] = [b, a];
+  endless.duel = { a: a.id, b: b.id, pick: null, set: state.foodSet };
+}
+function newGuessRound() {
+  const pool = gameFoods();
+  let f, tries = 0;
+  do { f = pool[Math.floor(Math.random() * pool.length)]; tries++; }
+  while (endless.guess && f.id === endless.guess.id && tries < 20 && pool.length > 1);
+  endless.guess = { id: f.id, pick: null, set: state.foodSet };
+}
+
+function openGameMode(mode) {
+  state.gameMode = mode;
+  state.dailyReveal = null;
+  if (mode === "duel") newDuelRound();
+  if (mode === "guess") newGuessRound();
+  if (mode === "daily") dailyRun();
+  render();
+  const app = document.getElementById("app");
+  if (app) app.scrollTop = 0;
+}
+
+function answerDuel(side) {
+  const d = endless.duel;
+  if (!d || d.pick) return;
+  d.pick = side;
+  const a = foodById(d.a), b = foodById(d.b);
+  const winner = a.protein > b.protein ? "a" : "b";
+  d.correct = side === winner;
+  if (d.correct) {
+    play.duelStreak += 1;
+    play.duelBest = Math.max(play.duelBest, play.duelStreak);
+  } else play.duelStreak = 0;
+  const ids = [];
+  if (play.duelBest >= 3) ids.push("streak3");
+  if (play.duelBest >= 7) ids.push("pro");
+  noteBadges(ids);
+  savePlay();
+  render();
+}
+
+function answerGuess(bucket) {
+  const g = endless.guess;
+  if (!g || g.pick != null) return;
+  g.pick = bucket;
+  const f = foodById(g.id);
+  g.correct = guessBucket(f.protein) === bucket;
+  if (g.correct) {
+    play.guessStreak += 1;
+    play.guessBest = Math.max(play.guessBest, play.guessStreak);
+  } else play.guessStreak = 0;
+  savePlay();
+  render();
+}
+
+function answerDaily(pick) {
+  const run = dailyRun();
+  const i = run.answers.length;
+  if (i >= 5 || state.dailyReveal) return;
+  const r = run.rounds[i];
+  let ok;
+  if (r.type === "duel") {
+    const a = foodById(r.a), b = foodById(r.b);
+    ok = pick === (a.protein > b.protein ? "a" : "b");
+  } else ok = guessBucket(foodById(r.id).protein) === pick;
+  run.answers.push(ok);
+  run.picks.push(pick);
+  state.dailyReveal = { index: i, ok };
+  if (run.answers.length === 5) {
+    const today = todayKey();
+    if (!play.dailyDone[today]) {
+      play.dailyStreak = play.dailyLast === dateKeyOffset(-1) ? (play.dailyStreak || 0) + 1 : 1;
+      play.dailyLast = today;
+    }
+    play.dailyDone[today] = true;
+    noteBadges(["daily"]);
+    celebrate("daily");
+  }
+  savePlay();
+  render();
+}
+function nextDailyRound() { state.dailyReveal = null; render(); }
+
+/** "+ Add to plate" from a game: adds to the active meal without leaving the game. */
+function gameAddToPlate(id) {
+  const before = plannerSnapshot();
+  if (dayComplete()) { flash(DAY_DONE[0]); render(); return; }
+  const mealBefore = mealComplete(state.activeMeal);
+  const existing = state.plan.find((x) => x.id === id && (x.meal ?? 0) === state.activeMeal);
+  if (existing) existing.servings += 1;
+  else state.plan.push({ id, servings: 1, meal: state.activeMeal });
+  save();
+  checkPlannerAchievements(before);
+  const f = foodById(id);
+  flash("Added " + f.emoji + " " + f.name + " to " + mealLabel(state.activeMeal) + (mealBefore ? "" : ""));
+  render();
+}
+
+function gameAddBtn(f) {
+  const n = plannedServings(f.id);
+  return el("button", {
+    type: "button", class: "gameAddBtn" + (n ? " inPlan" : ""), id: "game-add-" + f.id,
+    "aria-label": "Add " + f.name + " to " + mealLabel(state.activeMeal),
+    onclick: (e) => { e.stopPropagation(); gameAddToPlate(f.id); },
+  }, n ? "✓ On plate ×" + n : "+ Add to plate");
+}
+
+function gameMineralChips(f) {
+  return mineralsOn() ? mineralChips(f.phosphorus, f.potassium, f.sodium, true) : null;
+}
+
+function duelCards(aId, bId, pick, onPick, opts = {}) {
+  const a = foodById(aId), b = foodById(bId);
+  const revealed = pick != null;
+  const winner = a.protein > b.protein ? "a" : "b";
+  const card = (f, side) => {
+    const isWinner = revealed && winner === side;
+    const isPick = revealed && pick === side;
+    const cls = "duelCard" + (revealed ? " revealed" : "") + (isWinner ? " winner" : "") + (revealed && !isWinner ? " loser" : "") + (isPick ? " picked" : "");
+    const kids = [
+      el("span", { class: "duelEmoji", "aria-hidden": "true", text: f.emoji }),
+      el("span", { class: "duelName", text: f.name }),
+      el("span", { class: "duelServing", text: f.serving }),
+    ];
+    if (revealed) {
+      kids.push(el("span", { class: "duelProt", id: "duel-prot-" + side, text: fmtG(f.protein) }));
+      kids.push(el("span", { class: "duelProtLabel", text: "protein" }));
+      const chips = gameMineralChips(f);
+      if (chips) kids.push(chips);
+      if (isWinner) kids.push(el("span", { class: "duelTag win", text: "More protein" }));
+      if (isPick) kids.push(el("span", { class: "duelTag " + (isWinner ? "ok" : "bad"), text: isWinner ? "Your pick ✓" : "Your pick ✗" }));
+    } else {
+      kids.push(el("span", { class: "duelTap", text: "Tap if more" }));
+    }
+    const node = revealed
+      ? el("div", { class: cls, id: "duel-" + side, dataset: { id: f.id } }, ...kids, gameAddBtn(f))
+      : el("button", { type: "button", class: cls, id: "duel-" + side, dataset: { id: f.id },
+          "aria-label": f.name + ", " + f.serving + ". Tap if this has more protein.",
+          onclick: () => onPick(side) }, ...kids);
+    return node;
+  };
+  return el("div", { class: "duelArena" },
+    card(a, "a"),
+    el("div", { class: "duelVs", "aria-hidden": "true", text: "VS" }),
+    card(b, "b")
+  );
+}
+
+function guessCard(id) {
+  const f = foodById(id);
+  return el("div", { class: "guessCard", id: "guessCard", dataset: { id: f.id } },
+    el("span", { class: "guessEmoji", "aria-hidden": "true", text: f.emoji }),
+    el("span", { class: "guessName", text: f.name }),
+    el("span", { class: "guessServing", text: f.serving })
+  );
+}
+
+function guessButtons(pick, foodId, onPick) {
+  const f = foodById(foodId);
+  const correct = guessBucket(f.protein);
+  return el("div", { class: "guessGrid", id: "guessGrid" },
+    ...GUESS_BUCKETS.map((b) => {
+      let cls = "guessBtn";
+      if (pick != null) {
+        if (b.id === correct) cls += " correct";
+        else if (b.id === pick) cls += " wrong";
+        else cls += " dim";
+      }
+      return el("button", { type: "button", class: cls, id: "guess-" + b.id, disabled: pick != null,
+        onclick: () => onPick(b.id) },
+        el("span", { text: b.label }),
+        pick != null && b.id === correct ? el("span", { class: "guessMark", text: "✓" }) : null,
+        pick != null && b.id === pick && b.id !== correct ? el("span", { class: "guessMark", text: "✗" }) : null
+      );
+    })
+  );
+}
+
+function reactionLine(correct, streak, kind) {
+  const good = kind === "guess"
+    ? ["Nice!", "Spot on!", "You know your protein!", "Great guess!"]
+    : ["Nice!", "Great call!", "Protein eye!", "You got it!"];
+  const bad = ["Surprise!", "Tricky one!", "Good try!", "Now you know!"];
+  const list = correct ? good : bad;
+  const word = list[Math.abs(streak + (correct ? 0 : 1)) % list.length];
+  return el("div", { class: "reaction " + (correct ? "good" : "bad"), id: "reaction", role: "status" },
+    el("b", { text: (correct ? "✅ " : "💡 ") + word }),
+    el("span", { text: correct ? (streak > 1 ? " " + streak + " in a row!" : "") : " Streak reset." })
+  );
+}
+
+function streakPills(streak, best) {
+  return el("div", { class: "streakPills" },
+    el("span", { class: "streakPill", id: "gameStreak" }, "🔥 Streak ", el("b", { text: String(streak) })),
+    el("span", { class: "streakPill", id: "gameBest" }, "⭐ Best ", el("b", { text: String(best) }))
+  );
+}
+
+function gameTopBar(title) {
+  return el("div", { class: "gameTop" },
+    el("button", { type: "button", class: "gameBack", id: "gameBackBtn",
+      onclick: () => { state.gameMode = "hub"; state.dailyReveal = null; render(); } }, "‹ Play"),
+    el("div", { class: "gameTopTitle", text: title }),
+    el("span", { class: "gameSetTag", id: "gameSetTag", text: ((CONTENT.foodSets || {})[state.foodSet] || {}).emoji + " " + (PLAY_SET_LABELS[state.foodSet] || "") })
+  );
+}
+
+function playSetSwitcher() {
+  const sets = CONTENT.foodSets || {};
+  return el("div", { class: "playSets", id: "playSets", role: "tablist", "aria-label": "Food list for games" },
+    el("span", { class: "playSetsLabel", text: "Playing with" }),
+    el("div", { class: "playSetBtns" },
+      ...["us", "veg", "desi"].filter((id) => sets[id]).map((id) => el("button", {
+        type: "button", role: "tab", id: "play-set-" + id,
+        "aria-selected": state.foodSet === id ? "true" : "false",
+        class: "playSetBtn" + (state.foodSet === id ? " on" : ""),
+        onclick: () => {
+          if (state.foodSet === id) return;
+          state.foodSet = id; state.dailyReveal = null;
+          save();
+          if (state.gameMode === "duel") newDuelRound();
+          if (state.gameMode === "guess") newGuessRound();
+          render();
+        },
+      }, el("span", { "aria-hidden": "true", text: sets[id].emoji || "" }), " ", PLAY_SET_LABELS[id]))
+    )
+  );
+}
+
+function badgesStrip() {
+  const unlocked = BADGES.filter((b) => play.badges[b.id]).length;
+  return el("div", { class: "card badgeCard", id: "badgeCard" },
+    el("div", { class: "badgeHead" },
+      el("h2", { class: "playH", text: "Streaks & Badges" }),
+      el("span", { class: "muted tiny", id: "badgeCount", text: unlocked + "/" + BADGES.length + " badges" })
+    ),
+    el("div", { class: "streakStats" },
+      el("div", { class: "streakStat", id: "statDaily" }, el("b", { text: "📅 " + dailyStreakNow() }), el("span", { text: "day streak" })),
+      el("div", { class: "streakStat", id: "statDuel" }, el("b", { text: "⚔️ " + play.duelBest }), el("span", { text: "best duel" })),
+      el("div", { class: "streakStat", id: "statGuess" }, el("b", { text: "🎯 " + play.guessBest }), el("span", { text: "best quiz" }))
+    ),
+    el("div", { class: "badgeGrid", id: "badgeGrid" },
+      ...BADGES.map((b) => {
+        const on = !!play.badges[b.id];
+        return el("div", { class: "badge" + (on ? " on" : " locked"), id: "badge-" + b.id, title: b.how,
+          "aria-label": b.name + (on ? ", unlocked" : ", locked") + ". " + b.how },
+          el("span", { class: "badgeEmoji", "aria-hidden": "true", text: on ? b.emoji : "🔒" }),
+          el("span", { class: "badgeName", text: b.name }),
+          el("span", { class: "badgeHow", text: b.how })
+        );
+      })
+    ),
+    el("p", { class: "muted tiny playLocal", text: "Streaks and badges stay on this device only." })
+  );
+}
+
+function renderPlayHub() {
+  const run = dailyRun();
+  const done = run.answers.length >= 5;
+  const started = run.answers.length > 0;
+  const daily = el("button", { type: "button", class: "modeCard dailyCard" + (done ? " done" : ""), id: "mode-daily",
+    onclick: () => openGameMode("daily") },
+    el("span", { class: "modeIcon", "aria-hidden": "true", text: "📅" }),
+    el("span", { class: "modeBody" },
+      el("span", { class: "modeTitle", text: "Daily Challenge" }),
+      el("span", { class: "modeSub", text: done ? "Done today · come back tomorrow for a new one" : started ? "Round " + (run.answers.length + 1) + " of 5 · keep going" : "5 quick rounds · same puzzle all day" }),
+      done ? el("span", { class: "modeGrid", id: "hubDailyGrid", text: dailyGrid(run) + "  " + dailyScore(run) + "/5" }) : null
+    ),
+    el("span", { class: "modeGo", "aria-hidden": "true", text: done ? "See" : started ? "Resume" : "Play" })
+  );
+  const duel = el("button", { type: "button", class: "modeCard duelMode", id: "mode-duel", onclick: () => openGameMode("duel") },
+    el("span", { class: "modeIcon", "aria-hidden": "true", text: "⚔️" }),
+    el("span", { class: "modeBody" },
+      el("span", { class: "modeTitle", text: "Higher or Lower" }),
+      el("span", { class: "modeSub", text: "Protein Duel · which has more protein? Endless streak" })
+    ),
+    el("span", { class: "modeGo", "aria-hidden": "true", text: "Play" })
+  );
+  const guess = el("button", { type: "button", class: "modeCard guessMode", id: "mode-guess", onclick: () => openGameMode("guess") },
+    el("span", { class: "modeIcon", "aria-hidden": "true", text: "🎯" }),
+    el("span", { class: "modeBody" },
+      el("span", { class: "modeTitle", text: "Guess the Protein" }),
+      el("span", { class: "modeSub", text: "Quick quiz · pick the protein range" })
+    ),
+    el("span", { class: "modeGo", "aria-hidden": "true", text: "Play" })
+  );
+  return el("div", { class: "playHub", id: "playHub" },
+    badgesStrip(),
+    playSetSwitcher(),
+    el("div", { class: "modeList" }, daily, duel, guess),
+    el("p", { class: "muted tiny playFoot", text: "Games use real USDA protein values for the foods in your list. Education only." })
+  );
+}
+
+function dailyResultCard(run) {
+  const score = dailyScore(run);
+  const msg = score === 5 ? "Perfect! 🌟" : score >= 3 ? "Great playing!" : "Nice try — tomorrow's a new puzzle!";
+  const text = dailyShareText(run);
+  return el("div", { class: "card dailyResult", id: "dailyResult" },
+    el("div", { class: "dailyResultEmoji", "aria-hidden": "true", text: score === 5 ? "🏆" : "🎉" }),
+    el("div", { class: "dailyScore", id: "dailyScore", text: score + "/5" }),
+    el("div", { class: "dailyMsg", text: msg }),
+    el("div", { class: "dailyGridBig", id: "dailyGrid", text: dailyGrid(run) }),
+    el("div", { class: "muted tiny", text: "📅 Daily streak: " + dailyStreakNow() + (dailyStreakNow() === 1 ? " day" : " days") }),
+    el("div", { class: "shareActions two" },
+      el("button", { type: "button", class: "btn btnPrimary btnBlock", id: "copyScoreBtn",
+        onclick: () => copyText(text, "Score copied!") }, "Copy score"),
+      el("button", { type: "button", class: "btn btnGhost btnBlock", id: "shareScoreBtn",
+        onclick: async () => {
+          if (canNativeShare()) {
+            try { await navigator.share({ text }); return; } catch (_) { /* cancelled or unavailable */ }
+          }
+          copyText(text, "Score copied!");
+        } }, "Share score")
+    ),
+    el("pre", { class: "sharePreview dailySharePreview", id: "dailySharePreview", text }),
+    el("button", { type: "button", class: "btn btnGhost btnBlock", id: "dailyBackHubBtn",
+      onclick: () => { state.gameMode = "hub"; state.dailyReveal = null; render(); } }, "Back to Play")
+  );
+}
+
+function dailyReview(run) {
+  const list = el("div", { class: "dailyReview", id: "dailyReview" });
+  run.rounds.forEach((r, i) => {
+    const ok = run.answers[i];
+    let line;
+    if (r.type === "duel") {
+      const a = foodById(r.a), b = foodById(r.b);
+      line = a.emoji + " " + a.name + " " + fmtG(a.protein) + " vs " + b.emoji + " " + b.name + " " + fmtG(b.protein);
+    } else {
+      const f = foodById(r.id);
+      line = f.emoji + " " + f.name + " · " + fmtG(f.protein) + " (" + GUESS_BUCKETS[guessBucket(f.protein)].label + ")";
+    }
+    list.append(el("div", { class: "reviewRow" }, el("span", { text: ok ? "🟩" : "🟥" }), el("span", { text: line })));
+  });
+  return el("div", { class: "card" }, el("h2", { class: "playH", text: "Today's rounds" }), list);
+}
+
+function renderDaily() {
+  const run = dailyRun();
+  const parts = [gameTopBar("Daily Challenge")];
+  const reveal = state.dailyReveal;
+  if (run.answers.length >= 5 && !reveal) {
+    parts.push(dailyResultCard(run), dailyReview(run));
+    return el("div", { class: "gameScreen", id: "dailyScreen" }, ...parts);
+  }
+  const idx = reveal ? reveal.index : run.answers.length;
+  const r = run.rounds[idx];
+  const dots = el("div", { class: "roundDots", id: "roundDots", "aria-label": "Round " + (idx + 1) + " of 5" },
+    ...run.rounds.map((_, i) => el("span", { class: "roundDot" + (i < run.answers.length ? (run.answers[i] ? " ok" : " bad") : i === idx ? " cur" : "") }))
+  );
+  parts.push(el("div", { class: "roundHead" }, el("span", { id: "roundLabel", text: "Round " + (idx + 1) + " of 5" }), dots));
+  const card = el("div", { class: "card gameCard" });
+  if (r.type === "duel") {
+    card.append(el("p", { class: "gamePrompt", text: "Which has MORE protein per serving?" }));
+    const pick = reveal ? run.picks[idx] : null;
+    card.append(duelCards(r.a, r.b, pick, (side) => answerDaily(side)));
+  } else {
+    card.append(el("p", { class: "gamePrompt", text: "How much protein is in this serving?" }));
+    card.append(guessCard(r.id));
+    card.append(guessButtons(reveal ? run.picks[idx] : null, r.id, (b) => answerDaily(b)));
+    if (reveal) {
+      const f = foodById(r.id);
+      card.append(el("div", { class: "guessReveal", id: "guessReveal" },
+        el("b", { text: fmtG(f.protein) }), " protein · " + f.serving,
+        gameMineralChips(f),
+        gameAddBtn(f)
+      ));
+    }
+  }
+  if (reveal) {
+    card.append(el("div", { class: "reaction " + (reveal.ok ? "good" : "bad"), id: "reaction", role: "status" },
+      el("b", { text: reveal.ok ? "✅ Nice!" : "💡 Surprise!" })));
+    const last = run.answers.length >= 5;
+    card.append(el("button", { type: "button", class: "btn btnPrimary btnBlock", id: "dailyNextBtn",
+      onclick: nextDailyRound, text: last ? "See my score →" : "Next round →" }));
+  }
+  parts.push(card);
+  return el("div", { class: "gameScreen", id: "dailyScreen" }, ...parts);
+}
+
+function renderDuel() {
+  if (!endless.duel || endless.duel.set !== state.foodSet) newDuelRound();
+  const d = endless.duel;
+  const card = el("div", { class: "card gameCard" },
+    el("p", { class: "gamePrompt", text: "Which has MORE protein per serving?" }),
+    duelCards(d.a, d.b, d.pick, (side) => answerDuel(side))
+  );
+  if (d.pick) {
+    card.append(reactionLine(d.correct, play.duelStreak, "duel"));
+    card.append(el("button", { type: "button", class: "btn btnPrimary btnBlock", id: "duelNextBtn",
+      onclick: () => { newDuelRound(); render(); }, text: "Next duel →" }));
+  }
+  return el("div", { class: "gameScreen", id: "duelScreen" },
+    gameTopBar("Higher or Lower"),
+    streakPills(play.duelStreak, play.duelBest),
+    card
+  );
+}
+
+function renderGuess() {
+  if (!endless.guess || endless.guess.set !== state.foodSet) newGuessRound();
+  const g = endless.guess;
+  const f = foodById(g.id);
+  const card = el("div", { class: "card gameCard" },
+    el("p", { class: "gamePrompt", text: "How much protein is in this serving?" }),
+    guessCard(g.id),
+    guessButtons(g.pick, g.id, (b) => answerGuess(b))
+  );
+  if (g.pick != null) {
+    card.append(el("div", { class: "guessReveal", id: "guessReveal" },
+      el("b", { text: fmtG(f.protein) }), " protein · " + f.serving,
+      gameMineralChips(f),
+      gameAddBtn(f)
+    ));
+    card.append(reactionLine(g.correct, play.guessStreak, "guess"));
+    card.append(el("button", { type: "button", class: "btn btnPrimary btnBlock", id: "guessNextBtn",
+      onclick: () => { newGuessRound(); render(); }, text: "Next food →" }));
+  }
+  return el("div", { class: "gameScreen", id: "guessScreen" },
+    gameTopBar("Guess the Protein"),
+    streakPills(play.guessStreak, play.guessBest),
+    card
+  );
+}
+
+function renderGameTab() {
+  const m = state.gameMode || "hub";
+  if (m === "daily") return renderDaily();
+  if (m === "duel") return renderDuel();
+  if (m === "guess") return renderGuess();
+  return renderPlayHub();
+}
+
 function renderPlay() {
   const tabs = el("div", { class: "tabs", role: "tablist" },
-    ...[["add", "Build"], ["plate", "Plate"], ["more", "More"]].map(([id, label]) =>
+    ...[["add", "Build"], ["game", "🎮 Play"], ["plate", "Plate"], ["more", "More"]].map(([id, label]) =>
       el("button", {
         type: "button", role: "tab", id: `tab-${id}`,
-        class: state.tab === id ? "on" : "",
+        class: (state.tab === id ? "on" : "") + (id === "game" ? " tabPlay" : ""),
         "aria-selected": state.tab === id,
         onclick: () => { state.tab = id; render(); },
         text: label
@@ -2613,6 +3276,7 @@ function renderPlay() {
     )
   );
   const body = state.tab === "add" ? renderAddTab()
+    : state.tab === "game" ? renderGameTab()
     : state.tab === "plate" ? renderPlateTab()
     : renderMoreTab();
   return [tabs, body];
@@ -2628,7 +3292,7 @@ function render() {
 
   const app = document.getElementById("app");
   // Keep scroll position when adding / filtering; jump to top only on screen or tab change.
-  const renderKey = state.screen + "|" + state.tab;
+  const renderKey = state.screen + "|" + state.tab + "|" + (state.tab === "game" ? state.gameMode : "");
   const prevScroll = app.scrollTop;
   const prevPills = document.getElementById("catPills");
   const prevPillScroll = prevPills ? prevPills.scrollLeft : 0;
@@ -2667,6 +3331,27 @@ function render() {
   const parts = state.screen === "play" ? renderPlay() : renderOpening();
   for (const part of parts) app.append(part);
   maybeCountUp();
+  if (state.screen === "play") syncPlannerBadgesQuiet();
+  if (state.celebrate) {
+    const old = document.getElementById("confettiLayer");
+    if (old) old.remove();
+    document.body.append(confettiLayer(state.celebrate));
+    state.celebrate = null;
+  }
+  if (state.celebrateStatic) {
+    app.append(el("div", { class: "celebrateStatic", role: "status", id: "celebrateStatic",
+      text: state.celebrateStatic === "goal" ? "🎯 Daily goal hit!" : state.celebrateStatic === "daily" ? "📅 Daily Challenge done!" : "🍽️ Meal complete!" }));
+    state.celebrateStatic = null;
+  }
+  if (badgeToastQueue.length) {
+    const ids = badgeToastQueue.splice(0);
+    const names = ids.map((id) => { const b = BADGES.find((x) => x.id === id); return b ? b.emoji + " " + b.name : id; });
+    document.querySelectorAll(".badgeToast").forEach((n) => n.remove());
+    const t = el("div", { class: "badgeToast", role: "status", id: "badgeToast", text: (names.length > 1 ? "Badges unlocked: " : "Badge unlocked: ") + names.join(", ") });
+    document.body.append(t);
+    setTimeout(() => t.remove(), 2800);
+  }
+  syncHeroCompact();
   if (state.sheet === "share") app.append(renderShareSheet());
   else if (state.sheet === "shop") app.append(renderShopSheet());
   else if (state.sheet === "quick") { const q = renderQuickShopSheet(); if (q) app.append(q); }
@@ -2708,4 +3393,36 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-window.__PP = { state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
+window.__PP = { play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
+
+function syncPlannerBadgesQuiet() {
+  const ids = [];
+  for (let i = 0; i < state.mealSlots; i++) if (mealComplete(i)) { ids.push("plate"); break; }
+  if (dayComplete()) ids.push("goal");
+  const plants = new Set(play.plants || []);
+  for (const item of state.plan) {
+    const f = foodById(item.id);
+    if (f && f.plant && (browseGroup(f) === "beans" || browseGroup(f) === "nuts")) plants.add(f.id);
+  }
+  if (plants.size !== (play.plants || []).length) { play.plants = [...plants]; savePlay(); }
+  if (plants.size >= 3) ids.push("plant");
+  const fresh = ids.filter((id) => !play.badges[id]);
+  if (fresh.length) { fresh.forEach((id) => unlockBadge(id)); savePlay(); }
+}
+
+/* Compact the pinned progress card while scrolling the food list on phones. */
+function syncHeroCompact() {
+  const app = document.getElementById("app");
+  if (!app) return;
+  if (!syncHeroCompact.bound) {
+    syncHeroCompact.bound = true;
+    app.addEventListener("scroll", () => syncHeroCompact(), { passive: true });
+  }
+  const hero = app.querySelector(".hero");
+  if (!hero) return;
+  const mobile = window.innerWidth < 760;
+  const y = app.scrollTop;
+  const compact = hero.classList.contains("heroCompact");
+  if (mobile && !compact && y > 70) hero.classList.add("heroCompact");
+  else if ((!mobile || y < 16) && compact) hero.classList.remove("heroCompact");
+}

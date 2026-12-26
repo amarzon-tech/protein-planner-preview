@@ -737,6 +737,179 @@
     .setBlock .setBtn .setName{ font-size:.74rem; }
   }
   @media (prefers-reduced-motion: reduce){ .browseList .foodItem.justAdded{ animation:none; } }
+
+  /* ---- Play tab, games, badges (draft) ---- */
+  .tabs button{ padding:.65rem .2rem; font-size:.86rem; white-space:nowrap; min-width:0; }
+  .playH{ margin:0; font-size:1.02rem; font-weight:800; letter-spacing:-.02em; }
+  .playHub{ display:flex; flex-direction:column; gap:.7rem; }
+  .badgeCard{ gap:.6rem; }
+  .badgeHead{ display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; }
+  .streakStats{ display:grid; grid-template-columns:repeat(3,1fr); gap:.4rem; }
+  .streakStat{ display:flex; flex-direction:column; align-items:center; gap:.05rem; padding:.45rem .3rem; border-radius:.9rem;
+    background:linear-gradient(160deg,#fff7ed,#ffedd5); border:1px solid #fed7aa; }
+  .streakStat b{ font-size:1.02rem; color:#9a3412; letter-spacing:-.02em; }
+  .streakStat span{ font-size:.68rem; font-weight:700; color:#9a3412; }
+  .badgeGrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:.4rem; }
+  .badge{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:.1rem; padding:.5rem .3rem .45rem;
+    border-radius:.95rem; border:1.5px solid var(--line); background:#f8fafc; min-width:0; }
+  .badge.on{ background:linear-gradient(160deg,#f0fdfa,#ccfbf1); border-color:#5eead4; box-shadow:0 .2rem .6rem rgba(13,148,136,.14); }
+  .badge.locked{ opacity:.72; }
+  .badge.locked .badgeEmoji{ filter:grayscale(1); opacity:.7; }
+  .badgeEmoji{ font-size:1.45rem; line-height:1.1; }
+  .badgeName{ font-size:.74rem; font-weight:800; color:#0f172a; line-height:1.15; }
+  .badgeHow{ font-size:.62rem; color:#64748b; line-height:1.2; font-weight:600; }
+  .playLocal{ margin:0; text-align:center; }
+
+  .playSets{ display:flex; flex-direction:column; align-items:stretch; gap:.3rem; padding:0 .15rem; }
+  .playSetsLabel{ font-size:.74rem; font-weight:800; color:var(--ink2); text-transform:uppercase; letter-spacing:.04em; }
+  .playSetBtns{ display:flex; gap:.3rem; flex:1; min-width:0; }
+  .playSetBtn{ flex:1; min-width:0; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.12); color:var(--ink);
+    border-radius:999px; padding:.38rem .3rem; font:inherit; font-size:.74rem; font-weight:800; cursor:pointer; min-height:2.2rem; white-space:nowrap; }
+  .playSetBtn.on{ background:#fff; color:var(--tealDeep); border-color:#fff; box-shadow:var(--shadow); }
+
+  .modeList{ display:flex; flex-direction:column; gap:.6rem; }
+  .modeCard{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.75rem; width:100%; text-align:left;
+    border:1px solid rgba(255,255,255,.7); border-radius:1.25rem; padding:.85rem .9rem; background:#fff; color:var(--text);
+    font:inherit; cursor:pointer; box-shadow:var(--shadow); transition:transform .12s ease; }
+  .modeCard:active{ transform:scale(.985); }
+  .modeCard.dailyCard{ background:linear-gradient(135deg,#fffbeb,#fef3c7); border-color:#fcd34d; }
+  .modeCard.duelMode{ background:linear-gradient(135deg,#ffffff,#f0fdfa); }
+  .modeCard.guessMode{ background:linear-gradient(135deg,#ffffff,#eff6ff); }
+  .modeIcon{ width:3rem; height:3rem; border-radius:1rem; display:grid; place-items:center; font-size:1.6rem; background:rgba(255,255,255,.8);
+    box-shadow:0 .15rem .5rem rgba(15,23,42,.08); }
+  .modeBody{ display:flex; flex-direction:column; gap:.12rem; min-width:0; }
+  .modeTitle{ font-weight:900; font-size:1.05rem; letter-spacing:-.02em; }
+  .modeSub{ font-size:.78rem; color:#475569; font-weight:600; line-height:1.3; }
+  .modeGrid{ font-size:.95rem; letter-spacing:.04em; margin-top:.15rem; font-weight:800; }
+  .modeGo{ font-size:.78rem; font-weight:900; color:#fff; background:linear-gradient(135deg,#0f766e,#14b8a6); padding:.38rem .7rem; border-radius:999px; }
+  .dailyCard .modeGo{ background:linear-gradient(135deg,#d97706,#f59e0b); }
+  .playFoot{ text-align:center; margin:.1rem 0 0; color:var(--ink2) !important; }
+
+  .gameScreen{ display:flex; flex-direction:column; gap:.6rem; }
+  .gameTop{ display:flex; align-items:center; gap:.5rem; }
+  .gameBack{ border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.14); color:var(--ink); border-radius:999px;
+    padding:.38rem .75rem; font:inherit; font-weight:800; font-size:.82rem; cursor:pointer; min-height:2.2rem; }
+  .gameTopTitle{ flex:1; font-weight:900; font-size:1.05rem; letter-spacing:-.02em; }
+  .gameSetTag{ font-size:.72rem; font-weight:800; color:var(--ink2); white-space:nowrap; }
+  .streakPills{ display:flex; gap:.4rem; justify-content:center; }
+  .streakPill{ background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); color:var(--ink); border-radius:999px;
+    padding:.3rem .75rem; font-size:.8rem; font-weight:700; }
+  .streakPill b{ font-weight:900; }
+  .gameCard{ gap:.7rem; }
+  .gamePrompt{ margin:0; text-align:center; font-weight:800; font-size:.98rem; color:#0f172a; }
+
+  .duelArena{ display:grid; grid-template-columns:1fr 1fr; gap:.55rem; position:relative; align-items:stretch; }
+  .duelCard{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:.3rem; min-width:0;
+    border:2px solid #99f6e4; border-radius:1.2rem; padding:.85rem .5rem .75rem; background:linear-gradient(165deg,#ffffff,#f0fdfa);
+    color:var(--text); font:inherit; cursor:pointer; transition:transform .12s ease, border-color .15s, background .15s; }
+  button.duelCard:active{ transform:scale(.97); }
+  div.duelCard{ cursor:default; }
+  .duelEmoji{ font-size:2.6rem; line-height:1; }
+  .duelName{ font-weight:800; font-size:.9rem; line-height:1.22; letter-spacing:-.015em; overflow-wrap:anywhere; }
+  .duelServing{ font-size:.72rem; color:#64748b; font-weight:600; line-height:1.25; }
+  .duelTap{ margin-top:auto; font-size:.7rem; font-weight:800; color:var(--tealDeep); background:#ccfbf1; border-radius:999px; padding:.2rem .55rem; }
+  .duelProt{ font-size:2rem; font-weight:900; letter-spacing:-.04em; color:var(--tealDeep); line-height:1; margin-top:.15rem; animation:popIn .35s cubic-bezier(.22,1,.36,1); }
+  .duelProtLabel{ font-size:.66rem; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:.05em; margin-top:-.2rem; }
+  .duelCard .mChips{ justify-content:center; }
+  .duelCard.winner{ border-color:#22c55e; background:linear-gradient(165deg,#f0fdf4,#dcfce7); }
+  .duelCard.winner .duelProt{ color:#15803d; }
+  .duelCard.loser{ border-color:#e2e8f0; background:#f8fafc; }
+  .duelCard.picked.loser{ border-color:#f87171; background:linear-gradient(165deg,#fff,#fef2f2); }
+  .duelTag{ font-size:.66rem; font-weight:900; border-radius:999px; padding:.16rem .5rem; }
+  .duelTag.win{ background:#16a34a; color:#fff; }
+  .duelTag.ok{ background:#dcfce7; color:#166534; }
+  .duelTag.bad{ background:#fee2e2; color:#991b1b; }
+  .duelVs{ position:absolute; left:50%; top:2.1rem; transform:translate(-50%,-50%); z-index:2; width:2.1rem; height:2.1rem; border-radius:999px;
+    display:grid; place-items:center; font-size:.72rem; font-weight:900; color:#fff; background:linear-gradient(135deg,#ea580c,#f97316);
+    box-shadow:0 .2rem .6rem rgba(234,88,12,.35); border:2px solid #fff; }
+  .gameAddBtn{ margin-top:auto; border:1.5px solid #99f6e4; background:#f0fdfa; color:var(--tealDeep); border-radius:999px;
+    padding:.38rem .55rem; font:inherit; font-size:.74rem; font-weight:800; cursor:pointer; min-height:2.1rem; max-width:100%; }
+  .gameAddBtn.inPlan{ background:#dcfce7; border-color:#86efac; color:#166534; }
+
+  .guessCard{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:.25rem; padding:.9rem .6rem;
+    border-radius:1.2rem; border:2px solid #bfdbfe; background:linear-gradient(165deg,#ffffff,#eff6ff); }
+  .guessEmoji{ font-size:3rem; line-height:1; }
+  .guessName{ font-weight:800; font-size:1.02rem; letter-spacing:-.015em; }
+  .guessServing{ font-size:.78rem; color:#64748b; font-weight:600; }
+  .guessGrid{ display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+  .guessBtn{ display:flex; align-items:center; justify-content:center; gap:.35rem; min-height:3.1rem; border-radius:1rem;
+    border:2px solid #cbd5e1; background:#fff; color:#0f172a; font:inherit; font-weight:900; font-size:1rem; cursor:pointer; transition:transform .12s; }
+  .guessBtn:active{ transform:scale(.97); }
+  .guessBtn:disabled{ cursor:default; opacity:1; }
+  .guessBtn.correct{ border-color:#22c55e; background:#dcfce7; color:#166534; }
+  .guessBtn.wrong{ border-color:#f87171; background:#fee2e2; color:#991b1b; }
+  .guessBtn.dim{ opacity:.55; }
+  .guessReveal{ display:flex; flex-direction:column; align-items:center; gap:.3rem; text-align:center; font-size:.86rem; color:#475569; font-weight:600; }
+  .guessReveal b{ font-size:2rem; color:var(--tealDeep); letter-spacing:-.04em; line-height:1; animation:popIn .35s cubic-bezier(.22,1,.36,1); }
+  .guessReveal .mChips{ justify-content:center; }
+
+  .reaction{ text-align:center; font-size:.92rem; padding:.5rem .6rem; border-radius:.9rem; animation:pop .3s ease; }
+  .reaction.good{ background:#dcfce7; color:#166534; }
+  .reaction.bad{ background:#ffedd5; color:#9a3412; }
+  .reaction span{ font-weight:700; }
+
+  .roundHead{ display:flex; justify-content:space-between; align-items:center; color:var(--ink); font-weight:800; font-size:.88rem; padding:0 .2rem; }
+  .roundDots{ display:flex; gap:.3rem; }
+  .roundDot{ width:.8rem; height:.8rem; border-radius:999px; background:rgba(255,255,255,.25); border:1px solid rgba(255,255,255,.35); }
+  .roundDot.cur{ background:#fff; }
+  .roundDot.ok{ background:#22c55e; border-color:#22c55e; }
+  .roundDot.bad{ background:#f87171; border-color:#f87171; }
+  .dailyResult{ align-items:center; text-align:center; gap:.45rem; }
+  .dailyResultEmoji{ font-size:2.4rem; line-height:1; }
+  .dailyScore{ font-size:2.8rem; font-weight:900; letter-spacing:-.05em; color:var(--tealDeep); line-height:1; }
+  .dailyMsg{ font-weight:800; font-size:1rem; }
+  .dailyGridBig{ font-size:1.6rem; letter-spacing:.06em; }
+  .dailyResult .shareActions{ width:100%; }
+  .dailySharePreview{ width:100%; margin:0; white-space:pre-wrap; text-align:center; font-size:.8rem; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:.8rem; padding:.45rem; color:#334155; font-family:inherit; }
+  .dailyReview{ display:flex; flex-direction:column; gap:.35rem; }
+  .reviewRow{ display:grid; grid-template-columns:auto 1fr; gap:.45rem; font-size:.8rem; color:#334155; font-weight:600; line-height:1.3; }
+
+  .confettiLayer{ position:fixed; inset:0; pointer-events:none; z-index:90; overflow:hidden; }
+  .confettiBit{ position:absolute; top:-1.2rem; width:.55rem; height:.85rem; border-radius:.12rem; opacity:.95; animation:confettiFall 1.6s ease-in forwards; }
+  .confettiBit.round{ border-radius:999px; width:.6rem; height:.6rem; }
+  @keyframes confettiFall{ 0%{ transform:translateY(0) rotate(0deg); opacity:1 } 100%{ transform:translateY(105vh) rotate(720deg); opacity:.2 } }
+  .confettiMsg{ position:absolute; left:50%; bottom:calc(1.4rem + var(--sab)); transform:translate(-50%,0); background:#fff; color:#0f172a; font-weight:900; font-size:1.15rem;
+    padding:.7rem 1.1rem; border-radius:999px; box-shadow:var(--shadowLg); animation:celebPop 1.8s ease forwards; white-space:nowrap; }
+  @keyframes celebPop{ 0%{ transform:translate(-50%,-12px) scale(.6); opacity:0 } 15%{ transform:translate(-50%,0) scale(1.06); opacity:1 } 25%{ transform:translate(-50%,0) scale(1) } 80%{ opacity:1 } 100%{ transform:translate(-50%,-8px) scale(.96); opacity:0 } }
+  @keyframes popIn{ from{ transform:scale(.6); opacity:0 } to{ transform:none; opacity:1 } }
+  .badgeToast{ position:fixed; left:50%; top:calc(.35rem + var(--sat)); transform:translateX(-50%); z-index:95; background:#0f172a; color:#fff;
+    font-weight:800; font-size:.84rem; padding:.6rem .95rem; border-radius:999px; box-shadow:var(--shadowLg); animation:pop .3s ease; max-width:92vw; text-align:center; }
+  .celebrateStatic{ position:fixed; left:50%; top:calc(4.5rem + var(--sat)); transform:translateX(-50%); z-index:90; background:#fff; color:#0f172a;
+    font-weight:900; padding:.6rem 1rem; border-radius:999px; box-shadow:var(--shadowLg); }
+
+  /* Compact pinned progress card while browsing on phones */
+  @media (max-width: 759px){
+    .hero{ transition:padding .18s ease, gap .18s ease; }
+    .hero .plateWrap, .hero .plateSvg{ transition:width .18s ease, height .18s ease; }
+    .hero.heroCompact{ padding:.45rem .75rem .45rem; gap:.35rem; }
+    .hero.heroCompact .heroRow{ gap:.7rem; }
+    .hero.heroCompact .plateWrap{ width:50px; height:50px; }
+    .hero.heroCompact .plateSvg{ width:50px; height:50px; }
+    .hero.heroCompact .plateEmoji{ display:none; }
+    .hero.heroCompact .platePct{ font-size:.72rem; }
+    .hero.heroCompact .heroStats .muted.tiny{ display:none; }
+    .hero.heroCompact .bigNum{ font-size:1.35rem; display:inline; }
+    .hero.heroCompact .targetLine{ display:inline; font-size:.82rem; margin:0 0 0 .25rem; }
+    .hero.heroCompact .statusLine{ margin-top:.1rem; font-size:.76rem; }
+    .hero.heroCompact .mealChip{ padding:.25rem .4rem; border-radius:.75rem; min-width:0; }
+    .hero.heroCompact .mealChip b{ font-size:.6rem; }
+    .hero.heroCompact .mealChip span{ font-size:.74rem; }
+    .hero.heroCompact .mineralsCompact{ display:none; }
+    .hero.heroCompact .toast{ padding:.35rem .6rem; font-size:.8rem; }
+  }
+  @media (max-width: 360px){
+    .tabs button{ font-size:.78rem; padding:.6rem .1rem; }
+    .badgeGrid{ gap:.3rem; }
+    .badgeName{ font-size:.68rem; }
+    .duelName{ font-size:.82rem; }
+    .duelEmoji{ font-size:2.2rem; }
+    .playSetBtn{ font-size:.72rem; padding:.38rem .15rem; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .confettiLayer{ display:none; }
+    .duelProt, .guessReveal b, .reaction, .badgeToast{ animation:none; }
+    .hero, .hero .plateWrap, .hero .plateSvg, .modeCard, .duelCard, .guessBtn{ transition:none; }
+  }
 </style>
 </head>
 <body>
