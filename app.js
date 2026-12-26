@@ -57,6 +57,10 @@ const state = {
   quizActivity: null, // "everyday" | "training"
   quizDir: 0, // 1 forward, -1 back, 0 none
   doctorOn: false, // opening screen: "My doctor gave me a target" toggle
+  browseCat: "all", // browse category pill
+  sortBy: "best", // best | protein | phos | potassium | sodium
+  shopFoodId: null, // food shown in the quick-shop sheet
+  lastAdded: null, // food id just added (brief highlight)
 };
 
 function load() {
@@ -245,7 +249,7 @@ function suggestForMeal(n) {
   const role = activeMealRole();
   const q = state.query.trim().toLowerCase();
   const searchingFish = q.includes("fish") || q.includes("salmon") || q.includes("tilapia") || q.includes("tuna") || q.includes("cod") || q.includes("shrimp");
-  const pool = CONTENT.foods.filter((f) => (f.sets || ["us"]).includes(state.foodSet));
+  const pool = CONTENT.foods.filter((f) => (f.sets || ["us"]).includes(state.foodSet) && !isDryIngredient(f));
   // Prefer meal-tagged foods; if too few, allow careful lunch↔dinner fallback (already in mealFitScore)
   const scored = pool.map((f) => {
     const over = Math.max(0, f.protein - left);
@@ -317,6 +321,7 @@ function addFood(id) {
   const existing = state.plan.find((x) => x.id === id && (x.meal ?? 0) === state.activeMeal);
   if (existing) existing.servings += 1;
   else state.plan.push({ id, servings: 1, meal: state.activeMeal });
+  markAdded(id);
   save();
   if (dayComplete()) flash(DAY_DONE[Math.floor(Math.random() * DAY_DONE.length)]);
   else if (!mealBefore && mealComplete(state.activeMeal)) flash(MEAL_DONE[Math.floor(Math.random() * MEAL_DONE.length)]);
@@ -509,22 +514,116 @@ function pickDiverse(scored, n, searchingFish) {
   return out;
 }
 
-function filteredFoods() {
-  const q = state.query.trim().toLowerCase();
-  const role = activeMealRole();
-  let list = CONTENT.foods.filter((f) => (f.sets || ["us"]).includes(state.foodSet));
-  if (state.filter === "for-you") {
-    list.sort((a, b) => relevanceScore(b, role) - relevanceScore(a, role));
-  } else if (state.filter !== "all") {
-    list = list.filter((f) => f.cat === state.filter);
-    list.sort((a, b) => relevanceScore(b, role) - relevanceScore(a, role));
-  } else {
-    list.sort((a, b) => relevanceScore(b, role) - relevanceScore(a, role));
+/* ---------- Browse categories (display grouping only; nutrient data untouched) ---------- */
+const NUT_SEED_IDS = new Set([
+  "peanut-butter", "peanuts", "almonds", "pumpkin-seeds", "hemp-seeds", "sunflower-seeds",
+  "chia-seeds", "cashews", "pistachios", "flaxseed", "walnuts", "tahini", "sesame-seeds",
+  "soybeans-roasted",
+]);
+const BROWSE_CATS = [
+  { id: "all", emoji: "✨", label: "All" },
+  { id: "meat", emoji: "🍗", label: "Poultry & Meat" },
+  { id: "fish", emoji: "🐟", label: "Fish & Seafood" },
+  { id: "dairy", emoji: "🥚", label: "Eggs & Dairy" },
+  { id: "beans", emoji: "🫘", label: "Beans, Tofu & Dals" },
+  { id: "nuts", emoji: "🥜", label: "Nuts & Seeds" },
+  { id: "shakes", emoji: "🥤", label: "Shakes, Powders & Bars" },
+  { id: "grains", emoji: "🌾", label: "Grains & Veggies" },
+  { id: "restaurant", emoji: "🍽️", label: "Restaurant / Takeout" },
+];
+
+function browseGroup(f) {
+  if (!f) return "grains";
+  if (f.cat === "meat") return "meat";
+  if (f.cat === "fish") return "fish";
+  if (f.cat === "egg" || f.cat === "dairy") return "dairy";
+  if (f.cat === "supplement" || f.cat === "bar" || f.id === "soy-isolate") return "shakes";
+  if (f.cat === "restaurant") return "restaurant";
+  if (NUT_SEED_IDS.has(f.id)) return "nuts";
+  if (f.cat === "grain" || f.cat === "veg" || f.cat === "fruit" || f.id === "quinoa") return "grains";
+  if (f.id === "samosa" || f.id === "pakora") return "grains";
+  return "beans"; // remaining plant foods: beans, dals, tofu, tempeh, soy milk…
+}
+
+/** Dry / uncooked ingredients stay browsable but are kept out of Top picks. */
+const DRY_INGREDIENT_IDS = new Set(["besan", "chana-dal-dry", "tvp-dry", "soy-isolate"]);
+function isDryIngredient(f) {
+  if (!f) return false;
+  if (DRY_INGREDIENT_IDS.has(f.id)) return true;
+  return /\bflour\b/i.test(f.name) || /\bdry\s*\(/i.test(f.serving);
+}
+
+function activeSetFoods() {
+  return CONTENT.foods.filter((f) => (f.sets || ["us"]).includes(state.foodSet));
+}
+
+function browseCatCounts() {
+  const counts = { all: 0 };
+  for (const f of activeSetFoods()) {
+    counts.all += 1;
+    const g = browseGroup(f);
+    counts[g] = (counts[g] || 0) + 1;
   }
-  if (q) list = list.filter((f) => (f.name + " " + f.serving + " " + f.cat).toLowerCase().includes(q));
+  return counts;
+}
+
+function mineralsOn() { return !!profile()?.show_minerals; }
+
+const SORT_OPTIONS = [
+  { id: "best", label: "Best for meal" },
+  { id: "protein", label: "Most protein" },
+  { id: "phos", label: "Low phosphorus", mineral: true },
+  { id: "potassium", label: "Low potassium", mineral: true },
+  { id: "sodium", label: "Low sodium", mineral: true },
+];
+
+function effectiveSort() {
+  const opt = SORT_OPTIONS.find((o) => o.id === state.sortBy);
+  if (!opt || (opt.mineral && !mineralsOn())) return "best";
+  return opt.id;
+}
+
+function searchMatches(f, q) {
+  const hay = (f.name + " " + f.serving + " " + f.cat + " " + shopName(f)).toLowerCase();
+  return q.split(/\s+/).every((w) => hay.includes(w));
+}
+
+/** Foods matching the active set + search (category applied separately). */
+function searchedFoods() {
+  const q = state.query.trim().toLowerCase();
+  let list = activeSetFoods();
+  if (q) list = list.filter((f) => searchMatches(f, q));
   return list;
 }
 
+function filteredFoods() {
+  const role = activeMealRole();
+  const counts = browseCatCounts();
+  let cat = state.browseCat || "all";
+  if (cat !== "all" && !counts[cat]) cat = "all";
+  let list = searchedFoods();
+  if (cat !== "all") list = list.filter((f) => browseGroup(f) === cat);
+  const sort = effectiveSort();
+  const byName = (a, b) => a.name.localeCompare(b.name);
+  if (sort === "protein") list.sort((a, b) => b.protein - a.protein || byName(a, b));
+  else if (sort === "phos") list.sort((a, b) => a.phosphorus - b.phosphorus || b.protein - a.protein);
+  else if (sort === "potassium") list.sort((a, b) => a.potassium - b.potassium || b.protein - a.protein);
+  else if (sort === "sodium") list.sort((a, b) => a.sodium - b.sodium || b.protein - a.protein);
+  else list.sort((a, b) => relevanceScore(b, role) - relevanceScore(a, role) || byName(a, b));
+  return list;
+}
+
+function plannedServings(id) {
+  let n = 0;
+  for (const item of state.plan) if (item.id === id) n += item.servings;
+  return Math.round(n * 10) / 10;
+}
+
+function markAdded(id) {
+  state.lastAdded = id;
+  clearTimeout(markAdded._t);
+  markAdded._t = setTimeout(() => { state.lastAdded = null; render(); }, 900);
+}
 
 function shortDisclaimer() {
   return "Education only — not medical advice. Follow your clinician or dietitian.";
@@ -614,6 +713,33 @@ function isGroceryItem(f) {
   return true;
 }
 
+const STORES = [
+  { id: "amazon", label: "Amazon", url: (q) => "https://www.amazon.com/s?k=" + encodeURIComponent(q) },
+  { id: "costco", label: "Costco", url: (q) => "https://www.costco.com/CatalogSearch?keyword=" + encodeURIComponent(q) },
+  { id: "walmart", label: "Walmart", url: (q) => "https://www.walmart.com/search?q=" + encodeURIComponent(q) },
+  { id: "instacart", label: "Instacart", url: (q) => "https://www.instacart.com/store/s?k=" + encodeURIComponent(q) },
+];
+
+function storeById(id) { return STORES.find((x) => x.id === id) || STORES[0]; }
+function amazonSearchUrl(q) { return STORES[0].url(q); }
+function costcoSearchUrl(q) { return STORES[1].url(q); }
+
+const AISLES = [
+  { id: "meat", emoji: "🍗", label: "Meat & Seafood" },
+  { id: "dairy", emoji: "🥚", label: "Eggs & Dairy" },
+  { id: "pantry", emoji: "🫘", label: "Beans, Nuts & Pantry" },
+  { id: "produce", emoji: "🌾", label: "Produce & Grains" },
+  { id: "shakes", emoji: "🥤", label: "Shakes & Bars" },
+];
+function aisleOf(f) {
+  const g = browseGroup(f);
+  if (g === "meat" || g === "fish") return "meat";
+  if (g === "dairy") return "dairy";
+  if (g === "beans" || g === "nuts") return "pantry";
+  if (g === "shakes") return "shakes";
+  return "produce";
+}
+
 function shoppingListItems() {
   const map = new Map();
   for (const item of state.plan) {
@@ -627,36 +753,88 @@ function shoppingListItems() {
       prev.servings = Math.round((prev.servings + servings) * 10) / 10;
     } else {
       map.set(key, {
+        key,
         name,
         servings,
         servingLabel: f.serving,
         emoji: f.emoji,
         id: f.id,
+        aisle: aisleOf(f),
       });
     }
   }
   return [...map.values()];
 }
 
-function amazonSearchUrl(q) {
-  return "https://www.amazon.com/s?k=" + encodeURIComponent(q);
+/* "Already have at home" checks — kept on this device, reset each new day. */
+const HAVE_KEY = "protein-planner-grocery-have";
+const PREF_STORE_KEY = "protein-planner-pref-store";
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function loadHave() {
+  try {
+    const o = JSON.parse(localStorage.getItem(HAVE_KEY) || "null");
+    if (o && o.date === todayKey() && Array.isArray(o.keys)) return new Set(o.keys);
+  } catch (_) {}
+  return new Set();
+}
+function saveHave(set) {
+  try { localStorage.setItem(HAVE_KEY, JSON.stringify({ date: todayKey(), keys: [...set] })); } catch (_) {}
+}
+function prefStore() {
+  try {
+    const v = localStorage.getItem(PREF_STORE_KEY);
+    if (v === "all" || STORES.some((x) => x.id === v)) return v;
+  } catch (_) {}
+  return "all";
+}
+function setPrefStore(v) {
+  try { localStorage.setItem(PREF_STORE_KEY, v); } catch (_) {}
 }
 
-function costcoSearchUrl(q) {
-  return "https://www.costco.com/s?keyword=" + encodeURIComponent(q);
+function groceryToBuy() {
+  const have = loadHave();
+  return shoppingListItems().filter((it) => !have.has(it.key));
 }
+
+function servingText(n) { return n === 1 ? "1 serving" : n + " servings"; }
 
 function buildShoppingListText() {
-  const items = shoppingListItems();
-  if (!items.length) return "Shopping list: (no grocery items on today's plan yet)";
-  const lines = ["Shopping list (from today's plan):"];
-  for (const it of items) {
-    const qty = it.servings === 1 ? "1 serving" : `${it.servings} servings`;
-    lines.push(`• ${it.name} — ${qty} (${it.servingLabel})`);
+  const all = shoppingListItems();
+  if (!all.length) return "Grocery list: (no grocery items on today's plan yet)";
+  const items = groceryToBuy();
+  if (!items.length) return "Grocery list: everything on today's plan is already at home.";
+  const lines = ["Grocery list (from today's Protein Planner):"];
+  for (const a of AISLES) {
+    const rows = items.filter((it) => it.aisle === a.id);
+    if (!rows.length) continue;
+    lines.push("");
+    lines.push(a.label + ":");
+    for (const it of rows) lines.push("☐ " + it.name + " — " + servingText(it.servings) + " (" + it.servingLabel + ")");
   }
   lines.push("");
-  lines.push("Open Amazon or Costco and paste/search these names. No cart is created for you.");
+  lines.push("Store links just open a search. No account, login, or tracking.");
   return lines.join("\n");
+}
+
+async function shareGroceryList() {
+  const text = buildShoppingListText();
+  if (canNativeShare()) {
+    try {
+      await navigator.share({ title: "Protein Planner grocery list", text });
+      flash("Shared.");
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+  try {
+    window.location.href = "sms:?&body=" + encodeURIComponent(text);
+  } catch (_) {
+    await copyText(text, "Grocery list copied.");
+  }
 }
 
 function buildPlanText({ includeShop = true } = {}) {
@@ -782,7 +960,7 @@ function shareActionsRow() {
       class: "btn btnGhost btnBlock", type: "button", id: "shopListBtn",
       disabled: !hasPlan,
       onclick: () => { state.sheet = "shop"; render(); },
-      text: "Shopping list · Amazon / Costco"
+      text: "🛒 Shop today's list"
     })
   );
 }
@@ -821,88 +999,170 @@ function renderShareSheet() {
       el("button", {
         class: "btn btnGhost btnBlock", type: "button", id: "fromShareToShopBtn",
         onclick: () => { state.sheet = "shop"; render(); },
-        text: "Shopping list · Amazon / Costco"
+        text: "🛒 Shop today's list"
       }),
       el("pre", { class: "sharePreview", id: "sharePreview", text })
     )
   );
 }
 
+function storeLink(store, q, cls, label, id) {
+  return el("a", {
+    class: cls, href: store.url(q), target: "_blank", rel: "noopener noreferrer",
+    id: id || null, "aria-label": "Search " + store.label + " for " + q,
+  }, label);
+}
+
 function renderShopSheet() {
   const items = shoppingListItems();
+  const have = loadHave();
+  const pref = prefStore();
+  const toBuy = items.filter((it) => !have.has(it.key)).length;
   const listText = buildShoppingListText();
+
+  const storePicker = el("div", { class: "storePicker", id: "storePicker" },
+    el("div", { class: "storePickerLabel", text: "Shop with" }),
+    el("div", { class: "storePills", role: "radiogroup", "aria-label": "Preferred store" },
+      el("button", {
+        type: "button", role: "radio", "aria-checked": pref === "all" ? "true" : "false",
+        class: "storePill" + (pref === "all" ? " on" : ""), id: "store-all",
+        onclick: () => { setPrefStore("all"); render(); }, text: "All stores"
+      }),
+      ...STORES.map((st) => el("button", {
+        type: "button", role: "radio", "aria-checked": pref === st.id ? "true" : "false",
+        class: "storePill store-" + st.id + (pref === st.id ? " on" : ""), id: "store-" + st.id,
+        onclick: () => { setPrefStore(st.id); render(); }, text: st.label
+      }))
+    )
+  );
+
   const list = el("div", { class: "shopList", id: "shopList" });
   if (!items.length) {
     list.append(el("p", { class: "muted", text: "Add grocery foods to today's plan first. Restaurant / fast-food picks are left off this list." }));
   } else {
-    items.forEach((it, i) => {
-      list.append(
-        el("div", { class: "shopItem", id: `shop-item-${i}` },
-          el("div", { class: "emoji", text: it.emoji }),
-          el("div", { class: "shopBody" },
-            el("div", { class: "name", text: it.name }),
-            el("div", { class: "meta", text: `${it.servings === 1 ? "1 serving" : it.servings + " servings"} · ${it.servingLabel}` })
-          ),
-          el("div", { class: "shopLinks" },
-            el("a", {
-              class: "shopLink", href: amazonSearchUrl(it.name), target: "_blank", rel: "noopener noreferrer",
-              id: `amazon-${i}`, text: "Amazon"
-            }),
-            el("a", {
-              class: "shopLink costco", href: costcoSearchUrl(it.name), target: "_blank", rel: "noopener noreferrer",
-              id: `costco-${i}`, text: "Costco"
-            })
-          )
+    let i = 0;
+    for (const a of AISLES) {
+      const rows = items.filter((it) => it.aisle === a.id);
+      if (!rows.length) continue;
+      const group = el("div", { class: "aisleGroup", id: "aisle-" + a.id },
+        el("div", { class: "aisleHead" },
+          el("span", { text: a.emoji + " " + a.label }),
+          el("span", { class: "aisleCount", text: String(rows.length) })
         )
       );
-    });
+      for (const it of rows) {
+        const checked = have.has(it.key);
+        const idx = i++;
+        const links = el("div", { class: "shopLinks" + (pref !== "all" ? " pref" : "") });
+        if (!checked) {
+          if (pref !== "all") {
+            const st = storeById(pref);
+            links.append(storeLink(st, it.name, "shopLink prefLink store-" + st.id, "Shop on " + st.label + " ↗", "shop-" + st.id + "-" + idx));
+          } else {
+            for (const st of STORES) {
+              links.append(storeLink(st, it.name, "shopLink mini store-" + st.id, st.label, st.id + "-" + idx));
+            }
+          }
+        }
+        const cb = el("input", {
+          type: "checkbox", class: "haveBox", id: "have-" + idx,
+          "aria-label": "Already have " + it.name + " at home",
+          onchange: (e) => {
+            const set = loadHave();
+            if (e.target.checked) set.add(it.key); else set.delete(it.key);
+            saveHave(set);
+            render();
+          }
+        });
+        if (checked) cb.checked = true;
+        group.append(
+          el("div", { class: "shopItem" + (checked ? " have" : ""), id: "shop-item-" + idx },
+            el("label", { class: "haveLabel", for: "have-" + idx }, cb),
+            el("div", { class: "emoji", text: it.emoji }),
+            el("div", { class: "shopBody" },
+              el("div", { class: "name", text: it.name }),
+              el("div", { class: "meta" },
+                el("span", { class: "servBadge", text: "×" + it.servings + (it.servings === 1 ? " serving" : " servings") })
+              ),
+              el("div", { class: "meta shopServing", text: it.servingLabel }),
+              checked ? el("div", { class: "haveNote", text: "Already have at home" }) : null
+            ),
+            checked ? null : links
+          )
+        );
+      }
+      list.append(group);
+    }
   }
-  return el("div", { class: "sheetScrim", id: "shopSheet", role: "dialog", "aria-label": "Shopping list",
+
+  return el("div", { class: "sheetScrim", id: "shopSheet", role: "dialog", "aria-modal": "true", "aria-label": "Shop today's list",
       onclick: (e) => { if (e.target === e.currentTarget) closeSheet(); } },
-    el("div", { class: "sheet" },
+    el("div", { class: "sheet shopSheet" },
       el("div", { class: "sheetHandle", "aria-hidden": "true" }),
       el("div", { class: "row between" },
-        el("h2", { text: "Shopping list" }),
+        el("h2", { text: "🛒 Shop today's list" }),
         el("button", { class: "linkish", type: "button", id: "closeShopBtn", onclick: closeSheet, text: "Close" })
       ),
-      el("p", { class: "muted tiny", text: "Opens Amazon or Costco search in a new tab. We do not add to a cart, sign you in, or send your list anywhere." }),
-      items.length ? el("div", { class: "shareActions" },
+      items.length ? el("p", { class: "shopSummary", id: "shopSummary",
+        text: toBuy + " to buy" + (items.length - toBuy ? " · " + (items.length - toBuy) + " already at home" : "") + " · tick what you already have" }) : null,
+      items.length ? storePicker : null,
+      list,
+      el("p", { class: "muted tiny shopNote", text: "Opens store search in a new tab — no account, login, or tracking." }),
+      el("div", { class: "shareActions two" },
         el("button", {
-          class: "btn btnPrimary btnBlock", type: "button", id: "shopAmazonTopBtn",
-          onclick: () => openExternal(amazonSearchUrl(items[0].name)),
-          text: "Shop at Amazon"
+          class: "btn btnPrimary btnBlock", type: "button", id: "copyShopBtn",
+          disabled: !items.length,
+          onclick: () => copyText(listText, "Grocery list copied."),
+          text: "Copy grocery list"
         }),
         el("button", {
-          class: "btn btnGhost btnBlock", type: "button", id: "shopCostcoTopBtn",
-          onclick: () => openExternal(costcoSearchUrl(items[0].name)),
-          text: "Shop at Costco"
+          class: "btn btnGhost btnBlock", type: "button", id: "shareShopBtn",
+          disabled: !items.length,
+          onclick: () => shareGroceryList(),
+          text: "Text / Share grocery list"
         })
-      ) : null,
-      list,
-      el("button", {
-        class: "btn btnGhost btnBlock", type: "button", id: "copyShopBtn",
-        disabled: !items.length,
-        onclick: () => copyText(listText, "List copied."),
-        text: "Copy list"
-      }),
-      canNativeShare() ? el("button", {
-        class: "btn btnGhost btnBlock", type: "button", id: "shareShopBtn",
-        disabled: !items.length,
-        onclick: async () => {
-          try {
-            await navigator.share({ title: "Protein Planner shopping list", text: listText });
-            flash("Shared.");
-          } catch (err) {
-            if (!(err && err.name === "AbortError")) flash("Share unavailable — use Copy list.");
-          }
-        },
-        text: "Share list"
-      }) : null,
+      ),
       el("button", {
         class: "btn btnGhost btnBlock", type: "button", id: "fromShopToShareBtn",
         onclick: () => { state.sheet = "share"; render(); },
         text: "Share full plan"
       })
+    )
+  );
+}
+
+function renderQuickShopSheet() {
+  const f = foodById(state.shopFoodId);
+  if (!f) return null;
+  const q = shopName(f);
+  const showM = mineralsOn();
+  return el("div", { class: "sheetScrim", id: "quickShopSheet", role: "dialog", "aria-modal": "true", "aria-label": "Shop for " + f.name,
+      onclick: (e) => { if (e.target === e.currentTarget) closeSheet(); } },
+    el("div", { class: "sheet quickSheet" },
+      el("div", { class: "sheetHandle", "aria-hidden": "true" }),
+      el("div", { class: "row between" },
+        el("h2", { text: "🛒 Shop for this" }),
+        el("button", { class: "linkish", type: "button", id: "closeQuickShopBtn", onclick: closeSheet, text: "Close" })
+      ),
+      el("div", { class: "quickItem" },
+        el("div", { class: "emoji", text: f.emoji }),
+        el("div", { class: "foodBody" },
+          el("div", { class: "name", text: f.name }),
+          el("div", { class: "meta" }, "Search: ", el("b", { text: q })),
+          el("div", { class: "meta", text: f.serving + " · " + f.protein + "g protein" }),
+          showM ? mineralChips(f.phosphorus, f.potassium, f.sodium, true) : null
+        )
+      ),
+      el("div", { class: "quickStores", id: "quickStores" },
+        ...STORES.map((st) => storeLink(st, q, "quickStore store-" + st.id + (prefStore() === st.id ? " pref" : ""), null, "quick-" + st.id))
+          .map((a, k) => { a.append(el("span", { text: STORES[k].label }), el("span", { class: "ext", text: "Search ↗" })); return a; })
+      ),
+      el("p", { class: "muted tiny shopNote", text: "Opens store search in a new tab — no account, login, or tracking." }),
+      state.plan.length ? el("button", {
+        class: "btn btnGhost btnBlock", type: "button", id: "quickToListBtn",
+        onclick: () => { state.sheet = "shop"; render(); },
+        text: "🛒 See today's grocery list"
+      }) : null
     )
   );
 }
@@ -943,17 +1203,38 @@ function mineralChips(p, k, na, compact) {
 function setSwitch() {
   const order = ["us", "veg", "desi"];
   const sets = CONTENT.foodSets || {};
-  return el("div", { class: "setSwitch", id: "setSwitch", role: "tablist" },
-    ...order.filter((id) => sets[id]).map((id) => {
-      const s = sets[id];
-      return el("button", {
-        type: "button", role: "tab",
-        class: "setBtn" + (state.foodSet === s.id ? " on" : ""),
-        id: `set-${s.id}`,
-        onclick: () => { state.foodSet = s.id; state.filter = "for-you"; state.query = ""; save(); render(); },
-        text: s.label
-      });
-    })
+  const labels = { us: "Everyday US", veg: "Vegetarian", desi: "Desi veg" };
+  const counts = {};
+  for (const f of CONTENT.foods) for (const sid of (f.sets || ["us"])) counts[sid] = (counts[sid] || 0) + 1;
+  const cur = sets[state.foodSet];
+  return el("div", { class: "setBlock", id: "setBlock" },
+    el("div", { class: "setBlockHead" },
+      el("span", { class: "setBlockLabel", text: "Food list" }),
+      cur && cur.note ? el("span", { class: "setBlockNote", text: cur.note }) : null
+    ),
+    el("div", { class: "setSwitch", id: "setSwitch", role: "tablist", "aria-label": "Food list" },
+      ...order.filter((id) => sets[id]).map((id) => {
+        const st = sets[id];
+        const on = state.foodSet === st.id;
+        return el("button", {
+          type: "button", role: "tab", "aria-selected": on ? "true" : "false",
+          "aria-label": st.label + ", " + (counts[id] || 0) + " foods",
+          class: "setBtn" + (on ? " on" : ""),
+          id: "set-" + st.id,
+          onclick: () => {
+            if (state.foodSet === st.id) return;
+            state.foodSet = st.id; state.filter = "for-you"; state.query = "";
+            const c = browseCatCounts();
+            if (state.browseCat !== "all" && !c[state.browseCat]) state.browseCat = "all";
+            save(); render();
+          },
+        },
+          el("span", { class: "setEmoji", "aria-hidden": "true", text: st.emoji || "" }),
+          el("span", { class: "setName", text: labels[id] || st.label }),
+          el("span", { class: "setCount", text: String(counts[id] || 0) })
+        );
+      })
+    )
   );
 }
 
@@ -2019,6 +2300,104 @@ function shakeFoods() {
   ).sort((a, b) => b.protein - a.protein);
 }
 
+function fmtG(n) {
+  const r = Math.round(n * 10) / 10;
+  return (Number.isInteger(r) ? String(r) : r.toFixed(1)) + "g";
+}
+
+function foodCard(f, showM, mealDone) {
+  const inPlan = plannedServings(f.id);
+  const grocery = isGroceryItem(f);
+  const addBtn = el("button", {
+    class: "addBtn" + (inPlan ? " inPlan" : ""), type: "button", id: "add-" + f.id,
+    "aria-label": "Add " + f.name + " to " + mealLabel(state.activeMeal) + (inPlan ? " (already " + inPlan + " in today's plan)" : ""),
+    onclick: () => addFood(f.id), disabled: mealDone
+  }, "+");
+  if (inPlan) addBtn.append(el("span", { class: "addCount", "aria-hidden": "true", text: "×" + inPlan }));
+  return el("div", { class: "foodItem" + (inPlan ? " added" : "") + (state.lastAdded === f.id ? " justAdded" : ""), dataset: { id: f.id, group: browseGroup(f) } },
+    el("div", { class: "emoji", "aria-hidden": "true", text: f.emoji }),
+    el("div", { class: "foodBody" },
+      el("div", { class: "name", text: f.name }),
+      el("div", { class: "metaLine" },
+        el("span", { class: "protBadge", text: fmtG(f.protein) }),
+        el("span", { class: "serving", text: f.serving })
+      ),
+      showM ? mineralChips(f.phosphorus, f.potassium, f.sodium, true) : null
+    ),
+    el("div", { class: "foodActions" },
+      addBtn,
+      grocery ? el("button", {
+        class: "shopBtn", type: "button", id: "shop-" + f.id,
+        "aria-label": "Shop for " + shopName(f), title: "Shop for this",
+        onclick: () => { state.shopFoodId = f.id; state.sheet = "quick"; render(); },
+        text: "🛒"
+      }) : null
+    )
+  );
+}
+
+function categoryPills() {
+  const searched = searchedFoods();
+  const counts = { all: searched.length };
+  for (const f of searched) { const g = browseGroup(f); counts[g] = (counts[g] || 0) + 1; }
+  const setCounts = browseCatCounts();
+  let active = state.browseCat || "all";
+  if (active !== "all" && !setCounts[active]) active = "all";
+  const strip = el("div", { class: "catPills", id: "catPills", role: "tablist", "aria-label": "Food categories" });
+  for (const c of BROWSE_CATS) {
+    if (c.id !== "all" && !setCounts[c.id]) continue;
+    const n = counts[c.id] || 0;
+    const on = active === c.id;
+    strip.append(el("button", {
+      type: "button", role: "tab", "aria-selected": on ? "true" : "false",
+      class: "catPill" + (on ? " on" : "") + (!n && !on ? " empty" : ""),
+      id: "cat-" + c.id,
+      onclick: () => { state.browseCat = c.id; render(); },
+    },
+      el("span", { class: "catEmoji", "aria-hidden": "true", text: c.emoji }),
+      el("span", { text: c.label }),
+      el("span", { class: "catCount", text: String(n) })
+    ));
+  }
+  return strip;
+}
+
+function browseToolbar(total) {
+  const sort = effectiveSort();
+  const sel = el("select", {
+    id: "sortSelect", class: "sortSelect", "aria-label": "Sort foods",
+    onchange: (e) => { state.sortBy = e.target.value; render(); }
+  }, ...SORT_OPTIONS.filter((o) => !o.mineral || mineralsOn()).map((o) => el("option", { value: o.id, text: o.label })));
+  sel.value = sort;
+  // set selected option explicitly (attribute-based)
+  for (const opt of sel.children) if (opt.getAttribute("value") === sort) opt.setAttribute("selected", "");
+  return el("div", { class: "browseBar", id: "browseBar" },
+    el("div", { class: "browseCount", id: "browseCount" },
+      el("b", { text: String(total) }), " " + (total === 1 ? "food" : "foods")
+    ),
+    el("label", { class: "sortWrap", for: "sortSelect" },
+      el("span", { class: "sortLabel", text: "Sort" }),
+      sel
+    )
+  );
+}
+
+function groceryBar() {
+  const n = shoppingListItems().length;
+  if (!state.plan.length) return null;
+  return el("button", {
+    class: "groceryBar", type: "button", id: "groceryBarBtn",
+    onclick: () => { state.sheet = "shop"; render(); },
+  },
+    el("span", { class: "gbIcon", "aria-hidden": "true", text: "🛒" }),
+    el("span", { class: "gbText" },
+      el("b", { text: "Shop today's list" }),
+      el("span", { text: n ? n + (n === 1 ? " grocery item" : " grocery items") + " · Amazon, Costco, Walmart, Instacart" : "No grocery items yet" })
+    ),
+    el("span", { class: "gbArrow", "aria-hidden": "true", text: "›" })
+  );
+}
+
 function renderAddTab() {
   const showM = profile()?.show_minerals;
   const done = dayComplete();
@@ -2032,7 +2411,7 @@ function renderAddTab() {
       el("div", { class: "card celebrate", id: "doneCard" },
         el("div", { class: "celebEmoji", text: "🎉" }),
         el("h2", { text: "You finished today's plan" }),
-        el("p", { class: "muted", text: "Nice work. Share your plan, or send a grocery list to Amazon or Costco." }),
+        el("p", { class: "muted", text: "Nice work. Share your plan, or shop for today's groceries." }),
         shareActionsRow(),
         el("button", { class: "btn btnGhost btnBlock", type: "button", id: "viewPlateBtn",
           onclick: () => { state.tab = "plate"; render(); }, text: "See your plate" })
@@ -2045,10 +2424,9 @@ function renderAddTab() {
   const guide = el("div", { class: "card guide" },
     el("div", { class: "row between" },
       el("div", { class: "mealHeading" },
-        el("span", { class: "mealBadge", text: `${roleEmoji} ${mealLabel(state.activeMeal)}` }),
-        left != null && !mealDone ? el("div", { class: "leftCue", html: `<b>${left}g</b> left for this meal` }) : null
-      ),
-      setSwitch()
+        el("span", { class: "mealBadge", text: roleEmoji + " " + mealLabel(state.activeMeal) }),
+        left != null && !mealDone ? el("div", { class: "leftCue" }, el("b", { text: left + "g" }), " left for this meal") : null
+      )
     ),
     mealDone
       ? el("div", { class: "nextMealBlock" },
@@ -2060,76 +2438,70 @@ function renderAddTab() {
               if (n == null) { render(); return; }
               state.activeMeal = n; save(); render();
             },
-            text: nextOpenMeal() == null ? "All meals done" : `Next: ${mealLabel(nextOpenMeal())} →`
+            text: nextOpenMeal() == null ? "All meals done" : "Next: " + mealLabel(nextOpenMeal()) + " →"
           })
         )
       : el("div", {},
           el("div", { class: "suggestLabel", text: "Top picks for this meal" }),
           el("div", { class: "suggestRow", id: "suggestRow" },
             ...suggestions.map((f) => el("button", {
-              type: "button", class: "suggestCardBtn", id: `sug-${f.id}`,
+              type: "button", class: "suggestCardBtn", id: "sug-" + f.id,
               onclick: () => addFood(f.id),
-              html: `<span class="emoji">${f.emoji}</span><span class="sugBody"><span class="name">${f.name}</span><span class="sugServing">${f.serving}</span></span><span class="sugProt"><b>${f.protein}g</b><span>Add</span></span>`
-            }))
+            },
+              el("span", { class: "emoji", text: f.emoji }),
+              el("span", { class: "sugBody" }, el("span", { class: "name", text: f.name }), el("span", { class: "sugServing", text: f.serving })),
+              el("span", { class: "sugProt" }, el("b", { text: fmtG(f.protein) }), el("span", { text: "Add" }))
+            ))
           ),
           suggestions.length ? el("button", {
             class: "btn btnGhost btnBlock", type: "button", id: "fillMealBtn",
             onclick: () => { if (suggestions[0]) addFood(suggestions[0].id); },
-            text: `Quick-add ${suggestions[0].emoji} ${suggestions[0].name}`
+            text: "Quick-add " + suggestions[0].emoji + " " + suggestions[0].name
           }) : null
         )
   );
 
-  // Compact browse: search + short list, no category chip wall
-  const list = el("div", { class: "foodList", id: "foodList" });
-  const foods = filteredFoods().slice(0, state.query ? 40 : 8);
-  foods.forEach((f) => {
-    list.append(
-      el("div", { class: "foodItem" },
-        el("div", { class: "emoji", text: f.emoji }),
-        el("div", { class: "foodBody" },
-          el("div", { class: "name", text: f.name }),
-          el("div", { class: "meta", text: `${f.serving} · ` }, el("b", { text: `${f.protein}g` })),
-          showM ? mineralChips(f.phosphorus, f.potassium, f.sodium, true) : null
-        ),
-        el("button", { class: "addBtn", type: "button", id: `add-${f.id}`,
-          onclick: () => addFood(f.id), text: "+", disabled: mealDone })
-      )
-    );
-  });
+  const foods = filteredFoods();
+  const list = el("div", { class: "foodList browseList", id: "foodList" });
+  foods.forEach((f) => list.append(foodCard(f, showM, mealDone)));
+  if (!foods.length) {
+    list.append(el("div", { class: "emptyBrowse", id: "emptyBrowse" },
+      el("p", { class: "muted", text: state.query ? "No foods match “" + state.query + "” here." : "No foods in this category." }),
+      el("button", { class: "btn btnGhost", type: "button", id: "resetBrowseBtn",
+        onclick: () => { state.query = ""; state.browseCat = "all"; render(); }, text: "Show all foods" })
+    ));
+  }
 
-  const shakes = shakeFoods();
-  const shakeRow = (!mealDone && shakes.length && !state.query)
-    ? el("div", { class: "card shakeCard", id: "shakeSection" },
-        el("div", { class: "suggestLabel", text: "Protein shakes" }),
-        el("p", { class: "muted tiny", text: "Ready-to-drink options for this food set — tap to add." }),
-        el("div", { class: "shakeRow", id: "shakeRow" },
-          ...shakes.map((f) => el("button", {
-            type: "button", class: "shakeChip", id: `shake-${f.id}`,
-            onclick: () => addFood(f.id),
-            html: `<span class="emoji">${f.emoji}</span><span class="shakeName">${f.name.replace(/ shake.*$/i, "").replace(/,.*$/, "")}</span><span class="shakeProt">${f.protein}g</span>`
-          }))
-        )
-      )
-    : null;
+  const search = el("div", { class: "searchWrap" },
+    el("span", { class: "searchIcon", "aria-hidden": "true", text: "🔎" }),
+    el("input", {
+      type: "search", id: "foodSearch", placeholder: "Search foods…",
+      "aria-label": "Search foods", autocomplete: "off",
+      value: state.query,
+      oninput: (e) => { state.query = e.target.value; render(); }
+    }),
+    state.query ? el("button", { class: "searchClear", type: "button", id: "searchClearBtn", "aria-label": "Clear search",
+      onclick: () => { state.query = ""; render(); const n = document.getElementById("foodSearch"); if (n) n.focus(); }, text: "✕" }) : null
+  );
+
+  const browse = el("div", { class: "card browseCard", id: "browseCard" },
+    el("div", { class: "browseHead" },
+      el("h2", { class: "browseTitle", text: "Browse foods" }),
+      el("span", { class: "muted tiny", text: "Tap + to add to " + mealLabel(state.activeMeal) })
+    ),
+    search,
+    categoryPills(),
+    browseToolbar(foods.length),
+    mealDone ? el("p", { class: "muted tiny", text: "This meal is filled — switch meals above, or tap Next to keep adding." }) : null,
+    list
+  );
 
   return el("div", {},
     progressHero(),
+    setSwitch(),
     guide,
-    shakeRow,
-    mealDone ? null : el("div", { class: "card" },
-      el("input", {
-        type: "search", id: "foodSearch", placeholder: "Search shakes, yogurt, bars…",
-        value: state.query,
-        oninput: (e) => { state.query = e.target.value; state.filter = "for-you"; render(); }
-      }),
-      list
-    ),
-    state.plan.length ? el("div", { class: "card", id: "shareCard" },
-      el("div", { class: "suggestLabel", text: "Share & shop" }),
-      el("p", { class: "muted tiny", text: "Email, text, or copy today's plan — or open Amazon / Costco search for groceries." }),
-      shareActionsRow()
-    ) : null
+    groceryBar(),
+    browse
   );
 }
 
@@ -2246,6 +2618,7 @@ function renderPlay() {
   return [tabs, body];
 }
 
+let lastRenderKey = null;
 function render() {
   // Preserve search focus/caret across full re-renders (typing must not feel like a refresh)
   const prevSearch = document.getElementById("foodSearch");
@@ -2254,7 +2627,17 @@ function render() {
   const selEnd = keepSearch ? prevSearch.selectionEnd : null;
 
   const app = document.getElementById("app");
+  // Keep scroll position when adding / filtering; jump to top only on screen or tab change.
+  const renderKey = state.screen + "|" + state.tab;
+  const prevScroll = app.scrollTop;
+  const prevPills = document.getElementById("catPills");
+  const prevPillScroll = prevPills ? prevPills.scrollLeft : 0;
+  const prevSheet = document.querySelector(".sheet");
+  const prevSheetScroll = prevSheet && state.sheet ? prevSheet.scrollTop : 0;
+  const sameView = lastRenderKey === renderKey;
+  lastRenderKey = renderKey;
   app.innerHTML = "";
+  app.classList.toggle("widePlay", state.screen === "play");
   app.append(
     el("div", { class: "draftBanner", id: "draftBanner", hidden: !DRAFT,
       text: "DRAFT · education only · values pending review" }),
@@ -2266,11 +2649,19 @@ function render() {
           el("p", { text: profile() ? profile().short : "Fill your protein plate" })
         )
       ),
-      state.screen === "play" ? el("button", {
-        class: "iconBtn", type: "button", id: "headerTargetBtn",
-        onclick: goToSetupScreen,
-        text: dailyTarget() ? `${dailyTarget()}g` : "Set"
-      }) : null
+      state.screen === "play" ? el("div", { class: "headerActions" },
+        state.plan.length ? el("button", {
+          class: "iconBtn headerShop", type: "button", id: "headerShopBtn",
+          "aria-label": "Shop today's grocery list", title: "Shop today's list",
+          onclick: () => { state.sheet = "shop"; render(); },
+          text: "🛒"
+        }) : null,
+        el("button", {
+          class: "iconBtn", type: "button", id: "headerTargetBtn",
+          onclick: goToSetupScreen,
+          text: dailyTarget() ? dailyTarget() + "g" : "Set"
+        })
+      ) : null
     )
   );
   const parts = state.screen === "play" ? renderPlay() : renderOpening();
@@ -2278,6 +2669,21 @@ function render() {
   maybeCountUp();
   if (state.sheet === "share") app.append(renderShareSheet());
   else if (state.sheet === "shop") app.append(renderShopSheet());
+  else if (state.sheet === "quick") { const q = renderQuickShopSheet(); if (q) app.append(q); }
+
+  app.scrollTop = sameView ? prevScroll : 0;
+  const nextPills = document.getElementById("catPills");
+  if (nextPills) {
+    nextPills.scrollLeft = sameView ? prevPillScroll : 0;
+    const onPill = nextPills.querySelector(".catPill.on");
+    if (onPill) {
+      const pl = onPill.offsetLeft, pr = pl + onPill.offsetWidth;
+      if (pl < nextPills.scrollLeft) nextPills.scrollLeft = Math.max(0, pl - 12);
+      else if (pr > nextPills.scrollLeft + nextPills.clientWidth) nextPills.scrollLeft = pr - nextPills.clientWidth + 12;
+    }
+  }
+  const nextSheet = document.querySelector(".sheet");
+  if (nextSheet && prevSheetScroll) nextSheet.scrollTop = prevSheetScroll;
 
   if (keepSearch) {
     const next = document.getElementById("foodSearch");
@@ -2302,4 +2708,4 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-window.__PP = { state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
+window.__PP = { state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
