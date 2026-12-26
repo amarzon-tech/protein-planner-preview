@@ -131,7 +131,7 @@ Total foods: **246** (235 before the Dec 26 additions)
 | milk-2pct | us,desi,veg | breakfast,snack | 🥛 Milk, 2% reduced fat | 1 cup (244 g) | 244 | 8.1 | 225 | 340 | 115 | SR 171267 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | buttermilk | us,desi,veg | breakfast,lunch,snack | 🥛 Buttermilk (chaas-style), cultured, reduced fat | 1 cup (245 g) | 245 | 10.0 | 200 | 440 | 255 | SR 167697 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | paneer | desi,veg | lunch,dinner | 🧀 Paneer | 3 oz (85 g) | 85 | 13.5 | 415 | 620 | 155 | FNDDS 2705740 | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| tofu-firm | us,desi,veg | lunch,dinner | 🧈 Firm tofu (calcium-set) | ½ cup (126 g) | 63 | 10.9 | 120 | 150 | 10 | SR 172475 | NEEDS VERIFICATION |
+| tofu-firm | us,desi,veg | lunch,dinner | 🧈 Firm tofu (calcium-set) | ¼ cup (63 g) | 63 | 10.9 | 120 | 150 | 10 | SR 172475 | NEEDS VERIFICATION |
 | tempeh | us,veg,desi | lunch,dinner | 🫘 Tempeh | 3 oz (85 g) | 85 | 17.2 | 225 | 350 | 10 | SR 174272 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | edamame | us,veg,desi | lunch,snack | 🫛 Edamame, prepared from frozen | ½ cup (78 g) | 78 | 9.3 | 130 | 340 | 0 | SR 168411 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | black-beans | us,veg,desi | lunch,dinner | 🫘 Black beans, boiled, no salt | ½ cup (86 g) | 86 | 7.6 | 120 | 305 | 0 | SR 173735 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
@@ -609,6 +609,7 @@ Total foods: **246** (235 before the Dec 26 additions)
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 17.27 g; P 190.0 mg; K 237.0 mg; Na 14.0 mg
 - Card source line: USDA FoodData Central, SR Legacy, FDC 172475: Tofu, raw, firm, prepared with calcium sulfate; 17.27 g protein / 190 mg P / 237 mg K / 14 mg Na per 100 g; serving 0.5 × 126 g
+- Serving label: "¼ cup (63 g)". USDA SR Legacy portion for FDC 172475 is "0.5 cup" = 126 g; this card uses 0.5 × that portion = 63 g, i.e. ¼ cup. Label corrected Dec 26, 2026 (was "½ cup (126 g)", which did not match the 63 g used for the values). Nutrient values unchanged: 17.27 g protein × 63 / 100 = 10.9 g.
 - Meal roles (editorial): lunch, dinner
 
 ### 🫘 Tempeh (`tempeh`)

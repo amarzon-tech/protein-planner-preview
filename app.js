@@ -89,7 +89,7 @@ function load() {
       mealSlots: Math.min(6, Math.max(2, s.mealSlots || 3)),
       activeMeal: s.activeMeal || 0,
       plan: Array.isArray(s.plan) ? s.plan.map(x => ({id: x.id, servings: x.servings, meal: x.meal ?? 0})) : [],
-      screen: s.profileId && (s.weightKg || s.customTarget) ? "play" : "profile",
+      screen: s.profileId && (s.weightKg || s.customTarget) && !weightBoundsError() ? "play" : "profile",
       doctorOn: typeof s.doctorOn === "boolean" ? s.doctorOn : (s.profileId === "custom" || s.targetMode === "custom"),
       tab: "add",
     });
@@ -295,7 +295,27 @@ function kgToLb(kg) { return kg * 2.2046226218; }
 function parseWeightInput() {
   const n = parseFloat(String(state.weightInput).replace(",", "."));
   if (!isFinite(n) || n <= 0) return null;
+  if (weightBoundsError()) return null; // out-of-range weights never produce a goal
   return state.weightUnit === "lb" ? lbToKg(n) : n;
+}
+
+/* Plausible adult weight range for planning (input check only; protein math unchanged). */
+const WEIGHT_BOUNDS = { lb: [50, 500], kg: [23, 225] };
+function weightBoundsError() {
+  const raw = String(state.weightInput || "").trim();
+  if (!raw) return null;
+  const n = parseFloat(raw.replace(",", "."));
+  if (!isFinite(n)) return null;
+  const unit = state.weightUnit === "kg" ? "kg" : "lb";
+  const [lo, hi] = WEIGHT_BOUNDS[unit];
+  if (n < lo || n > hi) {
+    return "Please check your weight. Enter a weight between " + lo + " and " + hi + " " + unit + ".";
+  }
+  return null;
+}
+function weightErrorNote() {
+  const msg = weightBoundsError();
+  return el("p", { class: "goalError weightError", id: "weightError", role: "alert", hidden: !msg, text: msg || "" });
 }
 
 function setWeightFromInput() {
@@ -587,7 +607,13 @@ function effectiveSort() {
 
 function searchMatches(f, q) {
   const hay = (f.name + " " + f.serving + " " + f.cat + " " + shopName(f)).toLowerCase();
-  return q.split(/\s+/).every((w) => hay.includes(w));
+  // Match from the start of a word only ("egg" must not match "veggie", "oat" must not match "goat").
+  const words = hay.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return q.split(/\s+/).filter(Boolean).every((w) => {
+    const parts = w.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    if (!parts.length) return hay.includes(w);
+    return parts.every((part) => words.some((hw) => hw.startsWith(part)));
+  });
 }
 
 /** Foods matching the active set + search (category applied separately). */
@@ -629,76 +655,245 @@ function shortDisclaimer() {
   return "Education only — not medical advice. Follow your clinician or dietitian.";
 }
 
-/** Grocery-facing short name for shopping links. Does not change nutrient values. */
+/** Grocery-facing short name for shopping links and the grocery list. Does not change nutrient values.
+ *  Every catalog food has an explicit clean grocery name; the fallback only tidies unknown ids. */
+const SHOP_NAMES = {
+  "chicken-breast": "chicken breast",
+  "chicken-thigh": "chicken thighs",
+  "turkey-breast": "turkey breast",
+  "ground-beef-90": "90% lean ground beef",
+  "sirloin": "sirloin steak",
+  "pork-loin": "pork loin chops",
+  "pork-tenderloin": "pork tenderloin",
+  "ham-deli": "sliced deli ham",
+  "salmon": "salmon fillet",
+  "cod": "cod fillet",
+  "tuna-canned": "canned light tuna in water",
+  "shrimp": "shrimp",
+  "tilapia": "tilapia",
+  "catfish": "catfish",
+  "trout": "rainbow trout",
+  "tuna-fresh": "tuna steak",
+  "sardines-oil": "canned sardines in oil",
+  "pollock": "Alaska pollock",
+  "halibut": "halibut",
+  "mahi": "mahi-mahi",
+  "egg": "eggs",
+  "egg-white": "egg whites",
+  "greek-yogurt": "plain nonfat Greek yogurt",
+  "greek-yogurt-lowfat": "plain lowfat Greek yogurt",
+  "greek-yogurt-whole": "plain whole milk Greek yogurt",
+  "yogurt-lf": "plain low fat yogurt",
+  "yogurt-whole": "plain whole milk yogurt",
+  "cottage": "2% cottage cheese",
+  "cottage-1pct": "1% cottage cheese",
+  "cheddar": "cheddar cheese",
+  "mozzarella": "part-skim mozzarella cheese",
+  "milk-2pct": "2% milk",
+  "buttermilk": "buttermilk",
+  "paneer": "paneer",
+  "tofu-firm": "firm tofu",
+  "tempeh": "tempeh",
+  "edamame": "frozen edamame",
+  "black-beans": "black beans",
+  "lentils": "lentils",
+  "chickpeas": "chickpeas",
+  "kidney-beans": "kidney beans",
+  "moong": "moong dal",
+  "moong-sprouts": "moong sprouts",
+  "toor": "toor dal",
+  "lobia": "black-eyed peas",
+  "urad": "urad dal",
+  "peanut-butter": "peanut butter",
+  "peanuts": "dry roasted peanuts",
+  "almonds": "almonds",
+  "quinoa": "quinoa",
+  "soymilk": "soy milk",
+  "soy-isolate": "soy protein isolate",
+  "oats": "oatmeal",
+  "ww-bread": "whole wheat bread",
+  "rice": "white rice",
+  "potato": "potatoes",
+  "broccoli": "broccoli",
+  "spinach": "spinach",
+  "avocado": "avocado",
+  "banana": "banana",
+  "apple": "apples",
+  "idli": "idli mix",
+  "dosa-plain": "dosa mix",
+  "mcdonalds-burger": "hamburger",
+  "cheeseburger-ff": "cheeseburger",
+  "grilled-chicken-sandwich": "grilled chicken sandwich",
+  "fried-fish-sandwich": "fried fish sandwich",
+  "egg-meat-cheese-sandwich": "egg sandwich",
+  "cheese-pizza": "cheese pizza",
+  "burrito-beans-cheese": "bean and cheese burrito",
+  "taco-beef-cheese": "beef and cheese taco",
+  "pad-thai-chicken": "chicken pad thai",
+  "beef-veg-stirfry": "beef and vegetable stir fry",
+  "california-roll": "California sushi roll",
+  "protein-shake-rtd": "protein shake",
+  "shake-premier-chocolate": "Premier Protein chocolate shake",
+  "shake-premier-vanilla": "Premier Protein vanilla shake",
+  "shake-orgain-chocolate": "Orgain chocolate protein shake",
+  "shake-orgain-plant-vanilla": "Orgain plant protein shake vanilla",
+  "shake-on-vanilla": "Optimum Nutrition Gold Standard protein shake",
+  "shake-ensure-max-chocolate": "Ensure Max Protein shake",
+  "mushrooms-white": "white mushrooms",
+  "mushrooms-portabella": "portabella mushrooms",
+  "mushrooms-shiitake": "shiitake mushrooms",
+  "mushrooms-oyster": "oyster mushrooms",
+  "mushrooms-crimini": "crimini mushrooms",
+  "chicken-drumstick": "chicken drumsticks",
+  "chicken-wing": "chicken wings",
+  "chicken-dark": "chicken dark meat",
+  "chicken-rotisserie-breast": "rotisserie chicken breast",
+  "ground-turkey": "ground turkey",
+  "turkey-deli": "sliced deli turkey breast",
+  "duck-roast": "duck",
+  "ground-beef-93": "93% lean ground beef",
+  "ground-beef-95": "95% lean ground beef",
+  "beef-tenderloin": "beef tenderloin steak",
+  "pot-roast": "beef pot roast",
+  "lamb-leg": "leg of lamb",
+  "ground-pork": "ground pork",
+  "ham-roast": "ham",
+  "egg-scrambled": "eggs",
+  "egg-fried": "eggs",
+  "egg-omelet": "eggs",
+  "egg-substitute": "liquid egg substitute",
+  "cottage-nonfat": "nonfat cottage cheese",
+  "cottage-creamed": "creamed cottage cheese",
+  "ricotta-skim": "part-skim ricotta cheese",
+  "ricotta-whole": "whole milk ricotta cheese",
+  "swiss": "Swiss cheese",
+  "feta": "feta cheese",
+  "parmesan": "grated Parmesan cheese",
+  "provolone": "provolone cheese",
+  "goat-cheese": "goat cheese",
+  "mozzarella-whole": "whole milk mozzarella cheese",
+  "milk-skim": "skim milk",
+  "milk-whole": "whole milk",
+  "yogurt-skim": "plain nonfat yogurt",
+  "tuna-oil": "canned light tuna in oil",
+  "mackerel": "mackerel",
+  "anchovies": "canned anchovies",
+  "striped-bass": "striped bass",
+  "snapper": "snapper",
+  "swordfish": "swordfish",
+  "haddock": "haddock",
+  "grouper": "grouper",
+  "perch": "perch",
+  "flounder": "flounder",
+  "crab": "crab",
+  "lobster": "lobster",
+  "scallops": "scallops",
+  "clams": "clams",
+  "tofu-soft": "soft tofu",
+  "tofu-extra-firm": "extra firm tofu",
+  "natto": "natto",
+  "navy-beans": "navy beans",
+  "pinto-beans": "pinto beans",
+  "great-northern": "great northern beans",
+  "white-beans": "white beans",
+  "lima-beans": "lima beans",
+  "split-peas": "split peas",
+  "green-soybeans": "green soybeans",
+  "pumpkin-seeds": "pumpkin seeds",
+  "hemp-seeds": "hemp seeds",
+  "sunflower-seeds": "sunflower seeds",
+  "chia-seeds": "chia seeds",
+  "cashews": "cashews",
+  "pistachios": "pistachios",
+  "hummus": "hummus",
+  "brown-rice": "brown rice",
+  "dal": "dal lentils",
+  "sambar": "sambar",
+  "naan": "naan bread",
+  "paratha": "paratha",
+  "palak-paneer": "palak paneer",
+  "veggie-burger": "veggie burger patties",
+  "falafel": "falafel",
+  "shake-fairlife-chocolate": "fairlife Core Power chocolate protein shake",
+  "shake-fairlife-vanilla": "fairlife vanilla protein shake",
+  "chicken-breast-grilled": "chicken breast",
+  "chicken-rotisserie-thigh": "rotisserie chicken thighs",
+  "turkey-deli-low-salt": "low sodium deli turkey breast",
+  "bison-ground": "ground bison",
+  "salmon-wild": "wild salmon",
+  "salmon-canned": "canned salmon",
+  "cod-pacific": "Pacific cod",
+  "tuna-white-canned": "canned albacore tuna in water",
+  "tuna-light-no-salt": "canned light tuna in water no salt added",
+  "sea-bass": "sea bass",
+  "rockfish": "rockfish",
+  "orange-roughy": "orange roughy",
+  "mussels": "mussels",
+  "spiny-lobster": "lobster",
+  "egg-poached": "eggs",
+  "egg-white-liquid": "liquid egg whites",
+  "kefir-plain": "plain kefir",
+  "milk-1pct": "1% milk",
+  "milk-fairlife": "fairlife 2% milk",
+  "string-cheese": "string cheese",
+  "mozzarella-low-moisture": "part-skim mozzarella cheese",
+  "cheddar-reduced-fat": "reduced fat cheddar cheese",
+  "cottage-no-salt": "1% cottage cheese no salt added",
+  "besan": "besan chickpea flour",
+  "chana-dal-dry": "chana dal",
+  "chickpeas-canned-rinsed": "canned chickpeas",
+  "kidney-beans-canned-rinsed": "canned kidney beans",
+  "roasted-chickpeas": "roasted chickpeas",
+  "green-peas": "green peas",
+  "fava-beans": "fava beans",
+  "moth-beans": "moth beans",
+  "adzuki-beans": "adzuki beans",
+  "lupins": "lupini beans",
+  "soybeans-boiled": "soybeans",
+  "soybeans-roasted": "roasted soybeans",
+  "tofu-silken-extra-firm": "silken tofu",
+  "tofu-hard": "firm tofu",
+  "tvp-dry": "soya chunks",
+  "lentil-curry": "lentils",
+  "flaxseed": "ground flaxseed",
+  "walnuts": "walnuts",
+  "tahini": "tahini",
+  "sesame-seeds": "sesame seeds",
+  "ezekiel-bread": "Ezekiel bread",
+  "ezekiel-bread-low-sodium": "Ezekiel low sodium bread",
+  "sprouted-wheat-bread": "sprouted wheat bread",
+  "roti": "roti",
+  "dosa-masala": "dosa mix",
+  "samosa": "samosa",
+  "pakora": "pakora",
+  "powder-whey": "whey protein powder",
+  "powder-whey-isolate": "whey protein isolate powder",
+  "powder-soy": "soy protein powder",
+  "powder-quest-pb": "Quest peanut butter protein powder",
+  "powder-isopure": "Isopure whey protein isolate powder",
+  "powder-casein": "casein protein powder",
+  "powder-gol-plant": "Garden of Life plant protein powder",
+  "powder-orgain-plant": "Orgain plant protein powder",
+  "powder-ascent-vanilla": "Ascent whey protein powder",
+  "powder-on-gold-vanilla": "Optimum Nutrition Gold Standard whey protein powder",
+  "seitan-sweet-earth": "seitan",
+  "powder-pea-now": "pea protein powder",
+  "skyr-siggis-plain": "Siggi's plain skyr",
+  "skyr-siggis-vanilla": "Siggi's vanilla skyr",
+};
 function shopName(f) {
   if (!f) return "";
-  const byId = {
-    "chicken-breast": "chicken breast",
-    "chicken-dark": "chicken thighs",
-    "turkey-breast": "turkey breast",
-    "ground-turkey": "ground turkey",
-    "ground-beef": "lean ground beef",
-    "beef-steak": "beef steak",
-    "pork-loin": "pork loin",
-    "lamb": "lamb",
-    "salmon": "salmon fillet",
-    "tilapia": "tilapia",
-    "cod": "cod fillet",
-    "shrimp": "shrimp",
-    "catfish": "catfish",
-    "trout": "trout",
-    "tuna-canned": "canned tuna",
-    "tuna-fresh": "tuna steak",
-    "sardines": "sardines",
-    "egg": "eggs",
-    "egg-white": "egg whites",
-    "egg-substitute": "egg substitute",
-    "greek-yogurt": "Greek yogurt",
-    "yogurt-plain": "plain yogurt",
-    "cottage-cheese": "cottage cheese",
-    "ricotta": "ricotta cheese",
-    "mozzarella": "mozzarella cheese",
-    "cheddar": "cheddar cheese",
-    "paneer": "paneer",
-    "palak-paneer": "palak paneer",
-    "tofu": "tofu",
-    "tempeh": "tempeh",
-    "edamame": "edamame",
-    "quinoa": "quinoa",
-    "brown-rice": "brown rice",
-    "hummus": "hummus",
-    "falafel": "falafel",
-    "veggie-burger": "veggie burger patties",
-    "dal": "dal lentils",
-    "sambar": "sambar mix",
-    "chana": "chickpeas",
-    "black-beans": "black beans",
-    "lentils": "lentils",
-    "urad": "urad dal",
-    "moong": "moong dal",
-    "naan": "naan bread",
-    "paratha": "paratha",
-    "idli": "idli mix",
-    "dosa-plain": "dosa mix",
-    "apple": "apples",
-    "mushrooms-white": "white mushrooms",
-    "mushrooms-portabella": "portabella mushrooms",
-    "mushrooms-shiitake": "shiitake mushrooms",
-    "mushrooms-oyster": "oyster mushrooms",
-    "mushrooms-crimini": "crimini mushrooms",
-  };
-  if (byId[f.id]) return byId[f.id];
+  if (SHOP_NAMES[f.id]) return SHOP_NAMES[f.id];
   if (f.id.startsWith("shake-")) {
-    return f.name.replace(/\s*shake.*$/i, " protein shake").replace(/,/g, "").trim();
+    return f.name.replace(/\s*\(\s*\d+(?:\.\d+)?\s*g\s*\)/gi, "").replace(/\s*shake.*$/i, " protein shake").replace(/,/g, "").replace(/\bprotein\s+protein\b/gi, "protein").replace(/\s+/g, " ").trim();
   }
   if (f.id.startsWith("bar-")) {
-    return f.name.replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+/g, " ").trim() + (/\bbar\b/i.test(f.name) ? "" : " bar");
+    return f.name.replace(/\s*\(.*?\)\s*/g, " ").replace(/,/g, "").replace(/\s+/g, " ").trim() + (/\bbar\b/i.test(f.name) ? "" : " bar");
   }
   let n = f.name;
-  n = n.replace(/\s*\([^)]*USDA[^)]*\)/gi, "");
-  n = n.replace(/\s*\([^)]*FNDDS[^)]*\)/gi, "");
-  n = n.replace(/,?\s*(roasted|cooked|boiled|grilled|baked|dry heat|meat only|skinless|no salt|part-skim|low fat|nonfat|fat free)(,|\s|$)/gi, " ");
-  n = n.replace(/\s*,\s*/g, " ");
+  n = n.replace(/\s*\([^)]*(USDA|FNDDS)[^)]*\)/gi, "");
+  n = n.replace(/,?\s*\b(dry[- ]roasted|roasted|cooked|boiled|grilled|baked|broiled|braised|steamed|dry heat|moist heat|meat only|skinless|no salt added|no salt|part-skim|low fat|lowfat|nonfat|fat free|drained|in skin,? flesh only|in water|flesh only)\b/gi, " ");
+  n = n.replace(/\s*,\s*/g, " ").replace(/\s*-\s*(?=\s|$)/g, " ");
   n = n.replace(/\s+/g, " ").trim();
   return n || f.name;
 }
@@ -815,7 +1010,7 @@ function buildShoppingListText() {
     for (const it of rows) lines.push("☐ " + it.name + " — " + servingText(it.servings) + " (" + it.servingLabel + ")");
   }
   lines.push("");
-  lines.push("Store links just open a search. No account, login, or tracking.");
+  lines.push("Protein Planner adds no tracking. Tapping a store link opens that store's search (Amazon, Costco, Walmart, or Instacart) in your browser, and that store's own privacy policy applies.");
   return lines.join("\n");
 }
 
@@ -1046,7 +1241,7 @@ function renderShopSheet() {
       if (!rows.length) continue;
       const group = el("div", { class: "aisleGroup", id: "aisle-" + a.id },
         el("div", { class: "aisleHead" },
-          el("span", { text: a.emoji + " " + a.label }),
+          el("span", { text: (a.id === "dairy" && !activeSetFoods().some((f) => f.cat === "egg") ? "🥛 Dairy" : a.emoji + " " + a.label) }),
           el("span", { class: "aisleCount", text: String(rows.length) })
         )
       );
@@ -1107,7 +1302,7 @@ function renderShopSheet() {
         text: toBuy + " to buy" + (items.length - toBuy ? " · " + (items.length - toBuy) + " already at home" : "") + " · tick what you already have" }) : null,
       items.length ? storePicker : null,
       list,
-      el("p", { class: "muted tiny shopNote", text: "Opens store search in a new tab — no account, login, or tracking." }),
+      el("p", { class: "muted tiny shopNote", text: "Protein Planner adds no tracking. Tapping a store link opens that store's search (Amazon, Costco, Walmart, or Instacart) in your browser, and that store's own privacy policy applies." }),
       el("div", { class: "shareActions two" },
         el("button", {
           class: "btn btnPrimary btnBlock", type: "button", id: "copyShopBtn",
@@ -1157,7 +1352,7 @@ function renderQuickShopSheet() {
         ...STORES.map((st) => storeLink(st, q, "quickStore store-" + st.id + (prefStore() === st.id ? " pref" : ""), null, "quick-" + st.id))
           .map((a, k) => { a.append(el("span", { text: STORES[k].label }), el("span", { class: "ext", text: "Search ↗" })); return a; })
       ),
-      el("p", { class: "muted tiny shopNote", text: "Opens store search in a new tab — no account, login, or tracking." }),
+      el("p", { class: "muted tiny shopNote", text: "Protein Planner adds no tracking. Tapping a store link opens that store's search (Amazon, Costco, Walmart, or Instacart) in your browser, and that store's own privacy policy applies." }),
       state.plan.length ? el("button", {
         class: "btn btnGhost btnBlock", type: "button", id: "quickToListBtn",
         onclick: () => { state.sheet = "shop"; render(); },
@@ -1280,6 +1475,11 @@ function progressHero() {
   else status = "Add foods to fill your plate.";
 
   return el("div", { class: "card hero" },
+    el("div", { class: "heroLine", id: "heroLine", "aria-hidden": "true" },
+      el("span", { class: "heroLineNum" }, el("b", { text: tot.protein + "g" }), t ? " / " + t + "g" : ""),
+      el("span", { class: "heroLineMeal", text: mealLabel(state.activeMeal) + (mealDone ? " ✓" : leftMeal != null && t ? " · " + leftMeal + "g left" : "") }),
+      el("span", { class: "heroLineBar" }, el("span", { style: { width: Math.max(0, Math.min(100, pct)) + "%" }, class: hit ? "hit" : "" }))
+    ),
     el("div", { class: "heroRow" },
       plateRing(pct, hit),
       el("div", { class: "heroStats" },
@@ -1684,7 +1884,17 @@ function renderOpening() {
     el("div", { class: "goalRow" }, openGoalInput(), el("span", { class: "goalUnit", text: gkg ? "g / kg" : "g / day" })),
     el("p", { class: "howSmall goalHint", text: gkg ? "We'll multiply this by your weight." : "Grams of protein for the whole day." }),
     el("div", { class: "goalError", id: "goalError", hidden: !err, text: err || "" }),
-    !realProfile ? el("p", { class: "howSmall doctorHint", text: "On dialysis or have CKD? Tap it above too, so your protein goal matches that profile." }) : null
+    !realProfile ? el("div", { class: "doctorProfileAsk", id: "doctorProfileAsk" },
+      el("p", { class: "howSmall doctorHint", text: "On dialysis or have CKD? Pick it here too, so your plan keeps that profile and its sodium info." }),
+      el("div", { class: "doctorProfileChips", role: "group", "aria-label": "Kidney profile for your doctor's target" },
+        ...OPEN_PROFILES.map((o) => el("button", {
+          type: "button", id: "doctor-pick-" + o.id,
+          class: "doctorProfileChip" + (state.profileId === o.id ? " picked" : ""),
+          "aria-pressed": state.profileId === o.id ? "true" : "false",
+          onclick: () => openPickProfile(o.id)
+        }, el("span", { "aria-hidden": "true", text: o.emoji }), " ", o.label))
+      )
+    ) : el("p", { class: "howSmall doctorHint", id: "doctorProfileKept", text: "Keeping your " + p.label + " profile" + (p.show_minerals ? " and its sodium info." : ".") })
   ) : null;
 
   const showKidneyNote = realProfile && (p.id === "general" || p.id === "older" || p.id === "athlete");
@@ -1717,9 +1927,11 @@ function renderOpening() {
       el("button", { type: "button", class: "stepBtn big", id: "weightPlus", "aria-label": "Increase weight", onclick: () => step(1), text: "+" }),
       el("div", { class: "unitToggle openUnits", role: "group", "aria-label": "Weight unit" }, unitBtn("lb"), unitBtn("kg"))
     ),
+    weightErrorNote(),
 
     openResultCard(),
 
+    el("div", { class: "openCtaBar" + (planReady() ? " ready" : ""), id: "openCtaBar" },
     el("button", {
       class: "btn btnPrimary btnBlock btnBig openCta", type: "button", id: "toPlanBtn",
       disabled: !planReady(),
@@ -1738,7 +1950,7 @@ function renderOpening() {
         render();
       },
       text: "Build today's plate →"
-    }),
+    })),
 
     el("button", {
       type: "button", class: "doctorToggle" + (doctor ? " on" : ""), id: "doctorToggle",
@@ -1811,6 +2023,16 @@ function updateSetupLive() {
   }
   const go = document.getElementById("toPlanBtn");
   if (go) go.disabled = !planReady();
+  const ctaBar = document.getElementById("openCtaBar");
+  if (ctaBar) ctaBar.classList.toggle("ready", !!planReady());
+  const wErr = document.getElementById("weightError");
+  if (wErr) {
+    const msg = weightBoundsError();
+    wErr.hidden = !msg;
+    wErr.textContent = msg || "";
+  }
+  const wIn = document.getElementById("weightInput");
+  if (wIn) wIn.setAttribute("aria-invalid", weightBoundsError() ? "true" : "false");
   const clr = document.getElementById("useSuggestedBtn");
   if (clr) clr.hidden = !(state.targetMode === "custom" && state.customTarget > 0 && state.profileId !== "custom");
   const err = document.getElementById("goalError");
@@ -1831,6 +2053,7 @@ function syncRevealClass() {
 }
 
 function planReady() {
+  if (weightBoundsError()) return false;
   if (state.targetMode === "custom" || state.profileId === "custom") return customGoalReady();
   return dailyTarget() > 0;
 }
@@ -2343,18 +2566,20 @@ function categoryPills() {
   let active = state.browseCat || "all";
   if (active !== "all" && !setCounts[active]) active = "all";
   const strip = el("div", { class: "catPills", id: "catPills", role: "tablist", "aria-label": "Food categories" });
+  const hasEggs = activeSetFoods().some((f) => f.cat === "egg");
   for (const c of BROWSE_CATS) {
     if (c.id !== "all" && !setCounts[c.id]) continue;
     const n = counts[c.id] || 0;
     const on = active === c.id;
+    const dairyOnly = c.id === "dairy" && !hasEggs;
     strip.append(el("button", {
       type: "button", role: "tab", "aria-selected": on ? "true" : "false",
       class: "catPill" + (on ? " on" : "") + (!n && !on ? " empty" : ""),
       id: "cat-" + c.id,
       onclick: () => { state.browseCat = c.id; render(); },
     },
-      el("span", { class: "catEmoji", "aria-hidden": "true", text: c.emoji }),
-      el("span", { text: c.label }),
+      el("span", { class: "catEmoji", "aria-hidden": "true", text: dairyOnly ? "🥛" : c.emoji }),
+      el("span", { text: dairyOnly ? "Dairy" : c.label }),
       el("span", { class: "catCount", text: String(n) })
     ));
   }
@@ -2580,10 +2805,10 @@ function renderMoreTab() {
         onclick: () => { if (confirm("Clear this device's saved plan?")) clearAll(); },
         text: "Clear saved plan" }),
       el("p", { class: "disclaimer", text: shortDisclaimer() }),
-      el("p", { class: "tiny muted", text: p ? "Guideline rates need Dr D sign-off." : "" }),
+      DRAFT ? el("p", { class: "tiny muted", id: "draftSignoffNote", text: p ? "Guideline rates need Dr D sign-off." : "" }) : null,
       el("div", { class: "footerLinks" },
         el("a", { href: "privacy.html", text: "Privacy" }),
-        el("a", { href: "CONTENT_REVIEW.md", text: "Review file" })
+        DRAFT ? el("a", { href: "CONTENT_REVIEW.md", id: "reviewFileLink", text: "Review file" }) : null
       )
     ),
     el("div", { class: "card", id: "aboutSources" },
@@ -2927,6 +3152,22 @@ function gameMineralChips(f) {
   return mineralsOn() ? mineralChips(f.sodium, true) : null;
 }
 
+/** Game prompts hide protein amounts written into food names, e.g. "(30 g)". Build/Plate keep full names. */
+function gameFoodName(f) {
+  if (!f) return "";
+  return String(f.name).replace(/\s*\(\s*\d+(?:\.\d+)?\s*g\s*\)/gi, "").replace(/\s{2,}/g, " ").trim() || f.name;
+}
+
+/** Short, non-clinical tip shown after a game answer. Uses only the food's own USDA serving and protein. */
+function gameTip(foods) {
+  const list = foods.filter(Boolean);
+  if (!list.length) return null;
+  const text = list.length === 2
+    ? "💡 Tip: compare the protein for the serving shown under each food. A bigger serving can hold more protein."
+    : "💡 Tip: the protein shown is for the serving listed (" + list[0].serving + "), not the whole package.";
+  return el("p", { class: "gameTip", id: "gameTip", text });
+}
+
 function duelCards(aId, bId, pick, onPick, opts = {}) {
   const a = foodById(aId), b = foodById(bId);
   const revealed = pick != null;
@@ -2937,7 +3178,7 @@ function duelCards(aId, bId, pick, onPick, opts = {}) {
     const cls = "duelCard" + (revealed ? " revealed" : "") + (isWinner ? " winner" : "") + (revealed && !isWinner ? " loser" : "") + (isPick ? " picked" : "");
     const kids = [
       el("span", { class: "duelEmoji", "aria-hidden": "true", text: f.emoji }),
-      el("span", { class: "duelName", text: f.name }),
+      el("span", { class: "duelName", text: gameFoodName(f) }),
       el("span", { class: "duelServing", text: f.serving }),
     ];
     if (revealed) {
@@ -2953,7 +3194,7 @@ function duelCards(aId, bId, pick, onPick, opts = {}) {
     const node = revealed
       ? el("div", { class: cls, id: "duel-" + side, dataset: { id: f.id } }, ...kids, gameAddBtn(f))
       : el("button", { type: "button", class: cls, id: "duel-" + side, dataset: { id: f.id },
-          "aria-label": f.name + ", " + f.serving + ". Tap if this has more protein.",
+          "aria-label": gameFoodName(f) + ", " + f.serving + ". Tap if this has more protein.",
           onclick: () => onPick(side) }, ...kids);
     return node;
   };
@@ -2968,7 +3209,7 @@ function guessCard(id) {
   const f = foodById(id);
   return el("div", { class: "guessCard", id: "guessCard", dataset: { id: f.id } },
     el("span", { class: "guessEmoji", "aria-hidden": "true", text: f.emoji }),
-    el("span", { class: "guessName", text: f.name }),
+    el("span", { class: "guessName", text: gameFoodName(f) }),
     el("span", { class: "guessServing", text: f.serving })
   );
 }
@@ -3103,9 +3344,9 @@ function renderPlayHub() {
     el("span", { class: "modeGo", "aria-hidden": "true", text: "Play" })
   );
   return el("div", { class: "playHub", id: "playHub" },
-    badgesStrip(),
     playSetSwitcher(),
     el("div", { class: "modeList" }, daily, duel, guess),
+    badgesStrip(),
     el("p", { class: "muted tiny playFoot", text: "Games use real USDA protein values for the foods in your list. Education only." })
   );
 }
@@ -3144,10 +3385,10 @@ function dailyReview(run) {
     let line;
     if (r.type === "duel") {
       const a = foodById(r.a), b = foodById(r.b);
-      line = a.emoji + " " + a.name + " " + fmtG(a.protein) + " vs " + b.emoji + " " + b.name + " " + fmtG(b.protein);
+      line = a.emoji + " " + gameFoodName(a) + " " + fmtG(a.protein) + " vs " + b.emoji + " " + gameFoodName(b) + " " + fmtG(b.protein);
     } else {
       const f = foodById(r.id);
-      line = f.emoji + " " + f.name + " · " + fmtG(f.protein) + " (" + GUESS_BUCKETS[guessBucket(f.protein)].label + ")";
+      line = f.emoji + " " + gameFoodName(f) + " · " + fmtG(f.protein) + " (" + GUESS_BUCKETS[guessBucket(f.protein)].label + ")";
     }
     list.append(el("div", { class: "reviewRow" }, el("span", { text: ok ? "🟩" : "🟥" }), el("span", { text: line })));
   });
@@ -3189,9 +3430,10 @@ function renderDaily() {
   if (reveal) {
     card.append(el("div", { class: "reaction " + (reveal.ok ? "good" : "bad"), id: "reaction", role: "status" },
       el("b", { text: reveal.ok ? "✅ Nice!" : "💡 Surprise!" })));
+    card.append(gameTip(r.type === "duel" ? [foodById(r.a), foodById(r.b)] : [foodById(r.id)]));
     const last = run.answers.length >= 5;
-    card.append(el("button", { type: "button", class: "btn btnPrimary btnBlock", id: "dailyNextBtn",
-      onclick: nextDailyRound, text: last ? "See my score →" : "Next round →" }));
+    card.append(el("div", { class: "gameNextBar" }, el("button", { type: "button", class: "btn btnPrimary btnBlock", id: "dailyNextBtn",
+      onclick: nextDailyRound, text: last ? "See my score →" : "Next round →" })));
   }
   parts.push(card);
   return el("div", { class: "gameScreen", id: "dailyScreen" }, ...parts);
@@ -3206,8 +3448,9 @@ function renderDuel() {
   );
   if (d.pick) {
     card.append(reactionLine(d.correct, play.duelStreak, "duel"));
-    card.append(el("button", { type: "button", class: "btn btnPrimary btnBlock", id: "duelNextBtn",
-      onclick: () => { newDuelRound(); render(); }, text: "Next duel →" }));
+    card.append(gameTip([foodById(d.a), foodById(d.b)]));
+    card.append(el("div", { class: "gameNextBar" }, el("button", { type: "button", class: "btn btnPrimary btnBlock", id: "duelNextBtn",
+      onclick: () => { newDuelRound(); render(); }, text: "Next duel →" })));
   }
   return el("div", { class: "gameScreen", id: "duelScreen" },
     gameTopBar("Higher or Lower"),
@@ -3232,8 +3475,9 @@ function renderGuess() {
       gameAddBtn(f)
     ));
     card.append(reactionLine(g.correct, play.guessStreak, "guess"));
-    card.append(el("button", { type: "button", class: "btn btnPrimary btnBlock", id: "guessNextBtn",
-      onclick: () => { newGuessRound(); render(); }, text: "Next food →" }));
+    card.append(gameTip([f]));
+    card.append(el("div", { class: "gameNextBar" }, el("button", { type: "button", class: "btn btnPrimary btnBlock", id: "guessNextBtn",
+      onclick: () => { newGuessRound(); render(); }, text: "Next food →" })));
   }
   return el("div", { class: "gameScreen", id: "guessScreen" },
     gameTopBar("Guess the Protein"),
@@ -3344,6 +3588,7 @@ function render() {
   else if (state.sheet === "quick") { const q = renderQuickShopSheet(); if (q) app.append(q); }
 
   app.scrollTop = sameView ? prevScroll : 0;
+  if (state.screen === "play" && state.tab === "game") revealGameNext();
   const nextPills = document.getElementById("catPills");
   if (nextPills) {
     nextPills.scrollLeft = sameView ? prevPillScroll : 0;
@@ -3375,12 +3620,25 @@ load();
 render();
 
 if ("serviceWorker" in navigator) {
+  // Reload once when an updated service worker takes control, so a deploy never leaves the old UI on screen.
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloadingForUpdate = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloadingForUpdate) return;
+    reloadingForUpdate = true;
+    window.location.reload();
+  });
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js").then((reg) => {
+      try { reg.update(); } catch (_) {}
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") { try { reg.update(); } catch (_) {} }
+      });
+    }).catch(() => {});
   });
 }
 
-window.__PP = { play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
+window.__PP = { DRAFT: () => DRAFT, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
 
 function syncPlannerBadgesQuiet() {
   const ids = [];
@@ -3397,19 +3655,36 @@ function syncPlannerBadgesQuiet() {
   if (fresh.length) { fresh.forEach((id) => unlockBadge(id)); savePlay(); }
 }
 
-/* Compact the pinned progress card while scrolling the food list on phones. */
+/* Collapse the pinned progress card to one line while scrolling the food list (phones and iPad). */
 function syncHeroCompact() {
   const app = document.getElementById("app");
   if (!app) return;
   if (!syncHeroCompact.bound) {
     syncHeroCompact.bound = true;
     app.addEventListener("scroll", () => syncHeroCompact(), { passive: true });
+    window.addEventListener("resize", () => syncHeroCompact(), { passive: true });
   }
   const hero = app.querySelector(".hero");
   if (!hero) return;
-  const mobile = window.innerWidth < 760;
   const y = app.scrollTop;
   const compact = hero.classList.contains("heroCompact");
-  if (mobile && !compact && y > 70) hero.classList.add("heroCompact");
-  else if ((!mobile || y < 16) && compact) hero.classList.remove("heroCompact");
+  if (!compact && y > 70) hero.classList.add("heroCompact");
+  else if (y < 16 && compact) hero.classList.remove("heroCompact");
+}
+
+/* After answering a game, bring the Next button into view if it is below the fold. */
+function revealGameNext() {
+  const btn = document.querySelector(".gameNextBar");
+  if (!btn) return;
+  const app = document.getElementById("app");
+  const r = btn.getBoundingClientRect();
+  const limit = app ? app.getBoundingClientRect().bottom : window.innerHeight;
+  if (r.bottom > limit - 4 || r.top < 0) {
+    if (app) {
+      // Scroll just enough to show the Next button (keeps the answered cards in view when they fit).
+      app.scrollTop += (r.bottom - limit) + 10;
+      return;
+    }
+    try { btn.scrollIntoView({ block: "end", behavior: prefersReducedMotion() ? "auto" : "smooth" }); } catch (_) { btn.scrollIntoView(false); }
+  }
 }

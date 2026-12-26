@@ -910,6 +910,123 @@
     .duelProt, .guessReveal b, .reaction, .badgeToast{ animation:none; }
     .hero, .hero .plateWrap, .hero .plateSvg, .modeCard, .duelCard, .guessBtn{ transition:none; }
   }
+
+  /* ---- UX fixes Dec 26 (App Critic items 1-16; no medical content changes) ---- */
+  /* 1. Opening CTA visible above the fold on short screens (compact spacing; pinned only if still too tall) */
+  .openCtaBar{ display:flex; flex-direction:column; }
+  @media (max-height: 760px){
+    .app:has(.openCard){ padding-top:.45rem; gap:.45rem; }
+    .app:has(.openCard) .draftBanner{ padding:.22rem .6rem; white-space:nowrap; font-size:.72rem; }
+    .app:has(.openCard) .logo{ width:2.2rem; height:2.2rem; }
+    .openCard{ gap:.38rem; padding:.65rem .85rem .65rem; }
+    .openCard .openHero .openPlate{ width:2.4rem; height:2.4rem; font-size:1.35rem; border-radius:.85rem; }
+    .openCard .welcomeTitle{ font-size:1.16rem !important; }
+    .openCard .welcomeSub{ font-size:.82rem; margin-top:.05rem; }
+    .openCard .openStep{ margin-top:0; }
+    .openCard .openChip{ min-height:2.75rem; }
+    .openCard .openChips{ gap:.4rem; }
+    .openCard .openWeight input, .openCard .openUnits button{ min-height:2.9rem; }
+    .openCard .resultCard{ padding:.4rem .8rem .45rem; gap:.05rem; }
+    .openCard .openCta{ min-height:2.9rem; }
+    .openCard .resultCard .suggestBig{ font-size:2.3rem; }
+    .openCard .doctorToggle{ min-height:2.9rem; }
+  }
+  @media (max-height: 600px), (max-width: 340px){
+    .openCard .welcomeSub{ display:none; }
+    .openCard .openHero .openPlate{ display:none; }
+    .openCard{ gap:.32rem; padding:.55rem .75rem .55rem; }
+    .openCard .openChip{ min-height:2.75rem; padding-top:.3rem; padding-bottom:.3rem; }
+    .openCard .resultCard .suggestBig{ font-size:2.05rem; }
+    .openCard .resultCard .resultUnit{ display:none; }
+    .app:has(.openCard){ padding-top:.3rem; gap:.3rem; }
+    .app:has(.openCard) .draftBanner{ display:none; }
+    .app:has(.openCard) header{ min-height:0; }
+    .app:has(.openCard) .logo{ width:1.9rem; height:1.9rem; font-size:1.05rem; }
+    .openCard .openStep{ font-size:.92rem; }
+    .openCard .openCtaBar.ready{ position:fixed; left:50%; transform:translateX(-50%); bottom:var(--sab); z-index:20;
+      width:min(32.5rem, 100%); padding:.8rem .75rem .6rem;
+      background:linear-gradient(180deg, rgba(255,255,255,0) 0%, #ffffff 38%); }
+    .openCard.hasReveal{ padding-bottom:4.4rem; }
+  }
+  .weightError{ margin:.1rem 0 0; }
+
+  /* 2. Sticky progress card collapses to one line while scrolling */
+  .heroLine{ display:none; }
+  .hero{ top:calc(-1 * var(--appPadTop, .9rem)); }
+  .app{ --appPadTop: .9rem; }
+  .hero.heroCompact{ margin-top:0; }
+  .hero.heroCompact{ display:flex; flex-direction:row; align-items:center; min-height:3.25rem; max-height:3.5rem; padding:.4rem .85rem; gap:.6rem; overflow:hidden;
+    background:#fff; box-shadow:0 .35rem .9rem rgba(15,23,42,.14); }
+  .hero.heroCompact > :not(.heroLine){ display:none !important; }
+  .hero.heroCompact .heroLine{ display:flex; align-items:center; gap:.6rem; width:100%; min-width:0; font-size:.95rem; font-weight:700; color:#334155; }
+  .heroLine .heroLineNum{ flex:none; white-space:nowrap; }
+  .heroLine .heroLineNum b{ font-size:1.15rem; font-weight:900; color:#0f172a; letter-spacing:-.02em; }
+  .heroLine .heroLineMeal{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:right; color:var(--tealDeep); font-weight:800; font-size:.88rem; }
+  .heroLine .heroLineBar{ flex:none; width:4.2rem; height:.5rem; border-radius:999px; background:#e2e8f0; overflow:hidden; }
+  .heroLine .heroLineBar span{ display:block; height:100%; background:linear-gradient(90deg,#0f766e,#14b8a6); border-radius:999px; }
+  .heroLine .heroLineBar span.hit{ background:#16a34a; }
+  .app{ scroll-padding-top:4.25rem; }
+  .browseList .foodItem, .foodList .foodItem{ scroll-margin-top:4.25rem; }
+
+  /* 3. Game Next button: compact answered cards on short screens; JS scrolls Next into view after answering */
+  .gameNextBar{ display:flex; flex-direction:column; scroll-margin-bottom:.6rem; }
+  .gameTip{ margin:0; font-size:.86rem; line-height:1.4; color:#334155; font-weight:600; background:#f0fdfa; border:1px solid #ccfbf1; border-radius:.8rem; padding:.5rem .7rem; }
+  @media (max-height: 700px){
+    .app:has(.gameScreen){ gap:.45rem; padding-top:.45rem; }
+    .app:has(.gameScreen) .draftBanner{ padding:.22rem .6rem; }
+    .gameScreen{ gap:.4rem; }
+    .gameCard{ gap:.45rem; padding:.7rem .85rem .75rem; }
+    .gameCard .duelCard{ padding:.45rem .45rem; gap:.1rem; }
+    .gameCard .duelEmoji{ font-size:1.7rem; }
+    .gameCard .duelProt{ font-size:1.35rem; }
+    .gameCard .guessCard{ padding:.45rem; }
+    .gameCard .guessEmoji{ font-size:1.9rem; }
+    .gameCard .guessBtn{ min-height:2.75rem; padding-top:.4rem; padding-bottom:.4rem; }
+    .gameCard .reaction{ padding:.35rem .6rem; }
+    .gameCard .gameAddBtn, .gameCard .addToPlateBtn{ min-height:2.75rem; }
+  }
+
+  /* 7. Tap targets at least 44x44 px */
+  .shopBtn{ width:2.75rem; height:2.75rem; min-width:44px; min-height:44px; border:1.5px solid #cbd5e1; background:#fff; opacity:1; font-size:1.15rem; }
+  .browseList .addBtn, .addBtn{ width:2.75rem; height:2.75rem; min-width:44px; min-height:44px; }
+  .shopLink, .shopLink.mini, .shopLink.prefLink{ min-height:44px; min-width:44px; font-size:.8rem; padding:.4rem .6rem; }
+  .haveLabel{ width:44px; height:44px; min-width:44px; min-height:44px; }
+  .haveBox{ width:1.5rem; height:1.5rem; }
+  .sheet .linkish, .linkish{ min-height:44px; min-width:44px; padding:.5rem .6rem; display:inline-flex; align-items:center; justify-content:center; }
+  .catPill{ min-height:44px; padding:.5rem .8rem; }
+  .sortSelect{ min-height:44px; font-size:.88rem; }
+  .iconBtn{ min-height:44px; min-width:44px; }
+  .storePill{ min-height:44px; padding:.5rem .8rem; }
+  .playSetBtn{ min-height:44px; }
+  .gameBack{ min-height:44px; min-width:44px; }
+  .searchClear{ width:44px; height:44px; right:.15rem; }
+  .qty button{ width:44px; height:44px; }
+  .remove{ min-height:44px; min-width:44px; padding:.5rem .6rem; }
+  .footerLinks a{ display:inline-flex; align-items:center; min-height:44px; }
+  .doctorProfileChip{ min-height:44px; }
+  .chip, .setBtn{ min-height:44px; }
+
+  /* 8. Readable text and contrast */
+  .badgeHow{ font-size:.82rem; color:#475569; line-height:1.25; }
+  .badgeName{ font-size:.84rem; }
+  .streakStat span{ font-size:.82rem; color:#7c2d12; }
+  .metaLine .serving{ font-size:.82rem; color:#475569; }
+  .suggestCardBtn .sugServing{ font-size:.82rem; color:#475569; }
+  .mChip{ font-size:.8rem; color:#334155; }
+  .draftBanner{ font-size:.78rem; }
+  .duelServing, .guessServing{ font-size:.82rem; color:#475569; }
+  .shopServing{ font-size:.82rem; }
+
+  /* 10. Doctor-target profile chooser */
+  .doctorProfileAsk{ display:flex; flex-direction:column; gap:.4rem; }
+  .doctorProfileChips{ display:flex; flex-wrap:wrap; gap:.35rem; }
+  .doctorProfileChip{ border:1.5px solid #fed7aa; background:#fff; color:#0f172a; border-radius:999px; padding:.45rem .75rem; font:inherit; font-size:.84rem; font-weight:800; cursor:pointer; }
+  .doctorProfileChip.picked{ border-color:var(--accent); background:#ccfbf1; color:var(--tealDeep); }
+  .openUnits button{ min-width:44px; }
+  .sourceItem a{ display:inline-flex; align-items:center; min-height:44px; }
+  @media (max-width: 340px){ .openUnits button{ min-width:44px; padding-left:.4rem; padding-right:.4rem; } }
+  .badge.locked{ opacity:1; background:#f1f5f9; }
+  .badge.locked .badgeName{ color:#334155; }
 </style>
 </head>
 <body>
