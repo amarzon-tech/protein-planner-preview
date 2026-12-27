@@ -415,7 +415,7 @@ function changeServingsAt(idx, delta) {
   render();
 }
 
-function clearPlan() { state.plan = []; save(); render(); }
+function clearPlan() { state.plan = []; state.congrats = null; save(); render(); }
 
 function clearAll() {
   localStorage.removeItem(STORE_KEY);
@@ -590,6 +590,7 @@ const NUT_SEED_IDS = new Set([
 ]);
 const BROWSE_CATS = [
   { id: "all", emoji: "✨", label: "All" },
+  { id: "popular", emoji: "⭐", label: "Popular picks" },
   { id: "meat", emoji: "🍗", label: "Poultry & Meat" },
   { id: "fish", emoji: "🐟", label: "Fish & Seafood" },
   { id: "dairy", emoji: "🥚", label: "Eggs & Dairy" },
@@ -625,6 +626,23 @@ function activeSetFoods() {
   return CONTENT.foods.filter((f) => (f.sets || ["us"]).includes(state.foodSet));
 }
 
+/** Curated everyday starter picks per diet (editorial display only; no nutrient values change). */
+const POPULAR_IDS = {
+  us: ["chicken-breast", "egg", "greek-yogurt", "cottage", "salmon", "tuna-canned", "turkey-breast", "egg-scrambled",
+       "oats", "peanut-butter", "milk-2pct", "black-beans", "cheddar", "pasta", "pb-sandwich", "protein-shake-rtd"],
+  veg: ["egg", "greek-yogurt", "cottage", "tofu-firm", "egg-scrambled", "lentils", "chickpeas", "black-beans",
+        "paneer", "peanut-butter", "oats", "milk-2pct", "hummus", "tempeh", "grilled-cheese", "pb-sandwich"],
+  desi: ["paneer", "dal", "moong", "toor", "lentils", "chickpeas", "kidney-beans", "greek-yogurt", "tofu-firm",
+         "roti", "chana-masala", "rajma-masala", "dal-tadka", "matar-paneer", "palak-paneer", "besan-chilla"],
+  desinv: ["chicken-breast", "egg", "tandoori-chicken", "chicken-tikka", "chicken-curry", "chicken-biryani", "lamb-keema",
+           "egg-biryani", "masala-omelette", "dal", "paneer", "fish-curry", "salmon", "greek-yogurt", "roti", "goat-roasted"],
+};
+function popularFoods() {
+  const ids = POPULAR_IDS[state.foodSet] || POPULAR_IDS.us;
+  const byId = new Map(activeSetFoods().map((f) => [f.id, f]));
+  return ids.map((id) => byId.get(id)).filter(Boolean);
+}
+
 function browseCatCounts() {
   const counts = { all: 0 };
   for (const f of activeSetFoods()) {
@@ -632,6 +650,7 @@ function browseCatCounts() {
     const g = browseGroup(f);
     counts[g] = (counts[g] || 0) + 1;
   }
+  counts.popular = popularFoods().length;
   return counts;
 }
 
@@ -649,8 +668,16 @@ function effectiveSort() {
   return opt.id;
 }
 
+const SEARCH_SYNONYMS = {
+  "moong": "moong dal mung", "toor": "toor dal arhar tuvar", "urad": "urad dal", "lentils": "dal masoor",
+  "chana-dal-dry": "chana dal", "chickpeas": "chana chole kabuli", "kidney-beans": "rajma", "lobia": "lobia black eyed",
+  "split-peas": "matar dal", "yogurt-whole": "dahi curd", "yogurt-lf": "dahi curd", "buttermilk": "chaas",
+  "roti": "chapati chapathi phulka", "besan-chilla": "chilla cheela", "egg-bhurji": "bhurji anda", "egg-curry": "anda",
+  "lamb-keema": "keema kheema mince", "chicken-keema": "keema kheema mince", "chicken-tikka": "tikka",
+  "tandoori-chicken": "tandoori", "greek-yogurt": "dahi", "cottage": "cottage cheese",
+};
 function searchMatches(f, q) {
-  const hay = (f.name + " " + f.serving + " " + f.cat + " " + shopName(f)).toLowerCase();
+  const hay = (f.name + " " + f.serving + " " + f.cat + " " + shopName(f) + " " + (SEARCH_SYNONYMS[f.id] || "")).toLowerCase();
   // Match from the start of a word only ("egg" must not match "veggie", "oat" must not match "goat").
   const words = hay.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   return q.split(/\s+/).filter(Boolean).every((w) => {
@@ -674,9 +701,17 @@ function filteredFoods() {
   let cat = state.browseCat || "all";
   if (cat !== "all" && !counts[cat]) cat = "all";
   let list = searchedFoods();
-  if (cat !== "all") list = list.filter((f) => browseGroup(f) === cat);
+  if (cat === "popular") {
+    const popIds = new Set(popularFoods().map((f) => f.id));
+    list = list.filter((f) => popIds.has(f.id));
+  } else if (cat !== "all") list = list.filter((f) => browseGroup(f) === cat);
   const sort = effectiveSort();
   const byName = (a, b) => a.name.localeCompare(b.name);
+  if (cat === "popular" && sort === "best" && !state.query.trim()) {
+    const order = popularFoods().map((f) => f.id);
+    list.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    return list;
+  }
   if (sort === "protein") list.sort((a, b) => b.protein - a.protein || byName(a, b));
   else if (sort === "sodium") list.sort((a, b) => (a.sodium ?? Infinity) - (b.sodium ?? Infinity) || b.protein - a.protein);
   else list.sort((a, b) => relevanceScore(b, role) - relevanceScore(a, role) || byName(a, b));
@@ -2571,6 +2606,16 @@ function fmtG(n) {
   return (Number.isInteger(r) ? String(r) : r.toFixed(1)) + "g";
 }
 
+/** Estimated dishes (no generic USDA record): computed from USDA ingredients, always labeled. */
+function estBadge(f) {
+  if (!f || !f.estimate) return null;
+  return el("span", { class: "estBadge", title: "Estimate computed from USDA ingredients", text: "Estimate" });
+}
+function estNote(f) {
+  if (!f || !f.estimate) return null;
+  return el("div", { class: "estNote", text: "Estimated from USDA ingredients" + (f.kcal != null ? " · ≈" + f.kcal + " kcal" : "") });
+}
+
 function foodCard(f, showM, mealDone) {
   const inPlan = plannedServings(f.id);
   const grocery = isGroceryItem(f);
@@ -2583,11 +2628,12 @@ function foodCard(f, showM, mealDone) {
   return el("div", { class: "foodItem" + (inPlan ? " added" : "") + (state.lastAdded === f.id ? " justAdded" : ""), dataset: { id: f.id, group: browseGroup(f) } },
     el("div", { class: "emoji", "aria-hidden": "true", text: f.emoji }),
     el("div", { class: "foodBody" },
-      el("div", { class: "name", text: f.name }),
+      el("div", { class: "name" }, f.name, estBadge(f)),
       el("div", { class: "metaLine" },
         el("span", { class: "protBadge", text: fmtG(f.protein) }),
         el("span", { class: "serving", text: f.serving })
       ),
+      estNote(f),
       showM ? mineralChips(f.sodium, true) : null
     ),
     el("div", { class: "foodActions" },
@@ -2606,6 +2652,8 @@ function categoryPills() {
   const searched = searchedFoods();
   const counts = { all: searched.length };
   for (const f of searched) { const g = browseGroup(f); counts[g] = (counts[g] || 0) + 1; }
+  const popIds = new Set(popularFoods().map((f) => f.id));
+  counts.popular = searched.filter((f) => popIds.has(f.id)).length;
   const setCounts = browseCatCounts();
   let active = state.browseCat || "all";
   if (active !== "all" && !setCounts[active]) active = "all";
@@ -2717,7 +2765,7 @@ function renderAddTab() {
               onclick: () => addFood(f.id),
             },
               el("span", { class: "emoji", text: f.emoji }),
-              el("span", { class: "sugBody" }, el("span", { class: "name", text: f.name }), el("span", { class: "sugServing", text: f.serving })),
+              el("span", { class: "sugBody" }, el("span", { class: "name" }, f.name, estBadge(f)), el("span", { class: "sugServing", text: f.serving })),
               el("span", { class: "sugProt" }, el("b", { text: fmtG(f.protein) }), el("span", { text: "Add" }))
             ))
           ),
@@ -2786,8 +2834,10 @@ function renderPlateTab() {
         el("div", { class: "planItem", dataset: { id: f.id } },
           el("div", { class: "emoji", text: f.emoji }),
           el("div", {},
-            el("div", { class: "name", text: f.name }),
+            el("div", { class: "name" }, f.name, estBadge(f)),
             el("div", { class: "meta", text: `${mealLabel(item.meal ?? 0)} · ${item.servings}× · ${Math.round(f.protein * item.servings * 10) / 10}g` }),
+            el("div", { class: "meta servingPlate", text: f.serving }),
+            estNote(f),
             showM && f.sodium != null ? mineralChips(Math.round(f.sodium * item.servings), true) : null
           ),
           el("div", {},
@@ -2811,6 +2861,8 @@ function renderPlateTab() {
       ),
       list
     ),
+    state.plan.length ? el("button", { class: "btn btnPrimary btnBlock plateDoneBtn", type: "button", id: "plateDoneBtn",
+      onclick: () => { showCongrats(dayComplete() ? "goal" : "done"); render(); }, text: "✓ Done with my plate" }) : null,
     state.plan.length ? el("div", { class: "card", id: "shareCardPlate" },
       el("div", { class: "suggestLabel", text: "Share & shop" }),
       shareActionsRow()
@@ -3052,8 +3104,78 @@ function plannerSnapshot() {
 }
 
 function celebrate(kind) {
+  if (kind === "goal" || kind === "meal") { showCongrats(kind); return; }
   if (prefersReducedMotion()) { state.celebrateStatic = kind; return; }
   state.celebrate = kind;
+}
+
+/** Plate-completion congratulations: warm, tailored, non-blocking, easy to dismiss or keep tweaking. */
+function plateFoodNames(meal) {
+  const names = [];
+  for (const item of state.plan) {
+    if (meal != null && (item.meal ?? 0) !== meal) continue;
+    const f = foodById(item.id);
+    if (f && !names.includes(f.name)) names.push(f.name);
+  }
+  return names;
+}
+function joinNames(names) {
+  const short = names.map((n) => n.replace(/\s*\(.*?\)\s*/g, " ").replace(/,.*$/, "").trim());
+  if (short.length <= 1) return short[0] || "";
+  if (short.length === 2) return short[0] + " and " + short[1];
+  return short.slice(0, 2).join(", ") + " and " + (short.length - 2) + " more";
+}
+function congratsContent(kind, meal) {
+  const g = (x) => Math.round(x * 10) / 10;
+  if (kind === "goal") {
+    const names = plateFoodNames(null);
+    return { emoji: "🏆", title: "Congratulations! Your plate is complete!",
+      msg: "You reached today's protein goal: " + g(totals().protein) + "g" + (names.length ? " with " + joinNames(names) : "") + ". Wonderful planning!" };
+  }
+  if (kind === "meal") {
+    const m = meal ?? state.activeMeal;
+    const names = plateFoodNames(m);
+    return { emoji: "🎉", title: mealLabel(m) + " is complete!",
+      msg: "Great job! " + (names.length ? joinNames(names) + " give" + (names.length === 1 ? "s" : "") + " " : "") + mealLabel(m).toLowerCase() + " " + g(mealProtein(m)) + "g of protein. Keep it up!" };
+  }
+  const names = plateFoodNames(null);
+  const t = dailyTarget();
+  const p = totals().protein;
+  if (dayComplete()) return congratsContent("goal");
+  const pct = t ? Math.round((p / t) * 100) : 0;
+  return { emoji: "👏", title: "Nice plate so far!",
+    msg: (names.length ? joinNames(names) + ": " : "") + g(p) + "g of protein" + (t ? " (" + pct + "% of today's goal)" : "") + ". Every bit counts. Keep building whenever you're ready!" };
+}
+function showCongrats(kind, meal) {
+  state.congrats = { kind, meal: meal ?? state.activeMeal, at: Date.now() };
+  if (!prefersReducedMotion()) state.celebrateBurst = true;
+}
+function dismissCongrats() {
+  state.congrats = null;
+  const n = document.getElementById("congratsCard");
+  if (n) n.remove();
+}
+function congratsCard() {
+  const c = state.congrats;
+  const info = congratsContent(c.kind, c.meal);
+  const reduced = prefersReducedMotion();
+  const card = el("div", { class: "congratsCard" + (reduced ? " reduced" : ""), id: "congratsCard", role: "status", "aria-live": "polite" },
+    el("div", { class: "congratsBurst", "aria-hidden": "true" }, reduced ? null : el("span", { class: "congratsRing" })),
+    el("div", { class: "congratsEmoji", "aria-hidden": "true", text: info.emoji }),
+    el("div", { class: "congratsBody" },
+      el("div", { class: "congratsTitle", text: info.title }),
+      el("p", { class: "congratsMsg", text: info.msg }),
+      el("div", { class: "congratsActions" },
+        el("button", { class: "btn btnPrimary congratsBtn", type: "button", id: "congratsPlateBtn",
+          onclick: () => { state.congrats = null; state.tab = "plate"; render(); }, text: "See my plate" }),
+        el("button", { class: "btn btnGhost congratsBtn", type: "button", id: "congratsKeepBtn",
+          onclick: () => dismissCongrats(), text: "Keep building" })
+      )
+    ),
+    el("button", { class: "congratsClose", type: "button", id: "congratsCloseBtn", "aria-label": "Dismiss congratulations",
+      onclick: () => dismissCongrats(), text: "✕" })
+  );
+  return card;
 }
 function confettiLayer(kind) {
   const colors = ["#14b8a6", "#f59e0b", "#f43f5e", "#22c55e", "#38bdf8", "#a78bfa", "#fde047"];
@@ -3645,6 +3767,20 @@ function render() {
     app.append(el("div", { class: "celebrateStatic", role: "status", id: "celebrateStatic",
       text: state.celebrateStatic === "goal" ? "🎯 Daily goal hit!" : state.celebrateStatic === "daily" ? "📅 Daily Challenge done!" : "🍽️ Meal complete!" }));
     state.celebrateStatic = null;
+  }
+  document.querySelectorAll("#congratsCard").forEach((n) => n.remove());
+  if (state.congrats && state.screen === "play") {
+    if (state.celebrateBurst) {
+      const old = document.getElementById("confettiLayer");
+      if (old) old.remove();
+      const layer = confettiLayer(state.congrats.kind === "goal" ? "goal" : "meal");
+      const m = layer.querySelector(".confettiMsg"); if (m) m.remove();
+      document.body.append(layer);
+      state.celebrateBurst = false;
+    }
+    document.body.append(congratsCard());
+  } else if (state.congrats && state.screen !== "play") {
+    state.congrats = null;
   }
   if (badgeToastQueue.length) {
     const ids = badgeToastQueue.splice(0);

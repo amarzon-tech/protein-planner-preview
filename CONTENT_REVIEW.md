@@ -94,7 +94,7 @@
 
 ## Food cards
 
-Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 additions)
+Total foods: **350** (256 before the Dec 27 expansion; 246 before the Desi non-veg update; 235 before the Dec 26 additions)
 
 | ID | Sets | Meals | Food | Serving | g | Protein g | P mg | K mg | Na mg | Source | Flags |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -134,25 +134,25 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 | paneer | desi,veg,desinv | lunch,dinner | 🧀 Paneer | 3 oz (85 g) | 85 | 13.5 | 415 | 620 | 155 | FNDDS 2705740 | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | tofu-firm | us,desi,veg,desinv | lunch,dinner | 🧈 Firm tofu (calcium-set) | ¼ cup (63 g) | 63 | 10.9 | 120 | 150 | 10 | SR 172475 | NEEDS VERIFICATION |
 | tempeh | us,veg,desi,desinv | lunch,dinner | 🫘 Tempeh | 3 oz (85 g) | 85 | 17.2 | 225 | 350 | 10 | SR 174272 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| edamame | us,veg,desi,desinv | lunch,snack | 🫛 Edamame, prepared from frozen | ½ cup (78 g) | 78 | 9.3 | 130 | 340 | 0 | SR 168411 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| black-beans | us,veg,desi,desinv | lunch,dinner | 🫘 Black beans, boiled, no salt | ½ cup (86 g) | 86 | 7.6 | 120 | 305 | 0 | SR 173735 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| lentils | us,desi,veg,desinv | lunch,dinner | 🥣 Lentils (masoor), boiled, no salt | ½ cup (99 g) | 99 | 8.9 | 180 | 365 | 0 | SR 172421 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| chickpeas | us,desi,veg,desinv | lunch,dinner | 🫘 Chickpeas (chana), boiled, no salt | ½ cup (82 g) | 82 | 7.3 | 140 | 240 | 5 | SR 173757 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| kidney-beans | us,desi,veg,desinv | lunch,dinner | 🫘 Kidney beans (rajma), boiled, no salt | ½ cup (89 g) | 89 | 7.7 | 125 | 360 | 0 | SR 173740 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| moong | us,desi,veg,desinv | breakfast,lunch,dinner | 🫘 Moong (mung beans), boiled, no salt | ½ cup (101 g) | 101 | 7.1 | 100 | 270 | 0 | SR 174257 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| moong-sprouts | desi,veg,desinv | breakfast,lunch,snack | 🌱 Moong sprouts, boiled, no salt | 1 cup (124 g) | 124 | 2.5 | 35 | 125 | 10 | SR 169137 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| toor | desi,veg,desinv | lunch,dinner | 🥣 Toor / arhar (pigeon peas), boiled, no salt | ½ cup (84 g) | 84 | 5.7 | 100 | 325 | 0 | SR 172437 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| lobia | desi,veg,desinv | lunch,dinner | 🫘 Lobia (black-eyed peas), boiled, no salt | ½ cup (86 g) | 86 | 6.6 | 135 | 240 | 0 | SR 173759 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| urad | desi,veg,desinv | lunch,dinner | 🥣 Urad (mungo beans), boiled, no salt | ½ cup (90 g) | 90 | 6.8 | 140 | 210 | 5 | SR 172427 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| edamame | us,veg,desi,desinv | lunch,snack | 🫛 Edamame, cooked (prepared from frozen) | ½ cup cooked (78 g) | 78 | 9.3 | 130 | 340 | 0 | SR 168411 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| black-beans | us,veg,desi,desinv | lunch,dinner | 🫘 Black beans, cooked (boiled), no salt | ½ cup cooked (86 g) | 86 | 7.6 | 120 | 305 | 0 | SR 173735 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| lentils | us,desi,veg,desinv | lunch,dinner | 🥣 Masoor dal (lentils), cooked (boiled), no salt | ½ cup cooked (99 g) | 99 | 8.9 | 180 | 365 | 0 | SR 172421 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| chickpeas | us,desi,veg,desinv | lunch,dinner | 🫘 Chickpeas (chana), cooked (boiled), no salt | ½ cup cooked (82 g) | 82 | 7.3 | 140 | 240 | 5 | SR 173757 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| kidney-beans | us,desi,veg,desinv | lunch,dinner | 🫘 Rajma (kidney beans), cooked (boiled), no salt | ½ cup cooked (89 g) | 89 | 7.7 | 125 | 360 | 0 | SR 173740 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| moong | us,desi,veg,desinv | breakfast,lunch,dinner | 🫘 Moong dal (whole mung beans), cooked (boiled), no salt | ½ cup cooked (101 g) | 101 | 7.1 | 100 | 270 | 0 | SR 174257 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| moong-sprouts | desi,veg,desinv | breakfast,lunch,snack | 🌱 Moong sprouts, cooked (boiled), no salt | 1 cup cooked (124 g) | 124 | 2.5 | 35 | 125 | 10 | SR 169137 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| toor | desi,veg,desinv | lunch,dinner | 🥣 Toor / arhar dal (pigeon peas), cooked (boiled), no salt | ½ cup cooked (84 g) | 84 | 5.7 | 100 | 325 | 0 | SR 172437 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| lobia | desi,veg,desinv | lunch,dinner | 🫘 Lobia (black-eyed peas), cooked (boiled), no salt | ½ cup cooked (86 g) | 86 | 6.6 | 135 | 240 | 0 | SR 173759 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| urad | desi,veg,desinv | lunch,dinner | 🥣 Urad dal (mungo beans), cooked (boiled), no salt | ½ cup cooked (90 g) | 90 | 6.8 | 140 | 210 | 5 | SR 172427 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | peanut-butter | us,desi,veg,desinv | breakfast,snack | 🥜 Peanut butter, smooth, no salt | 2 tbsp (32 g) | 32 | 7.1 | 105 | 180 | 5 | SR 172470 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | peanuts | us,desi,veg,desinv | snack | 🥜 Peanuts, dry-roasted, no salt | 1 oz (28 g) | 28 | 6.8 | 100 | 180 | 0 | SR 173806 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | almonds | us,veg,desi,desinv | snack | 🌰 Almonds | 1 oz (28 g) | 28 | 5.9 | 135 | 205 | 0 | SR 170567 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| quinoa | us,veg,desi,desinv | lunch,dinner | 🍚 Quinoa, cooked | 1 cup (185 g) | 185 | 8.1 | 280 | 320 | 15 | SR 168917 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| quinoa | us,veg,desi,desinv | lunch,dinner | 🍚 Quinoa, cooked | 1 cup cooked (185 g) | 185 | 8.1 | 280 | 320 | 15 | SR 168917 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | soymilk | us,desi,veg,desinv | breakfast,snack | 🥛 Soymilk, original, unfortified | 1 cup (243 g) | 243 | 7.9 | 125 | 285 | 125 | SR 172446 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | soy-isolate | desi,veg,desinv | lunch,dinner,snack | 🥤 Soy protein isolate (dry) | 1 oz (28 g) | 28 | 24.7 | 215 | 25 | 280 | SR 174276 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| oats | us,veg,desi,desinv | breakfast | 🥣 Oatmeal, cooked in water, no salt | 1 cup (234 g) | 234 | 5.9 | 180 | 165 | 10 | SR 173905 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| oats | us,veg,desi,desinv | breakfast | 🥣 Oatmeal, cooked in water, no salt | 1 cup cooked (234 g) | 234 | 5.9 | 180 | 165 | 10 | SR 173905 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | ww-bread | us,veg,desi,desinv | breakfast,lunch | 🍞 Whole-wheat bread | 1 slice (28 g) | 28 | 3.5 | 60 | 70 | 125 | SR 172688 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| rice | us,desi,veg,desinv | lunch,dinner | 🍚 White rice, cooked | 1 cup (158 g) | 158 | 4.3 | 70 | 55 | 0 | SR 168878 | NEEDS VERIFICATION |
+| rice | us,desi,veg,desinv | lunch,dinner | 🍚 White rice, cooked | 1 cup cooked (158 g) | 158 | 4.3 | 70 | 55 | 0 | SR 168878 | NEEDS VERIFICATION |
 | potato | us,veg,desi,desinv | lunch,dinner | 🥔 Potato, boiled in skin, flesh only | 1 medium (167 g) | 167 | 3.1 | 75 | 635 | 5 | SR 170438 | CHOSEN SERVING; See nv; See note; NEEDS VERIFICATION |
 | broccoli | us,veg,desi,desinv | lunch,dinner | 🥦 Broccoli, boiled, no salt | ½ cup (78 g) | 78 | 1.9 | 50 | 230 | 30 | SR 169967 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | spinach | us,desi,veg,desinv | lunch,dinner | 🥬 Spinach, boiled, no salt | ½ cup (90 g) | 90 | 2.7 | 50 | 420 | 65 | SR 168463 | CHOSEN SERVING; See nv; See note; NEEDS VERIFICATION |
@@ -248,14 +248,14 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 | clams | us,desinv | lunch,dinner | 🐚 Clams, cooked, moist heat | 3 oz cooked | 85 | 21.7 | 285 | 535 | 1025 | SR 171975 | NEEDS VERIFICATION |
 | tofu-soft | us,desi,veg,desinv | lunch,dinner | 🧈 Soft tofu (nigari) | ½ cup cubes (124 g) | 124 | 8.9 | 115 | 150 | 10 | SR 172449 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | tofu-extra-firm | us,desi,veg,desinv | lunch,dinner | 🧈 Extra-firm tofu (nigari) | ≈⅕ block (91 g) | 91 | 9.1 | 100 | 120 | 0 | SR 174290 | NEEDS VERIFICATION |
-| natto | us,veg,desi,desinv | breakfast,lunch | 🫘 Natto (fermented soybeans) | ½ cup (88 g) | 88 | 17.1 | 155 | 640 | 5 | SR 172443 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| navy-beans | us,veg,desi,desinv | lunch,dinner | 🫘 Navy beans, boiled, no salt | ½ cup (91 g) | 91 | 7.5 | 130 | 355 | 0 | SR 173746 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| pinto-beans | us,veg,desi,desinv | lunch,dinner | 🫘 Pinto beans, boiled, no salt | ½ cup (86 g) | 86 | 7.7 | 125 | 375 | 0 | SR 175200 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| great-northern | us,veg,desi,desinv | lunch,dinner | 🫘 Great northern beans, boiled, no salt | ½ cup (89 g) | 89 | 7.4 | 145 | 350 | 0 | SR 175191 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| white-beans | us,desi,veg,desinv | lunch,dinner | 🫘 White beans, boiled, no salt | ½ cup (90 g) | 90 | 8.8 | 100 | 505 | 5 | SR 175203 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| lima-beans | us,veg,desi,desinv | lunch,dinner | 🫘 Lima beans, boiled, no salt | ½ cup (94 g) | 94 | 7.3 | 105 | 480 | 0 | SR 174253 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| split-peas | us,desi,veg,desinv | lunch,dinner | 🥣 Split peas (matar dal-style), boiled, no salt | ½ cup (98 g) | 98 | 8.2 | 95 | 355 | 0 | SR 172429 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| green-soybeans | us,veg,desi,desinv | lunch,snack | 🫛 Green soybeans, boiled | ½ cup (90 g) | 90 | 11.1 | 140 | 485 | 15 | SR 169283 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| natto | us,veg,desi,desinv | breakfast,lunch | 🫘 Natto (fermented soybeans, ready to eat) | ½ cup (88 g) | 88 | 17.1 | 155 | 640 | 5 | SR 172443 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| navy-beans | us,veg,desi,desinv | lunch,dinner | 🫘 Navy beans, cooked (boiled), no salt | ½ cup cooked (91 g) | 91 | 7.5 | 130 | 355 | 0 | SR 173746 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| pinto-beans | us,veg,desi,desinv | lunch,dinner | 🫘 Pinto beans, cooked (boiled), no salt | ½ cup cooked (86 g) | 86 | 7.7 | 125 | 375 | 0 | SR 175200 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| great-northern | us,veg,desi,desinv | lunch,dinner | 🫘 Great northern beans, cooked (boiled), no salt | ½ cup cooked (89 g) | 89 | 7.4 | 145 | 350 | 0 | SR 175191 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| white-beans | us,desi,veg,desinv | lunch,dinner | 🫘 White beans, cooked (boiled), no salt | ½ cup cooked (90 g) | 90 | 8.8 | 100 | 505 | 5 | SR 175203 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| lima-beans | us,veg,desi,desinv | lunch,dinner | 🫘 Lima beans, cooked (boiled), no salt | ½ cup cooked (94 g) | 94 | 7.3 | 105 | 480 | 0 | SR 174253 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| split-peas | us,desi,veg,desinv | lunch,dinner | 🥣 Split peas (matar dal-style), cooked (boiled), no salt | ½ cup cooked (98 g) | 98 | 8.2 | 95 | 355 | 0 | SR 172429 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| green-soybeans | us,veg,desi,desinv | lunch,snack | 🫛 Green soybeans, cooked (boiled) | ½ cup cooked (90 g) | 90 | 11.1 | 140 | 485 | 15 | SR 169283 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | pumpkin-seeds | us,veg,desi,desinv | snack | 🎃 Pumpkin seeds, roasted, no salt | 1 oz (28 g) | 28 | 8.4 | 330 | 220 | 5 | SR 170557 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | hemp-seeds | us,veg,desi,desinv | breakfast,snack | 🌱 Hemp seeds, hulled | 3 tbsp (30 g) | 30 | 9.5 | 495 | 360 | 0 | SR 170148 | NEEDS VERIFICATION |
 | sunflower-seeds | us,veg,desi,desinv | snack | 🌻 Sunflower seeds, dry roasted, no salt | 1 oz (28 g) | 28 | 5.4 | 325 | 240 | 0 | SR 170563 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
@@ -263,9 +263,9 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 | cashews | us,desi,veg,desinv | snack | 🥜 Cashews, dry roasted, no salt | 1 oz (28 g) | 28 | 4.3 | 135 | 160 | 0 | SR 170571 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | pistachios | us,veg,desi,desinv | snack | 🥜 Pistachios, dry roasted, no salt | 1 oz (28 g) | 28 | 5.9 | 130 | 280 | 0 | SR 170185 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | hummus | us,veg,desi,desinv | lunch,snack | 🥣 Hummus, commercial | ¼ cup (60 g) | 60 | 4.7 | 110 | 185 | 255 | SR 174289 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| brown-rice | us,desi,veg,desinv | lunch,dinner | 🍚 Brown rice, cooked | 1 cup (202 g) | 202 | 5.5 | 210 | 175 | 10 | SR 169704 | NEEDS VERIFICATION |
-| dal | desi,veg,desinv | lunch,dinner | 🥣 Dal (USDA recipe) | 1 cup (240 g) | 240 | 20.6 | 415 | 845 | 740 | FNDDS 2707427 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| sambar | desi,veg,desinv | lunch,dinner | 🥣 Sambar (vegetable stew, USDA recipe) | 1 cup (248 g) | 248 | 10.7 | 225 | 590 | 515 | FNDDS 2707430 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| brown-rice | us,desi,veg,desinv | lunch,dinner | 🍚 Brown rice, cooked | 1 cup cooked (202 g) | 202 | 5.5 | 210 | 175 | 10 | SR 169704 | NEEDS VERIFICATION |
+| dal | desi,veg,desinv | lunch,dinner | 🥣 Dal (cooked lentil dish, USDA recipe) | 1 cup prepared (240 g) | 240 | 20.6 | 415 | 845 | 740 | FNDDS 2707427 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| sambar | desi,veg,desinv | lunch,dinner | 🥣 Sambar (cooked lentil-vegetable stew, USDA recipe) | 1 cup prepared (248 g) | 248 | 10.7 | 225 | 590 | 515 | FNDDS 2707430 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | naan | desi,veg,desinv | lunch,dinner | 🫓 Naan bread (USDA recipe) | 1 piece (¼ of 10″ / 44 g) | 44 | 4.9 | 90 | 90 | 225 | FNDDS 2707613 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | paratha | desi,veg,desinv | breakfast,lunch | 🫓 Paratha (USDA recipe) | 1 paratha (70 g) | 70 | 4.5 | 85 | 95 | 315 | FNDDS 2707715 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | palak-paneer | desi,veg,desinv | lunch,dinner | 🧀 Palak paneer (USDA recipe) | 1 cup (200 g) | 200 | 10.8 | 150 | 490 | 485 | FNDDS 2709631 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
@@ -296,22 +296,22 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 | mozzarella-low-moisture | us,desi,veg,desinv | lunch,snack | 🧀 Mozzarella, low-moisture, part-skim | 1 oz (28 g) | 28 | 6.7 | 155 | 55 | 185 | SR 171244 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | cheddar-reduced-fat | us,desi,veg,desinv | lunch,snack | 🧀 Cheddar cheese, reduced fat | 1 slice (21 g) | 21 | 5.7 | 110 | 15 | 130 | SR 171292 | NEEDS VERIFICATION |
 | cottage-no-salt | us,desi,veg,desinv | breakfast,lunch,snack | 🧀 Cottage cheese, 1% milkfat, no salt added | ½ cup (113 g) | 113 | 14.0 | 150 | 95 | 15 | SR 168114 | NEEDS VERIFICATION |
-| besan | us,desi,veg,desinv | breakfast,lunch,dinner | 🥣 Besan (chickpea flour), dry | ¼ cup dry (23 g) | 23 | 5.1 | 75 | 195 | 15 | SR 174288 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| chana-dal-dry | us,desi,veg,desinv | lunch,dinner | 🥣 Chana dal (split chickpeas), dry (Bob's Red Mill) | ¼ cup dry (51 g) | 51 | 11.0 | 250 | 560 | 0 | BRAND 2055007 | See nv; NEEDS VERIFICATION |
-| chickpeas-canned-rinsed | us,desi,veg,desinv | lunch,dinner | 🫘 Chickpeas (chana), canned, drained and rinsed | ½ cup (76 g) | 76 | 5.4 | 60 | 85 | 160 | SR 173801 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| kidney-beans-canned-rinsed | us,desi,veg,desinv | lunch,dinner | 🫘 Kidney beans (rajma), canned, drained and rinsed | ½ cup (79 g) | 79 | 6.4 | 95 | 200 | 165 | SR 175243 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| roasted-chickpeas | us,desi,veg,desinv | snack | 🫘 Roasted chickpeas, barbecue (Three Farmers) | ⅓ cup (30 g) | 30 | 6.0 | 70 | 150 | 85 | BRAND 2428635 | See nv; NEEDS VERIFICATION |
-| green-peas | us,desi,veg,desinv | lunch,dinner | 🟢 Green peas, boiled, no salt | ½ cup (80 g) | 80 | 4.3 | 95 | 215 | 0 | SR 170420 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| fava-beans | us,desi,veg,desinv | lunch,dinner | 🫘 Fava beans (broad beans), boiled, no salt | ½ cup (85 g) | 85 | 6.5 | 105 | 230 | 0 | SR 173753 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| moth-beans | us,desi,veg,desinv | breakfast,lunch,dinner | 🫘 Moth beans (matki), boiled, no salt | ½ cup (88.5 g) | 88.5 | 6.9 | 135 | 270 | 10 | SR 172426 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| adzuki-beans | us,desi,veg,desinv | lunch,dinner | 🫘 Adzuki beans, boiled, no salt | ½ cup (115 g) | 115 | 8.6 | 195 | 610 | 10 | SR 173728 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| lupins | us,veg | snack,lunch | 🫘 Lupini beans, boiled, no salt | ½ cup (83 g) | 83 | 12.9 | 105 | 205 | 0 | SR 172424 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
-| soybeans-boiled | us,desi,veg,desinv | lunch,dinner | 🫘 Soybeans, mature, boiled, no salt | ½ cup (86 g) | 86 | 15.7 | 210 | 445 | 0 | SR 174271 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| besan | us,desi,veg,desinv | breakfast,lunch,dinner | 🥣 Besan (chickpea flour), dry / uncooked | ¼ cup dry (23 g) | 23 | 5.1 | 75 | 195 | 15 | SR 174288 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| chana-dal-dry | us,desi,veg,desinv | lunch,dinner | 🥣 Chana dal (split chickpeas), dry / uncooked (Bob's Red Mill) | ¼ cup dry / uncooked (51 g) | 51 | 11.0 | 250 | 560 | 0 | BRAND 2055007 | See nv; NEEDS VERIFICATION |
+| chickpeas-canned-rinsed | us,desi,veg,desinv | lunch,dinner | 🫘 Chickpeas (chana), canned (cooked), drained and rinsed | ½ cup canned (76 g) | 76 | 5.4 | 60 | 85 | 160 | SR 173801 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| kidney-beans-canned-rinsed | us,desi,veg,desinv | lunch,dinner | 🫘 Rajma (kidney beans), canned (cooked), drained and rinsed | ½ cup canned (79 g) | 79 | 6.4 | 95 | 200 | 165 | SR 175243 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| roasted-chickpeas | us,desi,veg,desinv | snack | 🫘 Roasted chickpeas, barbecue (cooked, crunchy) (Three Farmers) | ⅓ cup (30 g) | 30 | 6.0 | 70 | 150 | 85 | BRAND 2428635 | See nv; NEEDS VERIFICATION |
+| green-peas | us,desi,veg,desinv | lunch,dinner | 🟢 Green peas, cooked (boiled), no salt | ½ cup cooked (80 g) | 80 | 4.3 | 95 | 215 | 0 | SR 170420 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| fava-beans | us,desi,veg,desinv | lunch,dinner | 🫘 Fava beans (broad beans), cooked (boiled), no salt | ½ cup cooked (85 g) | 85 | 6.5 | 105 | 230 | 0 | SR 173753 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| moth-beans | us,desi,veg,desinv | breakfast,lunch,dinner | 🫘 Moth beans (matki), cooked (boiled), no salt | ½ cup cooked (88.5 g) | 88.5 | 6.9 | 135 | 270 | 10 | SR 172426 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| adzuki-beans | us,desi,veg,desinv | lunch,dinner | 🫘 Adzuki beans, cooked (boiled), no salt | ½ cup cooked (115 g) | 115 | 8.6 | 195 | 610 | 10 | SR 173728 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| lupins | us,veg | snack,lunch | 🫘 Lupini beans, cooked (boiled), no salt | ½ cup cooked (83 g) | 83 | 12.9 | 105 | 205 | 0 | SR 172424 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| soybeans-boiled | us,desi,veg,desinv | lunch,dinner | 🫘 Soybeans, mature, cooked (boiled), no salt | ½ cup cooked (86 g) | 86 | 15.7 | 210 | 445 | 0 | SR 174271 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | soybeans-roasted | us,desi,veg,desinv | snack | 🫘 Roasted soybeans (soy nuts), no salt | 1 oz (28 g) | 28 | 10.8 | 100 | 410 | 0 | SR 174300 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
 | tofu-silken-extra-firm | us,desi,veg,desinv | lunch,dinner | 🧈 Silken tofu, extra firm (Mori-Nu) | 1 slice (84 g) | 84 | 6.2 | 85 | 130 | 55 | SR 172462 | NEEDS VERIFICATION |
 | tofu-hard | us,desi,veg,desinv | lunch,dinner | 🧈 Hard tofu (nigari) | ¼ block (122 g) | 122 | 15.5 | 280 | 180 | 0 | SR 174291 | NEEDS VERIFICATION |
-| tvp-dry | us,desi,veg,desinv | lunch,dinner | 🫘 Soya chunks / TVP (textured vegetable protein), dry | ¼ cup dry (17 g) | 17 | 8.7 | 125 | 420 | 0 | FNDDS 2707451 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| lentil-curry | desi,veg,desinv | lunch,dinner | 🥣 Lentil curry (USDA recipe) | 1 cup (240 g) | 240 | 8.8 | 185 | 700 | 920 | FNDDS 2707431 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| tvp-dry | us,desi,veg,desinv | lunch,dinner | 🫘 Soya chunks / TVP (textured vegetable protein), dry / uncooked | ¼ cup dry (17 g) | 17 | 8.7 | 125 | 420 | 0 | FNDDS 2707451 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| lentil-curry | desi,veg,desinv | lunch,dinner | 🥣 Lentil curry (cooked dal curry, USDA recipe) | 1 cup prepared (240 g) | 240 | 8.8 | 185 | 700 | 920 | FNDDS 2707431 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | flaxseed | us,desi,veg,desinv | breakfast,snack | 🌱 Flaxseed, ground | 2 tbsp ground (14 g) | 14 | 2.6 | 90 | 115 | 0 | SR 169414 | NEEDS VERIFICATION |
 | walnuts | us,desi,veg,desinv | snack | 🌰 Walnuts | 1 oz (28 g) | 28.35 | 4.3 | 100 | 125 | 0 | SR 170187 | NEEDS VERIFICATION |
 | tahini | us,desi,veg,desinv | lunch,snack | 🥣 Tahini (sesame butter) | 2 tbsp (30 g) | 30 | 5.1 | 220 | 125 | 35 | SR 170189 | NEEDS VERIFICATION |
@@ -621,7 +621,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫛 Edamame, prepared from frozen (`edamame`)
+### 🫛 Edamame, cooked (prepared from frozen) (`edamame`)
 - USDA description: Edamame, frozen, prepared
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 11.91 g; P 169.0 mg; K 436.0 mg; Na 6.0 mg
@@ -629,7 +629,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, snack
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Black beans, boiled, no salt (`black-beans`)
+### 🫘 Black beans, cooked (boiled), no salt (`black-beans`)
 - USDA description: Beans, black, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 8.86 g; P 140.0 mg; K 355.0 mg; Na 1.0 mg
@@ -637,7 +637,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🥣 Lentils (masoor), boiled, no salt (`lentils`)
+### 🥣 Masoor dal (lentils), cooked (boiled), no salt (`lentils`)
 - USDA description: Lentils, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 9.02 g; P 180.0 mg; K 369.0 mg; Na 2.0 mg
@@ -645,7 +645,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Chickpeas (chana), boiled, no salt (`chickpeas`)
+### 🫘 Chickpeas (chana), cooked (boiled), no salt (`chickpeas`)
 - USDA description: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 8.86 g; P 168.0 mg; K 291.0 mg; Na 7.0 mg
@@ -653,7 +653,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Kidney beans (rajma), boiled, no salt (`kidney-beans`)
+### 🫘 Rajma (kidney beans), cooked (boiled), no salt (`kidney-beans`)
 - USDA description: Beans, kidney, all types, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 8.67 g; P 138.0 mg; K 405.0 mg; Na 1.0 mg
@@ -661,7 +661,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Moong (mung beans), boiled, no salt (`moong`)
+### 🫘 Moong dal (whole mung beans), cooked (boiled), no salt (`moong`)
 - USDA description: Mung beans, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 7.02 g; P 99.0 mg; K 266.0 mg; Na 2.0 mg
@@ -669,7 +669,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): breakfast, lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row. USDA cup = 202 g; half cup used. Split moong dal is not a separate USDA cooked record.
 
-### 🌱 Moong sprouts, boiled, no salt (`moong-sprouts`)
+### 🌱 Moong sprouts, cooked (boiled), no salt (`moong-sprouts`)
 - USDA description: Mung beans, mature seeds, sprouted, cooked, boiled, drained, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 2.03 g; P 28.0 mg; K 101.0 mg; Na 10.0 mg
@@ -677,7 +677,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): breakfast, lunch, snack
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🥣 Toor / arhar (pigeon peas), boiled, no salt (`toor`)
+### 🥣 Toor / arhar dal (pigeon peas), cooked (boiled), no salt (`toor`)
 - USDA description: Pigeon peas (red gram), mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 6.76 g; P 119.0 mg; K 384.0 mg; Na 5.0 mg
@@ -685,7 +685,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Lobia (black-eyed peas), boiled, no salt (`lobia`)
+### 🫘 Lobia (black-eyed peas), cooked (boiled), no salt (`lobia`)
 - USDA description: Cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 7.73 g; P 156.0 mg; K 278.0 mg; Na 4.0 mg
@@ -693,7 +693,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🥣 Urad (mungo beans), boiled, no salt (`urad`)
+### 🥣 Urad dal (mungo beans), cooked (boiled), no salt (`urad`)
 - USDA description: Mungo beans, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 7.54 g; P 156.0 mg; K 231.0 mg; Na 7.0 mg
@@ -1506,7 +1506,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Card source line: USDA FoodData Central, SR Legacy, FDC 174290: Tofu, extra firm, prepared with nigari; 9.98 g protein / 111 mg P / 130 mg K / 4 mg Na per 100 g; serving 1 × 91 g
 - Meal roles (editorial): lunch, dinner
 
-### 🫘 Natto (fermented soybeans) (`natto`)
+### 🫘 Natto (fermented soybeans, ready to eat) (`natto`)
 - USDA description: Natto
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 19.4 g; P 174.0 mg; K 729.0 mg; Na 7.0 mg
@@ -1514,7 +1514,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): breakfast, lunch
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Navy beans, boiled, no salt (`navy-beans`)
+### 🫘 Navy beans, cooked (boiled), no salt (`navy-beans`)
 - USDA description: Beans, navy, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 8.23 g; P 144.0 mg; K 389.0 mg; Na 0.0 mg
@@ -1522,7 +1522,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Pinto beans, boiled, no salt (`pinto-beans`)
+### 🫘 Pinto beans, cooked (boiled), no salt (`pinto-beans`)
 - USDA description: Beans, pinto, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 9.01 g; P 147.0 mg; K 436.0 mg; Na 1.0 mg
@@ -1530,7 +1530,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Great northern beans, boiled, no salt (`great-northern`)
+### 🫘 Great northern beans, cooked (boiled), no salt (`great-northern`)
 - USDA description: Beans, great northern, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 8.33 g; P 165.0 mg; K 391.0 mg; Na 2.0 mg
@@ -1538,7 +1538,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 White beans, boiled, no salt (`white-beans`)
+### 🫘 White beans, cooked (boiled), no salt (`white-beans`)
 - USDA description: Beans, white, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 9.73 g; P 113.0 mg; K 561.0 mg; Na 6.0 mg
@@ -1546,7 +1546,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Lima beans, boiled, no salt (`lima-beans`)
+### 🫘 Lima beans, cooked (boiled), no salt (`lima-beans`)
 - USDA description: Lima beans, large, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 7.8 g; P 111.0 mg; K 508.0 mg; Na 2.0 mg
@@ -1554,7 +1554,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🥣 Split peas (matar dal-style), boiled, no salt (`split-peas`)
+### 🥣 Split peas (matar dal-style), cooked (boiled), no salt (`split-peas`)
 - USDA description: Peas, split, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 8.34 g; P 99.0 mg; K 362.0 mg; Na 2.0 mg
@@ -1562,7 +1562,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫛 Green soybeans, boiled (`green-soybeans`)
+### 🫛 Green soybeans, cooked (boiled) (`green-soybeans`)
 - USDA description: Soybeans, green, cooked, boiled, drained, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 12.35 g; P 158.0 mg; K 539.0 mg; Na 14.0 mg
@@ -1631,7 +1631,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Card source line: USDA FoodData Central, SR Legacy, FDC 169704: Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distr…; 2.74 g protein / 103 mg P / 86 mg K / 4 mg Na per 100 g; serving 1 × 202 g
 - Meal roles (editorial): lunch, dinner
 
-### 🥣 Dal (USDA recipe) (`dal`)
+### 🥣 Dal (cooked lentil dish, USDA recipe) (`dal`)
 - USDA description: Dal
 - Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
 - Per 100 g: protein 8.6 g; P 172.0 mg; K 352.0 mg; Na 309.0 mg
@@ -1639,7 +1639,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
 
-### 🥣 Sambar (vegetable stew, USDA recipe) (`sambar`)
+### 🥣 Sambar (cooked lentil-vegetable stew, USDA recipe) (`sambar`)
 - USDA description: Sambar, vegetable stew
 - Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
 - Per 100 g: protein 4.33 g; P 90.0 mg; K 237.0 mg; Na 207.0 mg
@@ -1869,7 +1869,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Card source line: USDA FoodData Central, SR Legacy, FDC 168114: Cheese, cottage, lowfat, 1% milkfat, no sodium added; 12.4 g protein / 134 mg P / 86 mg K / 13 mg Na per 100 g; serving 1 × 113 g
 - Meal roles (editorial): breakfast, lunch, snack
 
-### 🥣 Besan (chickpea flour), dry (`besan`)
+### 🥣 Besan (chickpea flour), dry / uncooked (`besan`)
 - USDA description: Chickpea flour (besan)
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 22.39 g; P 318.0 mg; K 846.0 mg; Na 64.0 mg
@@ -1877,7 +1877,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): breakfast, lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row. Dry flour, not a cooked dish; potassium is high per 100 g.
 
-### 🥣 Chana dal (split chickpeas), dry (Bob's Red Mill) (`chana-dal-dry`)
+### 🥣 Chana dal (split chickpeas), dry / uncooked (Bob's Red Mill) (`chana-dal-dry`)
 - USDA description: BOB'S RED MILL, CHANA DAL HERITAGE BEANS
 - Release: Branded Foods (Oct 2026 release)
 - Per 100 g: protein 21.57 g; P 490.0 mg; K 1098.0 mg; Na 0.0 mg
@@ -1885,7 +1885,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1). Dry, uncooked dal; cooked values differ.
 
-### 🫘 Chickpeas (chana), canned, drained and rinsed (`chickpeas-canned-rinsed`)
+### 🫘 Chickpeas (chana), canned (cooked), drained and rinsed (`chickpeas-canned-rinsed`)
 - USDA description: Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 7.04 g; P 80.0 mg; K 109.0 mg; Na 212.0 mg
@@ -1893,7 +1893,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Kidney beans (rajma), canned, drained and rinsed (`kidney-beans-canned-rinsed`)
+### 🫘 Rajma (kidney beans), canned (cooked), drained and rinsed (`kidney-beans-canned-rinsed`)
 - USDA description: Beans, kidney, red, mature seeds, canned, drained solids, rinsed in tap water
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 8.12 g; P 118.0 mg; K 250.0 mg; Na 208.0 mg
@@ -1901,7 +1901,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Roasted chickpeas, barbecue (Three Farmers) (`roasted-chickpeas`)
+### 🫘 Roasted chickpeas, barbecue (cooked, crunchy) (Three Farmers) (`roasted-chickpeas`)
 - USDA description: BARBECUE ROASTED CHICKPEAS, BARBECUE
 - Release: Branded Foods (Oct 2026 release)
 - Per 100 g: protein 20.0 g; P 237.0 mg; K 500.0 mg; Na 283.0 mg
@@ -1909,7 +1909,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): snack
 - NV: Manufacturer label via USDA Branded Foods. Formulations change — NEEDS VERIFICATION. Liquid serving ml treated as ≈ g for nutrient math (density ~1).
 
-### 🟢 Green peas, boiled, no salt (`green-peas`)
+### 🟢 Green peas, cooked (boiled), no salt (`green-peas`)
 - USDA description: Peas, green, cooked, boiled, drained, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 5.36 g; P 117.0 mg; K 271.0 mg; Na 3.0 mg
@@ -1917,7 +1917,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Fava beans (broad beans), boiled, no salt (`fava-beans`)
+### 🫘 Fava beans (broad beans), cooked (boiled), no salt (`fava-beans`)
 - USDA description: Broadbeans (fava beans), mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 7.6 g; P 125.0 mg; K 268.0 mg; Na 5.0 mg
@@ -1925,7 +1925,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Moth beans (matki), boiled, no salt (`moth-beans`)
+### 🫘 Moth beans (matki), cooked (boiled), no salt (`moth-beans`)
 - USDA description: Mothbeans, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 7.81 g; P 150.0 mg; K 304.0 mg; Na 10.0 mg
@@ -1933,7 +1933,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): breakfast, lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Adzuki beans, boiled, no salt (`adzuki-beans`)
+### 🫘 Adzuki beans, cooked (boiled), no salt (`adzuki-beans`)
 - USDA description: Beans, adzuki, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 7.52 g; P 168.0 mg; K 532.0 mg; Na 8.0 mg
@@ -1941,7 +1941,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
 
-### 🫘 Lupini beans, boiled, no salt (`lupins`)
+### 🫘 Lupini beans, cooked (boiled), no salt (`lupins`)
 - USDA description: Lupins, mature seeds, cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 15.57 g; P 128.0 mg; K 245.0 mg; Na 4.0 mg
@@ -1949,7 +1949,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): snack, lunch
 - NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row. Plain boiled lupins; brined/pickled lupini sold as snacks are much higher in sodium.
 
-### 🫘 Soybeans, mature, boiled, no salt (`soybeans-boiled`)
+### 🫘 Soybeans, mature, cooked (boiled), no salt (`soybeans-boiled`)
 - USDA description: Soybeans, mature cooked, boiled, without salt
 - Release: SR Legacy (April 2018)
 - Per 100 g: protein 18.21 g; P 245.0 mg; K 515.0 mg; Na 1.0 mg
@@ -1979,7 +1979,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Card source line: USDA FoodData Central, SR Legacy, FDC 174291: Tofu, hard, prepared with nigari; 12.68 g protein / 231 mg P / 146 mg K / 2 mg Na per 100 g; serving 1 × 122 g
 - Meal roles (editorial): lunch, dinner
 
-### 🫘 Soya chunks / TVP (textured vegetable protein), dry (`tvp-dry`)
+### 🫘 Soya chunks / TVP (textured vegetable protein), dry / uncooked (`tvp-dry`)
 - USDA description: Textured vegetable protein, dry
 - Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
 - Per 100 g: protein 51.1 g; P 726.0 mg; K 2480.0 mg; Na 2.0 mg
@@ -1987,7 +1987,7 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - Meal roles (editorial): lunch, dinner
 - NV: Dry textured vegetable protein; potassium is very high per 100 g dry. Cooked/rehydrated portions differ. NEEDS VERIFICATION.
 
-### 🥣 Lentil curry (USDA recipe) (`lentil-curry`)
+### 🥣 Lentil curry (cooked dal curry, USDA recipe) (`lentil-curry`)
 - USDA description: Lentil curry
 - Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
 - Per 100 g: protein 3.68 g; P 78.0 mg; K 292.0 mg; Na 383.0 mg
@@ -2325,6 +2325,714 @@ Total foods: **256** (246 before the Desi non-veg update; 235 before the Dec 26 
 - NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary. Closest USDA survey record to a masala omelet / egg bhurji; not labeled as either.
 
 
+### 🍗 Chicken thigh, roasted, with skin (`chicken-thigh-skin`)
+- USDA description: Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 23.26 g; P 216.0 mg; K 253.0 mg; Na 102.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 173625: Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted; 23.26 g protein / 216 mg P / 253 mg K / 102 mg Na per 100 g; serving 1 × 137 g
+- Meal roles (editorial): lunch, dinner
+
+### 🍗 Chicken breast, fried, meat only (no breading listed) (`chicken-breast-fried`)
+- USDA description: Chicken, broilers or fryers, breast, meat only, cooked, fried
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 33.44 g; P 246.0 mg; K 276.0 mg; Na 79.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 171078: Chicken, broilers or fryers, breast, meat only, cooked, fried; 33.44 g protein / 246 mg P / 276 mg K / 79 mg Na per 100 g; serving 85 g (chosen serving)
+- Meal roles (editorial): lunch, dinner
+- NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
+
+### 🦃 Turkey, dark meat, roasted (`turkey-dark`)
+- USDA description: Turkey, whole, dark meat, cooked, roasted
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 27.71 g; P 212.0 mg; K 227.0 mg; Na 104.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 171091: Turkey, whole, dark meat, cooked, roasted; 27.71 g protein / 212 mg P / 227 mg K / 104 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🦃 Ground turkey 93% lean, broiled patty (`ground-turkey-93`)
+- USDA description: Turkey, ground, 93% lean, 7% fat, patties, broiled
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 25.86 g; P 210.0 mg; K 247.0 mg; Na 91.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 174492: Turkey, ground, 93% lean, 7% fat, patties, broiled; 25.86 g protein / 210 mg P / 247 mg K / 91 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🍔 Ground beef 85% lean, broiled patty (`ground-beef-85`)
+- USDA description: Beef, ground, 85% lean meat / 15% fat, patty, cooked, broiled
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 25.93 g; P 198.0 mg; K 318.0 mg; Na 72.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 174032: Beef, ground, 85% lean meat / 15% fat, patty, cooked, broiled; 25.93 g protein / 198 mg P / 318 mg K / 72 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🍔 Ground beef 80% lean, broiled patty (`ground-beef-80`)
+- USDA description: Beef, ground, 80% lean meat / 20% fat, patty, cooked, broiled
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 25.75 g; P 194.0 mg; K 304.0 mg; Na 75.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 171797: Beef, ground, 80% lean meat / 20% fat, patty, cooked, broiled; 25.75 g protein / 194 mg P / 304 mg K / 75 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🥩 Flank steak, broiled, lean (`flank-steak`)
+- USDA description: Beef, flank, steak, separable lean only, trimmed to 0" fat, all grades, cooked, broiled
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 27.89 g; P 217.0 mg; K 350.0 mg; Na 57.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 174774: Beef, flank, steak, separable lean only, trimmed to 0" fat, all grade…; 27.89 g protein / 217 mg P / 350 mg K / 57 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): dinner
+
+### 🥩 Beef brisket, flat half, braised (`brisket`)
+- USDA description: Beef, brisket, flat half, separable lean and fat, trimmed to 0" fat, all grades, cooked, braised
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 32.9 g; P 200.0 mg; K 264.0 mg; Na 54.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 170613: Beef, brisket, flat half, separable lean and fat, trimmed to 0" fat,…; 32.9 g protein / 200 mg P / 264 mg K / 54 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): dinner
+
+### 🥩 Rib eye steak, boneless, broiled (`ribeye`)
+- USDA description: Beef, rib eye steak, boneless, lip off, separable lean and fat, trimmed to 0" fat, all grades, cooked, grilled
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 24.85 g; P 163.0 mg; K 279.0 mg; Na 58.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 172164: Beef, rib eye steak, boneless, lip off, separable lean and fat, trimm…; 24.85 g protein / 163 mg P / 279 mg K / 58 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): dinner
+
+### 🥓 Bacon, cooked (pan-fried) (`bacon`)
+- USDA description: Pork, cured, bacon, pre-sliced, cooked, pan-fried
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 33.92 g; P 388.0 mg; K 499.0 mg; Na 1684.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 168322: Pork, cured, bacon, pre-sliced, cooked, pan-fried; 33.92 g protein / 388 mg P / 499 mg K / 1684 mg Na per 100 g; serving 3 × 11.5 g
+- Meal roles (editorial): breakfast
+
+### 🌭 Italian pork sausage, cooked (`italian-sausage`)
+- USDA description: Sausage, Italian, pork, mild, cooked, pan-fried
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 18.4 g; P 152.0 mg; K 339.0 mg; Na 801.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 174586: Sausage, Italian, pork, mild, cooked, pan-fried; 18.4 g protein / 152 mg P / 339 mg K / 801 mg Na per 100 g; serving 1 × 87 g
+- Meal roles (editorial): breakfast, dinner
+
+### 🍖 Ground lamb, broiled (`lamb-ground`)
+- USDA description: Lamb, ground, cooked, broiled
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 24.75 g; P 201.0 mg; K 339.0 mg; Na 81.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 172544: Lamb, ground, cooked, broiled; 24.75 g protein / 201 mg P / 339 mg K / 81 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🍖 Lamb chop (USDA survey) (`lamb-chop`)
+- USDA description: Lamb, chop
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 27.36 g; P 209.0 mg; K 349.0 mg; Na 387.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2705906: Lamb, chop; 27.36 g protein / 209 mg P / 349 mg K / 387 mg Na per 100 g; serving 1 × 90 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🐟 Sockeye salmon, cooked (`sockeye-salmon`)
+- USDA description: Fish, salmon, sockeye, cooked, dry heat
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 26.48 g; P 305.0 mg; K 436.0 mg; Na 92.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 173692: Fish, salmon, sockeye, cooked, dry heat; 26.48 g protein / 305 mg P / 436 mg K / 92 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🐟 Sockeye salmon, canned, drained (`sockeye-canned`)
+- USDA description: Fish, salmon, sockeye, canned, drained solids
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 23.59 g; P 338.0 mg; K 314.0 mg; Na 408.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 173693: Fish, salmon, sockeye, canned, drained solids; 23.59 g protein / 338 mg P / 314 mg K / 408 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🐟 Chinook (king) salmon, cooked (`chinook-salmon`)
+- USDA description: Fish, salmon, chinook, cooked, dry heat
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 25.72 g; P 371.0 mg; K 505.0 mg; Na 60.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 171999: Fish, salmon, chinook, cooked, dry heat; 25.72 g protein / 371 mg P / 505 mg K / 60 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🐟 Atlantic herring, cooked (`herring`)
+- USDA description: Fish, herring, Atlantic, cooked, dry heat
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 23.03 g; P 303.0 mg; K 419.0 mg; Na 115.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 175117: Fish, herring, Atlantic, cooked, dry heat; 23.03 g protein / 303 mg P / 419 mg K / 115 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🐙 Octopus, cooked (`octopus`)
+- USDA description: Mollusks, octopus, common, cooked, moist heat
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 29.82 g; P 279.0 mg; K 630.0 mg; Na 460.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 174249: Mollusks, octopus, common, cooked, moist heat; 29.82 g protein / 279 mg P / 630 mg K / 460 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🦑 Squid (calamari), fried (`squid-fried`)
+- USDA description: Mollusks, squid, mixed species, cooked, fried
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 17.94 g; P 251.0 mg; K 279.0 mg; Na 306.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 171982: Mollusks, squid, mixed species, cooked, fried; 17.94 g protein / 251 mg P / 279 mg K / 306 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🦪 Pacific oysters, cooked (`oysters`)
+- USDA description: Mollusks, oyster, Pacific, cooked, moist heat
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 18.9 g; P 243.0 mg; K 302.0 mg; Na 212.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 174250: Mollusks, oyster, Pacific, cooked, moist heat; 18.9 g protein / 243 mg P / 302 mg K / 212 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🦞 Crayfish, cooked (`crayfish`)
+- USDA description: Crustaceans, crayfish, mixed species, farmed, cooked, moist heat
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 17.52 g; P 241.0 mg; K 238.0 mg; Na 97.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 175170: Crustaceans, crayfish, mixed species, farmed, cooked, moist heat; 17.52 g protein / 241 mg P / 238 mg K / 97 mg Na per 100 g; serving 1 × 85 g
+- Meal roles (editorial): lunch, dinner
+
+### 🥚 Deviled egg (USDA recipe) (`deviled-egg`)
+- USDA description: Egg, deviled
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 11.52 g; P 158.0 mg; K 116.0 mg; Na 430.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2707181: Egg, deviled; 11.52 g protein / 158 mg P / 116 mg K / 430 mg Na per 100 g; serving 1 × 30 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): snack, lunch
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🥚 Egg salad, made with mayonnaise (USDA recipe) (`egg-salad`)
+- USDA description: Egg salad, made with mayonnaise
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 10.26 g; P 142.0 mg; K 105.0 mg; Na 378.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2707182: Egg salad, made with mayonnaise; 10.26 g protein / 142 mg P / 105 mg K / 378 mg Na per 100 g; serving 0.5 × 222 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🧀 American cheese, pasteurized process (`american-cheese`)
+- USDA description: Cheese, pasteurized process, American, fortified with vitamin D
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 18.13 g; P 641.0 mg; K 132.0 mg; Na 1671.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 170853: Cheese, pasteurized process, American, fortified with vitamin D; 18.13 g protein / 641 mg P / 132 mg K / 1671 mg Na per 100 g; serving 1 × 28 g
+- Meal roles (editorial): lunch, snack
+
+### 🧀 Monterey Jack cheese (`monterey-cheese`)
+- USDA description: Cheese, monterey
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 24.48 g; P 444.0 mg; K 81.0 mg; Na 600.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 170844: Cheese, monterey; 24.48 g protein / 444 mg P / 81 mg K / 600 mg Na per 100 g; serving 28 g (chosen serving)
+- Meal roles (editorial): lunch, snack
+- NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
+
+### 🥛 Chocolate milk, reduced fat (`chocolate-milk`)
+- USDA description: Milk, chocolate, fluid, commercial, reduced fat, with added vitamin A and vitamin D
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 2.99 g; P 102.0 mg; K 169.0 mg; Na 66.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 170880: Milk, chocolate, fluid, commercial, reduced fat, with added vitamin A…; 2.99 g protein / 102 mg P / 169 mg K / 66 mg Na per 100 g; serving 1 × 250 g
+- Meal roles (editorial): breakfast, snack
+
+### 🥛 Evaporated milk, canned (`evaporated-milk`)
+- USDA description: Milk, canned, evaporated, with added vitamin D and without added vitamin A
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 6.81 g; P 203.0 mg; K 303.0 mg; Na 106.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 171276: Milk, canned, evaporated, with added vitamin D and without added vita…; 6.81 g protein / 203 mg P / 303 mg K / 106 mg Na per 100 g; serving 1 × 126 g
+- Meal roles (editorial): breakfast, snack
+
+### 🥛 Nonfat dry milk powder (`milk-powder-nonfat`)
+- USDA description: Milk, dry, nonfat, regular, with added vitamin A and vitamin D
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 36.16 g; P 968.0 mg; K 1794.0 mg; Na 535.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 172195: Milk, dry, nonfat, regular, with added vitamin A and vitamin D; 36.16 g protein / 968 mg P / 1794 mg K / 535 mg Na per 100 g; serving 1 × 30 g
+- Meal roles (editorial): breakfast, snack
+
+### 🥬 Chana saag (chickpeas with greens, USDA recipe) (`chana-saag`)
+- USDA description: Channa Saag
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 4.1 g; P 69.0 mg; K 429.0 mg; Na 270.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2709632: Channa Saag; 4.1 g protein / 69 mg P / 429 mg K / 270 mg Na per 100 g; serving 1 × 245 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍚 Kidney beans (rajma) and white rice (USDA recipe) (`kidney-beans-rice`)
+- USDA description: Kidney beans and white rice
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 5.9 g; P 96.0 mg; K 239.0 mg; Na 229.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2708993: Kidney beans and white rice; 5.9 g protein / 96 mg P / 239 mg K / 229 mg Na per 100 g; serving 1 × 170 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍚 Black beans and white rice (USDA recipe) (`black-beans-rice`)
+- USDA description: Black beans and white rice
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 6.01 g; P 95.0 mg; K 212.0 mg; Na 228.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2708994: Black beans and white rice; 6.01 g protein / 95 mg P / 212 mg K / 228 mg Na per 100 g; serving 1 × 170 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍚 White rice with lentils (USDA recipe) (`rice-lentils`)
+- USDA description: Rice, white, with lentils, NS as to fat
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 5.5 g; P 106.0 mg; K 207.0 mg; Na 189.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2709029: Rice, white, with lentils, NS as to fat; 5.5 g protein / 106 mg P / 207 mg K / 189 mg Na per 100 g; serving 1 × 207 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍛 Lentil curry with rice (USDA recipe) (`lentil-curry-rice`)
+- USDA description: Lentil curry with rice
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 3.28 g; P 64.0 mg; K 189.0 mg; Na 328.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2707432: Lentil curry with rice; 3.28 g protein / 64 mg P / 189 mg K / 328 mg Na per 100 g; serving 1 × 200 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🫘 Baked beans, canned, no salt added (`baked-beans`)
+- USDA description: Beans, baked, canned, no salt added
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 4.8 g; P 104.0 mg; K 296.0 mg; Na 1.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 168128: Beans, baked, canned, no salt added; 4.8 g protein / 104 mg P / 296 mg K / 1 mg Na per 100 g; serving 0.5 × 253 g
+- Meal roles (editorial): lunch, dinner
+
+### 🥜 Pecans (`pecans`)
+- USDA description: Nuts, pecans
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 9.17 g; P 277.0 mg; K 410.0 mg; Na 0.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 170182: Nuts, pecans; 9.17 g protein / 277 mg P / 410 mg K / 0 mg Na per 100 g; serving 28 g (chosen serving)
+- Meal roles (editorial): snack
+- NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
+
+### 🥜 Mixed nuts, dry roasted, no salt (`mixed-nuts`)
+- USDA description: Nuts, mixed nuts, dry roasted, with peanuts, without salt added
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 19.5 g; P 438.0 mg; K 643.0 mg; Na 4.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 170585: Nuts, mixed nuts, dry roasted, with peanuts, without salt added; 19.5 g protein / 438 mg P / 643 mg K / 4 mg Na per 100 g; serving 28 g (chosen serving)
+- Meal roles (editorial): snack
+- NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
+
+### 🥜 Macadamia nuts, dry roasted, no salt (`macadamias`)
+- USDA description: Nuts, macadamia nuts, dry roasted, without salt added
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 7.79 g; P 198.0 mg; K 363.0 mg; Na 4.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 170179: Nuts, macadamia nuts, dry roasted, without salt added; 7.79 g protein / 198 mg P / 363 mg K / 4 mg Na per 100 g; serving 28 g (chosen serving)
+- Meal roles (editorial): snack
+- NV: Serving size chosen here (common household / label serving), not from a USDA portion-table row.
+
+### 🥜 Almond butter, no salt (`almond-butter`)
+- USDA description: Nuts, almond butter, plain, without salt added
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 20.96 g; P 508.0 mg; K 748.0 mg; Na 7.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 168588: Nuts, almond butter, plain, without salt added; 20.96 g protein / 508 mg P / 748 mg K / 7 mg Na per 100 g; serving 2 × 16 g
+- Meal roles (editorial): breakfast, snack
+
+### 🍝 Pasta, cooked, no salt (`pasta`)
+- USDA description: Pasta, cooked, enriched, without added salt
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 5.8 g; P 58.0 mg; K 44.0 mg; Na 1.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 169737: Pasta, cooked, enriched, without added salt; 5.8 g protein / 58 mg P / 44 mg K / 1 mg Na per 100 g; serving 1 × 124 g
+- Meal roles (editorial): lunch, dinner
+
+### 🍜 Egg noodles, cooked (`egg-noodles`)
+- USDA description: Noodles, egg, cooked, enriched, with added salt
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 4.54 g; P 76.0 mg; K 38.0 mg; Na 165.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 168919: Noodles, egg, cooked, enriched, with added salt; 4.54 g protein / 76 mg P / 38 mg K / 165 mg Na per 100 g; serving 1 × 160 g
+- Meal roles (editorial): lunch, dinner
+
+### 🍞 White bread (`white-bread`)
+- USDA description: Bread, white, commercially prepared (includes soft bread crumbs)
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 8.85 g; P 98.0 mg; K 126.0 mg; Na 490.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 174924: Bread, white, commercially prepared (includes soft bread crumbs); 8.85 g protein / 98 mg P / 126 mg K / 490 mg Na per 100 g; serving 1 × 29 g
+- Meal roles (editorial): breakfast, lunch
+
+### 🍞 Rye bread (`rye-bread`)
+- USDA description: Bread, rye
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 8.5 g; P 125.0 mg; K 166.0 mg; Na 603.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 172684: Bread, rye; 8.5 g protein / 125 mg P / 166 mg K / 603 mg Na per 100 g; serving 1 × 32 g
+- Meal roles (editorial): breakfast, lunch
+
+### 🫓 Pita bread, white (`pita`)
+- USDA description: Bread, pita, white, enriched
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 9.1 g; P 97.0 mg; K 120.0 mg; Na 536.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 174915: Bread, pita, white, enriched; 9.1 g protein / 97 mg P / 120 mg K / 536 mg Na per 100 g; serving 1 × 60 g
+- Meal roles (editorial): lunch, dinner
+
+### 🥯 Bagel, plain (`bagel`)
+- USDA description: Bagels, plain, enriched, without calcium propionate (includes onion, poppy, sesame)
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 10.5 g; P 96.0 mg; K 101.0 mg; Na 534.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 175049: Bagels, plain, enriched, without calcium propionate (includes onion,…; 10.5 g protein / 96 mg P / 101 mg K / 534 mg Na per 100 g; serving 1 × 105 g
+- Meal roles (editorial): breakfast
+
+### 🥯 English muffin, plain (`english-muffin`)
+- USDA description: English muffins, plain, enriched, without calcium propionate(includes sourdough)
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 7.7 g; P 133.0 mg; K 131.0 mg; Na 464.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 175063: English muffins, plain, enriched, without calcium propionate(includes…; 7.7 g protein / 133 mg P / 131 mg K / 464 mg Na per 100 g; serving 1 × 57 g
+- Meal roles (editorial): breakfast
+
+### 🫓 Flour tortilla (`flour-tortilla`)
+- USDA description: Tortilla, flour
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 8.2 g; P 206.0 mg; K 125.0 mg; Na 700.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2707824: Tortilla, flour; 8.2 g protein / 206 mg P / 125 mg K / 700 mg Na per 100 g; serving 1 × 45 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+
+### 🫓 Corn tortilla (`corn-tortilla`)
+- USDA description: Tortilla, corn
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 5.7 g; P 314.0 mg; K 186.0 mg; Na 45.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2707823: Tortilla, corn; 5.7 g protein / 314 mg P / 186 mg K / 45 mg Na per 100 g; serving 2 × 28 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+
+### 🌾 Couscous, cooked (`couscous`)
+- USDA description: Couscous, cooked
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 3.79 g; P 22.0 mg; K 58.0 mg; Na 5.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 169700: Couscous, cooked; 3.79 g protein / 22 mg P / 58 mg K / 5 mg Na per 100 g; serving 1 × 157 g
+- Meal roles (editorial): lunch, dinner
+
+### 🌾 Barley, pearled, cooked (`barley`)
+- USDA description: Barley, pearled, cooked
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 2.26 g; P 54.0 mg; K 93.0 mg; Na 3.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 170285: Barley, pearled, cooked; 2.26 g protein / 54 mg P / 93 mg K / 3 mg Na per 100 g; serving 1 × 157 g
+- Meal roles (editorial): lunch, dinner
+
+### 🌾 Bulgur, cooked (`bulgur`)
+- USDA description: Bulgur, cooked
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 3.08 g; P 40.0 mg; K 68.0 mg; Na 5.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 170287: Bulgur, cooked; 3.08 g protein / 40 mg P / 68 mg K / 5 mg Na per 100 g; serving 1 × 182 g
+- Meal roles (editorial): lunch, dinner
+
+### 🍚 Wild rice, cooked (`wild-rice`)
+- USDA description: Wild rice, cooked
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 3.99 g; P 82.0 mg; K 101.0 mg; Na 3.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 168897: Wild rice, cooked; 3.99 g protein / 82 mg P / 101 mg K / 3 mg Na per 100 g; serving 1 × 164 g
+- Meal roles (editorial): lunch, dinner
+
+### 🥣 Rolled oats, dry (uncooked) (`oats-dry`)
+- USDA description: Cereals, oats, regular and quick, not fortified, dry
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 13.15 g; P 410.0 mg; K 362.0 mg; Na 6.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 173904: Cereals, oats, regular and quick, not fortified, dry; 13.15 g protein / 410 mg P / 362 mg K / 6 mg Na per 100 g; serving 0.5 × 81 g
+- Meal roles (editorial): breakfast
+
+### 🌾 Quinoa, dry (uncooked) (`quinoa-dry`)
+- USDA description: Quinoa, uncooked
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 14.12 g; P 457.0 mg; K 563.0 mg; Na 5.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 168874: Quinoa, uncooked; 14.12 g protein / 457 mg P / 563 mg K / 5 mg Na per 100 g; serving 0.25 × 170 g
+- Meal roles (editorial): lunch, dinner
+
+### 🫓 Puri (USDA recipe) (`puri`)
+- USDA description: Bread, puri
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 6.84 g; P 120.0 mg; K 134.0 mg; Na 170.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2707714: Bread, puri; 6.84 g protein / 120 mg P / 134 mg K / 170 mg Na per 100 g; serving 2 × 36 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🥣 Upma (USDA recipe) (`upma`)
+- USDA description: Upma
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 1.98 g; P 29.0 mg; K 111.0 mg; Na 98.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2709128: Upma; 1.98 g protein / 29 mg P / 111 mg K / 98 mg Na per 100 g; serving 1 × 170 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): breakfast
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🥞 Pancakes, plain (`pancakes`)
+- USDA description: Pancakes, NFS
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 7.41 g; P 326.0 mg; K 174.0 mg; Na 508.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2708294: Pancakes, NFS; 7.41 g protein / 326 mg P / 174 mg K / 508 mg Na per 100 g; serving 2 × 50 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): breakfast
+
+### 🍞 French toast (`french-toast`)
+- USDA description: French toast, NFS
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 10.36 g; P 148.0 mg; K 135.0 mg; Na 302.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2708331: French toast, NFS; 10.36 g protein / 148 mg P / 135 mg K / 302 mg Na per 100 g; serving 2 × 65 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): breakfast
+
+### 🧇 Waffle, plain, frozen (`waffle`)
+- USDA description: Waffles, plain, frozen, ready-to-heat
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 6.47 g; P 361.0 mg; K 125.0 mg; Na 638.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 175038: Waffles, plain, frozen, ready-to-heat; 6.47 g protein / 361 mg P / 125 mg K / 638 mg Na per 100 g; serving 2 × 35 g
+- Meal roles (editorial): breakfast
+
+### 🍛 Chicken curry with rice (USDA recipe) (`chicken-curry-rice`)
+- USDA description: Chicken curry with rice
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 4.96 g; P 64.0 mg; K 182.0 mg; Na 324.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706438: Chicken curry with rice; 4.96 g protein / 64 mg P / 182 mg K / 324 mg Na per 100 g; serving 1 × 200 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍛 Fish curry with rice (USDA recipe) (`fish-curry-rice`)
+- USDA description: Fish curry with rice
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 4.03 g; P 71.0 mg; K 179.0 mg; Na 309.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706461: Fish curry with rice; 4.03 g protein / 71 mg P / 179 mg K / 309 mg Na per 100 g; serving 1 × 200 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍛 Beef curry (USDA recipe) (`beef-curry`)
+- USDA description: Beef curry
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 7.57 g; P 76.0 mg; K 288.0 mg; Na 359.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706388: Beef curry; 7.57 g protein / 76 mg P / 288 mg K / 359 mg Na per 100 g; serving 1 × 240 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍚 Vegetable biryani (USDA recipe) (`veg-biryani`)
+- USDA description: Biryani with vegetables
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 1.93 g; P 35.0 mg; K 102.0 mg; Na 177.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2708985: Biryani with vegetables; 1.93 g protein / 35 mg P / 102 mg K / 177 mg Na per 100 g; serving 1 × 172 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🥪 Grilled cheese sandwich, cheddar, on wheat (`grilled-cheese`)
+- USDA description: Grilled cheese sandwich, cheddar cheese, on wheat bread
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 14.4 g; P 254.0 mg; K 128.0 mg; Na 536.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2705805: Grilled cheese sandwich, cheddar cheese, on wheat bread; 14.4 g protein / 254 mg P / 128 mg K / 536 mg Na per 100 g; serving 1 × 116 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🥪 Peanut butter sandwich, on white bread (`pb-sandwich`)
+- USDA description: Peanut butter sandwich, with regular peanut butter, on white bread
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 13.88 g; P 190.0 mg; K 270.0 mg; Na 442.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2707550: Peanut butter sandwich, with regular peanut butter, on white bread; 13.88 g protein / 190 mg P / 270 mg K / 442 mg Na per 100 g; serving 1 × 92 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, snack
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🥪 Turkey sandwich on wheat (`turkey-sandwich`)
+- USDA description: Turkey sandwich on wheat
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 13.05 g; P 206.0 mg; K 277.0 mg; Na 619.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706983: Turkey sandwich on wheat; 13.05 g protein / 206 mg P / 277 mg K / 619 mg Na per 100 g; serving 1 × 115 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🥪 Tuna salad sandwich on wheat (`tuna-sandwich`)
+- USDA description: Tuna salad sandwich on wheat
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 10.52 g; P 109.0 mg; K 166.0 mg; Na 425.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2707036: Tuna salad sandwich on wheat; 10.52 g protein / 109 mg P / 166 mg K / 425 mg Na per 100 g; serving 1 × 180 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🥪 Chicken salad sandwich on wheat (`chicken-salad-sandwich`)
+- USDA description: Chicken salad sandwich on wheat
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 13.08 g; P 143.0 mg; K 201.0 mg; Na 469.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706991: Chicken salad sandwich on wheat; 13.08 g protein / 143 mg P / 201 mg K / 469 mg Na per 100 g; serving 1 × 180 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🥪 Egg salad sandwich on wheat (`egg-salad-sandwich`)
+- USDA description: Egg salad sandwich on wheat
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 10.64 g; P 150.0 mg; K 133.0 mg; Na 399.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2707281: Egg salad sandwich on wheat; 10.64 g protein / 150 mg P / 133 mg K / 399 mg Na per 100 g; serving 1 × 180 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🧀 Macaroni and cheese, box mix, prepared (`mac-cheese`)
+- USDA description: Macaroni and cheese, box mix with cheese sauce, prepared
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 6.68 g; P 234.0 mg; K 80.0 mg; Na 460.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 169770: Macaroni and cheese, box mix with cheese sauce, prepared; 6.68 g protein / 234 mg P / 80 mg K / 460 mg Na per 100 g; serving 1 × 189 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+
+### 🍝 Lasagna with meat (USDA recipe) (`lasagna-meat`)
+- USDA description: Lasagna with meat
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 7.45 g; P 115.0 mg; K 207.0 mg; Na 390.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2708750: Lasagna with meat; 7.45 g protein / 115 mg P / 207 mg K / 390 mg Na per 100 g; serving 1 × 206 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🫓 Cheese quesadilla (`quesadilla-cheese`)
+- USDA description: Quesadilla, cheese only
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 13.36 g; P 291.0 mg; K 107.0 mg; Na 676.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2708591: Quesadilla, cheese only; 13.36 g protein / 291 mg P / 107 mg K / 676 mg Na per 100 g; serving 1 × 120 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍗 Chicken nuggets (`chicken-nuggets`)
+- USDA description: Chicken nuggets, NFS
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 15.92 g; P 272.0 mg; K 251.0 mg; Na 594.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706092: Chicken nuggets, NFS; 15.92 g protein / 272 mg P / 251 mg K / 594 mg Na per 100 g; serving 6 × 16 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍗 Chicken tenders, breaded (`chicken-tenders`)
+- USDA description: Chicken tenders or strips, breaded, from other sources
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 17.84 g; P 257.0 mg; K 345.0 mg; Na 696.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706103: Chicken tenders or strips, breaded, from other sources; 17.84 g protein / 257 mg P / 345 mg K / 696 mg Na per 100 g; serving 3 × 50 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍲 Beef stew (USDA recipe) (`beef-stew`)
+- USDA description: Stew, beef
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 8.76 g; P 85.0 mg; K 254.0 mg; Na 307.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2706592: Stew, beef; 8.76 g protein / 85 mg P / 254 mg K / 307 mg Na per 100 g; serving 1 × 255 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🌶️ Chili with beans, canned (`chili-beans`)
+- USDA description: Chili with beans, canned
+- Release: SR Legacy (April 2018)
+- Per 100 g: protein 6.12 g; P 154.0 mg; K 365.0 mg; Na 423.0 mg
+- Card source line: USDA FoodData Central, SR Legacy, FDC 175207: Chili with beans, canned; 6.12 g protein / 154 mg P / 365 mg K / 423 mg Na per 100 g; serving 1 × 256 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+
+### 🌮 Chicken taco with cheese, corn tortilla (`taco-chicken`)
+- USDA description: Taco, corn tortilla, chicken, cheese
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 16.23 g; P 237.0 mg; K 210.0 mg; Na 378.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2708519: Taco, corn tortilla, chicken, cheese; 16.23 g protein / 237 mg P / 210 mg K / 378 mg Na per 100 g; serving 1 × 105 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🌯 Beef and cheese burrito (`burrito-beef-cheese`)
+- USDA description: Burrito, beef, cheese
+- Release: FNDDS 2021-2023 (FDC survey download, Oct 2024)
+- Per 100 g: protein 13.28 g; P 197.0 mg; K 165.0 mg; Na 454.0 mg
+- Card source line: USDA FoodData Central, FNDDS 2021-2023, FDC 2708535: Burrito, beef, cheese; 13.28 g protein / 197 mg P / 165 mg K / 454 mg Na per 100 g; serving 1 × 190 g [standard recipe / survey value, not a measured restaurant dish]
+- Meal roles (editorial): lunch, dinner
+- NV: USDA FNDDS standard-recipe / survey value, not a measured restaurant or home recipe. Real dishes vary.
+
+### 🍗 Tandoori chicken (estimate) (`tandoori-chicken`)
+- USDA description: Estimate: Bone-in chicken thigh marinated in spiced yogurt and roasted/grilled in a tandoor.
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 19.23 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 1 chicken thigh, meat only, roasted (USDA portion 116 g) [SR 172388] + 2 tbsp plain whole-milk yogurt (marinade) [SR 171284] + 1 tsp oil [SR 172370] + 1 tsp ginger [SR 169231] + 1 garlic clove [SR 169230] + ½ tsp cumin [SR 170923] + ½ tsp chili powder [SR 171319]; total 157.85 g; estimated 30.3 g protein, 279 kcal
+- Meal roles (editorial): lunch, dinner
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🍢 Chicken tikka (estimate) (`chicken-tikka`)
+- USDA description: Estimate: Boneless chicken chunks marinated in spiced yogurt, grilled or roasted.
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 24.78 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 1 cup chopped/diced chicken breast, roasted (USDA portion 140 g) [SR 171477] + 2 tbsp plain whole-milk yogurt (marinade) [SR 171284] + 1 tsp oil [SR 172370] + 1 tsp ginger [SR 169231] + 1 garlic clove [SR 169230] + ½ tsp cumin [SR 170923] + ½ tsp chili powder [SR 171319]; total 181.85 g; estimated 45.1 g protein, 303 kcal
+- Meal roles (editorial): lunch, dinner
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🍛 Lamb keema (spiced minced lamb, estimate) (`lamb-keema`)
+- USDA description: Estimate: Spiced minced lamb cooked with onion, tomato, ginger, garlic and spices.
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 12.66 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 3 oz ground lamb, cooked, broiled [SR 172544] + 3 tbsp chopped onion [SR 170000] + about ¼ cup chopped tomato [SR 170457] + 1 tsp oil [SR 172370] + 1 tsp ginger [SR 169231] + 1 garlic clove [SR 169230] + ½ tsp cumin [SR 170923] + ½ tsp coriander seed [SR 170922]; total 176.4 g; estimated 22.3 g protein, 314 kcal
+- Meal roles (editorial): lunch, dinner
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🍛 Chicken keema (spiced minced chicken, estimate) (`chicken-keema`)
+- USDA description: Estimate: Spiced minced chicken cooked with onion, tomato, ginger, garlic and spices.
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 11.95 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 3 oz ground chicken, cooked, pan-browned [SR 171117] + 3 tbsp chopped onion [SR 170000] + about ¼ cup chopped tomato [SR 170457] + 1 tsp oil [SR 172370] + 1 tsp ginger [SR 169231] + 1 garlic clove [SR 169230] + ½ tsp cumin [SR 170923] + ½ tsp coriander seed [SR 170922]; total 176.4 g; estimated 21.1 g protein, 234 kcal
+- Meal roles (editorial): lunch, dinner
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🍚 Egg biryani (estimate) (`egg-biryani`)
+- USDA description: Estimate: Spiced basmati-style rice with boiled eggs. USDA has no basmati record, so cooked long-grain white rice is used.
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 6.08 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 1 cup cooked white long-grain rice [SR 168878] + 2 large hard-boiled eggs [SR 173424] + 1 tsp oil [SR 172370] + 2 tbsp chopped onion [SR 170000] + ½ tsp cumin [SR 170923]; total 283.5 g; estimated 17.2 g protein, 412 kcal
+- Meal roles (editorial): lunch, dinner
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🍳 Masala omelette (estimate) (`masala-omelette`)
+- USDA description: Estimate: Masala omelette (estimate)
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 8.05 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 2 large eggs, raw [SR 171287] + 2 tbsp chopped onion [SR 170000] + about 3 tbsp chopped tomato [SR 170457] + chopped green chili [SR 170497] + 1 tsp oil [SR 172370]; total 164.5 g; estimated 13.2 g protein, 200 kcal
+- Meal roles (editorial): breakfast, lunch
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🍳 Egg bhurji (spiced scrambled eggs, estimate) (`egg-bhurji`)
+- USDA description: Estimate: Egg bhurji (spiced scrambled eggs, estimate)
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 6.9 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 2 large eggs, scrambled (USDA portion 61 g each) [SR 172187] + 2 tbsp chopped onion [SR 170000] + about 3 tbsp chopped tomato [SR 170457] + chopped green chili [SR 170497] + 1 tsp oil [SR 172370]; total 186.5 g; estimated 12.9 g protein, 239 kcal
+- Meal roles (editorial): breakfast, dinner
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🍛 Egg curry (anda curry, estimate) (`egg-curry`)
+- USDA description: Estimate: Egg curry (anda curry, estimate)
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 6.48 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 2 large hard-boiled eggs [SR 173424] + 4 tbsp chopped onion [SR 170000] + about ⅓ cup chopped tomato [SR 170457] + 2 tsp oil [SR 172370] + 1 tsp ginger [SR 169231] + 1 garlic clove [SR 169230] + ½ tsp chili powder [SR 171319]; total 215.35 g; estimated 14.0 g protein, 271 kcal
+- Meal roles (editorial): lunch, dinner
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🍛 Butter chicken (murgh makhani, estimate) (`butter-chicken`)
+- USDA description: Estimate: Butter chicken (murgh makhani, estimate)
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 13.52 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: ¾ cup chopped chicken breast, roasted [SR 171477] + about ½ cup tomato [SR 170457] + 3 tbsp chopped onion [SR 170000] + ½ tbsp butter [SR 173410] + 2 tbsp heavy cream [SR 170859] + 1 tsp ginger [SR 169231] + 1 garlic clove [SR 169230]; total 257 g; estimated 34.7 g protein, 358 kcal
+- Meal roles (editorial): lunch, dinner
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🍛 Chicken korma (estimate) (`chicken-korma`)
+- USDA description: Estimate: Chicken korma (estimate)
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 16.13 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: ¾ cup chopped chicken breast, roasted [SR 171477] + ¼ cup plain whole-milk yogurt [SR 171284] + 4 tbsp chopped onion [SR 170000] + 2 tsp oil [SR 172370] + 1 tsp ginger [SR 169231] + 1 garlic clove [SR 169230]; total 219 g; estimated 35.3 g protein, 311 kcal
+- Meal roles (editorial): lunch, dinner
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🍛 Chana masala (chickpea curry, estimate) (`chana-masala`)
+- USDA description: Estimate: Chana masala (chickpea curry, estimate)
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 5.7 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 1 cup chickpeas, cooked, boiled, no salt [SR 173757] + 4 tbsp chopped onion [SR 170000] + about ⅓ cup chopped tomato [SR 170457] + 2 tsp oil [SR 172370] + 1 tsp ginger [SR 169231] + 1 garlic clove [SR 169230] + ½ tsp cumin [SR 170923]; total 279 g; estimated 15.9 g protein, 385 kcal
+- Meal roles (editorial): lunch, dinner
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🍛 Rajma masala (kidney bean curry, estimate) (`rajma-masala`)
+- USDA description: Estimate: Rajma masala (kidney bean curry, estimate)
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 5.73 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 1 cup kidney beans, cooked, boiled, no salt [SR 173740] + 4 tbsp chopped onion [SR 170000] + about ⅓ cup chopped tomato [SR 170457] + 2 tsp oil [SR 172370] + 1 tsp ginger [SR 169231] + 1 garlic clove [SR 169230] + ½ tsp cumin [SR 170923]; total 292 g; estimated 16.7 g protein, 341 kcal
+- Meal roles (editorial): lunch, dinner
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🥣 Dal tadka (estimate) (`dal-tadka`)
+- USDA description: Estimate: Dal tadka (estimate)
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 7.49 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 1 cup masoor dal (lentils), cooked, boiled, no salt [SR 172421] + ½ tbsp ghee [FNDDS 2710168] + 2 tbsp chopped onion [SR 170000] + about 2 tbsp chopped tomato [SR 170457] + 1 garlic clove [SR 169230] + ½ tsp cumin [SR 170923]; total 249 g; estimated 18.6 g protein, 311 kcal
+- Meal roles (editorial): lunch, dinner
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🧀 Matar paneer (estimate) (`matar-paneer`)
+- USDA description: Estimate: Matar paneer (estimate)
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 7.25 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 3 oz paneer [FNDDS 2705740] + ½ cup green peas, cooked [SR 170420] + 3 tbsp chopped onion [SR 170000] + about ¼ cup chopped tomato [SR 170457] + 2 tsp oil [SR 172370] + 1 tsp ginger [SR 169231] + 1 garlic clove [SR 169230]; total 259 g; estimated 18.8 g protein, 428 kcal
+- Meal roles (editorial): lunch, dinner
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🧀 Paneer tikka (estimate) (`paneer-tikka`)
+- USDA description: Estimate: Paneer tikka (estimate)
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 12.0 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 3 oz paneer [FNDDS 2705740] + 2 tbsp plain whole-milk yogurt (marinade) [SR 171284] + 1 tsp oil [SR 172370] + 1 tsp ginger [SR 169231] + ½ tsp chili powder [SR 171319]; total 122.85 g; estimated 14.7 g protein, 318 kcal
+- Meal roles (editorial): lunch, dinner, snack
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🥞 Besan chilla (chickpea-flour pancake, estimate) (`besan-chilla`)
+- USDA description: Estimate: Besan chilla (chickpea-flour pancake, estimate)
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 14.07 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: ½ cup dry besan (chickpea flour) [SR 174288] + 2 tbsp chopped onion [SR 170000] + 1 tsp oil [SR 172370] + chopped green chili [SR 170497]; total 75.5 g; estimated 10.6 g protein, 228 kcal
+- Meal roles (editorial): breakfast, snack
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+### 🥛 Sweet lassi (estimate) (`lassi-sweet`)
+- USDA description: Estimate: Sweet lassi (estimate)
+- Release: Computed from USDA component records
+- Estimated per 100 g of dish: protein 3.47 g (P/K not tracked)
+- Card source line: ESTIMATE from USDA ingredients: 1 cup plain whole-milk yogurt [SR 171284]; total 245 g; estimated 8.5 g protein, 149 kcal
+- Meal roles (editorial): snack, lunch
+- NV: ESTIMATE: no generic USDA record for this dish. Computed from USDA component ingredients (listed). Real dishes vary with recipe, oil and salt.
+
+
 ## Sign-off
 
 - [ ] Clinical g/kg rates accepted or corrected
@@ -2641,6 +3349,100 @@ All were skipped earlier only because USDA lists no phosphorus. Each has a verif
 | lamb-kabob | desinv | lunch,dinner | 🍢 Lamb shish kabob with vegetables (USDA recipe) | 1 shish kabob (202 g) | 202 | 24.3 | 225 | 535 | 450 | FNDDS 2706780 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | shrimp-kabob | desinv | lunch,dinner | 🍢 Shrimp shish kabob with vegetables (USDA recipe) | 1 shish kabob (202 g) | 202 | 22.7 | 330 | 405 | 485 | FNDDS 2706855 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | egg-omelet-veg | desinv,veg | breakfast,lunch | 🍳 Vegetable omelet / scrambled eggs with tomato & greens (USDA recipe) | 1 egg portion (75 g) | 75 | 7.8 | 115 | 115 | 165 | FNDDS 2707237 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chicken-thigh-skin | us | lunch,dinner | 🍗 Chicken thigh, roasted, with skin | 1 thigh with skin, cooked (137 g) | 137 | 31.9 | 295 | 345 | 140 | SR 173625 | NEEDS VERIFICATION |
+| chicken-breast-fried | us | lunch,dinner | 🍗 Chicken breast, fried, meat only (no breading listed) | 3 oz cooked | 85 | 28.4 | 210 | 235 | 65 | SR 171078 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| turkey-dark | us | lunch,dinner | 🦃 Turkey, dark meat, roasted | 3 oz cooked | 85 | 23.6 | 180 | 195 | 90 | SR 171091 | NEEDS VERIFICATION |
+| ground-turkey-93 | us | lunch,dinner | 🦃 Ground turkey 93% lean, broiled patty | 3 oz cooked patty | 85 | 22.0 | 180 | 210 | 75 | SR 174492 | NEEDS VERIFICATION |
+| ground-beef-85 | us | lunch,dinner | 🍔 Ground beef 85% lean, broiled patty | 3 oz cooked patty | 85 | 22.0 | 170 | 270 | 60 | SR 174032 | NEEDS VERIFICATION |
+| ground-beef-80 | us | lunch,dinner | 🍔 Ground beef 80% lean, broiled patty | 3 oz cooked patty | 85 | 21.9 | 165 | 260 | 65 | SR 171797 | NEEDS VERIFICATION |
+| flank-steak | us | dinner | 🥩 Flank steak, broiled, lean | 3 oz cooked | 85 | 23.7 | 185 | 300 | 50 | SR 174774 | NEEDS VERIFICATION |
+| brisket | us | dinner | 🥩 Beef brisket, flat half, braised | 3 oz cooked | 85 | 28.0 | 170 | 225 | 45 | SR 170613 | NEEDS VERIFICATION |
+| ribeye | us | dinner | 🥩 Rib eye steak, boneless, broiled | 3 oz cooked | 85 | 21.1 | 140 | 235 | 50 | SR 172164 | NEEDS VERIFICATION |
+| bacon | us | breakfast | 🥓 Bacon, cooked (pan-fried) | 3 slices cooked (34.5 g) | 34.5 | 11.7 | 135 | 170 | 580 | SR 168322 | NEEDS VERIFICATION |
+| italian-sausage | us | breakfast,dinner | 🌭 Italian pork sausage, cooked | 1 link (87 g) | 87 | 16.0 | 130 | 295 | 695 | SR 174586 | NEEDS VERIFICATION |
+| lamb-ground | desinv | lunch,dinner | 🍖 Ground lamb, broiled | 3 oz cooked | 85 | 21.0 | 170 | 290 | 70 | SR 172544 | NEEDS VERIFICATION |
+| lamb-chop | desinv | lunch,dinner | 🍖 Lamb chop (USDA survey) | 1 chop (90 g) | 90 | 24.6 | 190 | 315 | 350 | FNDDS 2705906 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| sockeye-salmon | us,desinv | lunch,dinner | 🐟 Sockeye salmon, cooked | 3 oz cooked | 85 | 22.5 | 260 | 370 | 80 | SR 173692 | NEEDS VERIFICATION |
+| sockeye-canned | us,desinv | lunch,dinner | 🐟 Sockeye salmon, canned, drained | 3 oz drained | 85 | 20.1 | 285 | 265 | 345 | SR 173693 | NEEDS VERIFICATION |
+| chinook-salmon | us,desinv | lunch,dinner | 🐟 Chinook (king) salmon, cooked | 3 oz cooked | 85 | 21.9 | 315 | 430 | 50 | SR 171999 | NEEDS VERIFICATION |
+| herring | us,desinv | lunch,dinner | 🐟 Atlantic herring, cooked | 3 oz cooked | 85 | 19.6 | 260 | 355 | 100 | SR 175117 | NEEDS VERIFICATION |
+| octopus | us,desinv | lunch,dinner | 🐙 Octopus, cooked | 3 oz cooked | 85 | 25.3 | 235 | 535 | 390 | SR 174249 | NEEDS VERIFICATION |
+| squid-fried | us,desinv | lunch,dinner | 🦑 Squid (calamari), fried | 3 oz cooked | 85 | 15.2 | 215 | 235 | 260 | SR 171982 | NEEDS VERIFICATION |
+| oysters | us,desinv | lunch,dinner | 🦪 Pacific oysters, cooked | 3 oz cooked | 85 | 16.1 | 205 | 255 | 180 | SR 174250 | NEEDS VERIFICATION |
+| crayfish | us,desinv | lunch,dinner | 🦞 Crayfish, cooked | 3 oz cooked | 85 | 14.9 | 205 | 200 | 80 | SR 175170 | NEEDS VERIFICATION |
+| deviled-egg | us,veg,desinv | snack,lunch | 🥚 Deviled egg (USDA recipe) | 2 halves = 1 egg (30 g) | 30 | 3.5 | 45 | 35 | 130 | FNDDS 2707181 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| egg-salad | us,veg,desinv | lunch | 🥚 Egg salad, made with mayonnaise (USDA recipe) | ½ cup (111 g) | 111 | 11.4 | 160 | 115 | 420 | FNDDS 2707182 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| american-cheese | us,veg | lunch,snack | 🧀 American cheese, pasteurized process | 1 slice (28 g) | 28 | 5.1 | 180 | 35 | 470 | SR 170853 | NEEDS VERIFICATION |
+| monterey-cheese | us,veg | lunch,snack | 🧀 Monterey Jack cheese | 1 oz (28 g) | 28 | 6.9 | 125 | 25 | 170 | SR 170844 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| chocolate-milk | us,veg | breakfast,snack | 🥛 Chocolate milk, reduced fat | 1 cup (250 g) | 250 | 7.5 | 255 | 420 | 165 | SR 170880 | NEEDS VERIFICATION |
+| evaporated-milk | us,veg | breakfast,snack | 🥛 Evaporated milk, canned | ½ cup (126 g) | 126 | 8.6 | 255 | 380 | 135 | SR 171276 | NEEDS VERIFICATION |
+| milk-powder-nonfat | us,veg | breakfast,snack | 🥛 Nonfat dry milk powder | ¼ cup dry (30 g) | 30 | 10.8 | 290 | 540 | 160 | SR 172195 | NEEDS VERIFICATION |
+| chana-saag | desi,veg,desinv | lunch,dinner | 🥬 Chana saag (chickpeas with greens, USDA recipe) | 1 cup prepared (245 g) | 245 | 10.0 | 170 | 1050 | 660 | FNDDS 2709632 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| kidney-beans-rice | us,veg | lunch,dinner | 🍚 Kidney beans (rajma) and white rice (USDA recipe) | 1 cup prepared (170 g) | 170 | 10.0 | 165 | 405 | 390 | FNDDS 2708993 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| black-beans-rice | us,veg | lunch,dinner | 🍚 Black beans and white rice (USDA recipe) | 1 cup prepared (170 g) | 170 | 10.2 | 160 | 360 | 390 | FNDDS 2708994 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| rice-lentils | desi,veg,desinv | lunch,dinner | 🍚 White rice with lentils (USDA recipe) | 1 cup prepared (207 g) | 207 | 11.4 | 220 | 430 | 390 | FNDDS 2709029 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| lentil-curry-rice | desi,veg,desinv | lunch,dinner | 🍛 Lentil curry with rice (USDA recipe) | 1 cup prepared (200 g) | 200 | 6.6 | 130 | 380 | 655 | FNDDS 2707432 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| baked-beans | us,veg | lunch,dinner | 🫘 Baked beans, canned, no salt added | ½ cup (126.5 g) | 126.5 | 6.1 | 130 | 375 | 0 | SR 168128 | NEEDS VERIFICATION |
+| pecans | us,veg | snack | 🥜 Pecans | 1 oz (28 g) | 28 | 2.6 | 80 | 115 | 0 | SR 170182 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| mixed-nuts | us,veg | snack | 🥜 Mixed nuts, dry roasted, no salt | 1 oz (28 g) | 28 | 5.5 | 125 | 180 | 0 | SR 170585 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| macadamias | us,veg | snack | 🥜 Macadamia nuts, dry roasted, no salt | 1 oz (28 g) | 28 | 2.2 | 55 | 100 | 0 | SR 170179 | CHOSEN SERVING; See nv; NEEDS VERIFICATION |
+| almond-butter | us,veg | breakfast,snack | 🥜 Almond butter, no salt | 2 tbsp (32 g) | 32 | 6.7 | 165 | 240 | 0 | SR 168588 | NEEDS VERIFICATION |
+| pasta | us,veg | lunch,dinner | 🍝 Pasta, cooked, no salt | 1 cup cooked (124 g) | 124 | 7.2 | 70 | 55 | 0 | SR 169737 | NEEDS VERIFICATION |
+| egg-noodles | us,veg | lunch,dinner | 🍜 Egg noodles, cooked | 1 cup cooked (160 g) | 160 | 7.3 | 120 | 60 | 265 | SR 168919 | NEEDS VERIFICATION |
+| white-bread | us,veg | breakfast,lunch | 🍞 White bread | 1 slice (29 g) | 29 | 2.6 | 30 | 35 | 140 | SR 174924 | NEEDS VERIFICATION |
+| rye-bread | us,veg | breakfast,lunch | 🍞 Rye bread | 1 slice (32 g) | 32 | 2.7 | 40 | 55 | 195 | SR 172684 | NEEDS VERIFICATION |
+| pita | us,veg | lunch,dinner | 🫓 Pita bread, white | 1 large pita (6½ in / 60 g) | 60 | 5.5 | 60 | 70 | 320 | SR 174915 | NEEDS VERIFICATION |
+| bagel | us,veg | breakfast | 🥯 Bagel, plain | 1 medium bagel (105 g) | 105 | 11.0 | 100 | 105 | 560 | SR 175049 | NEEDS VERIFICATION |
+| english-muffin | us,veg | breakfast | 🥯 English muffin, plain | 1 muffin (57 g) | 57 | 4.4 | 75 | 75 | 265 | SR 175063 | NEEDS VERIFICATION |
+| flour-tortilla | us,veg | lunch,dinner | 🫓 Flour tortilla | 1 medium tortilla (45 g) | 45 | 3.7 | 95 | 55 | 315 | FNDDS 2707824 | STANDARD RECIPE / NOT MEASURED RESTAURANT; NEEDS VERIFICATION |
+| corn-tortilla | us,veg | lunch,dinner | 🫓 Corn tortilla | 2 medium tortillas (56 g) | 56 | 3.2 | 175 | 105 | 25 | FNDDS 2707823 | STANDARD RECIPE / NOT MEASURED RESTAURANT; NEEDS VERIFICATION |
+| couscous | us,veg | lunch,dinner | 🌾 Couscous, cooked | 1 cup cooked (157 g) | 157 | 6.0 | 35 | 90 | 10 | SR 169700 | NEEDS VERIFICATION |
+| barley | us,veg | lunch,dinner | 🌾 Barley, pearled, cooked | 1 cup cooked (157 g) | 157 | 3.5 | 85 | 145 | 0 | SR 170285 | NEEDS VERIFICATION |
+| bulgur | us,veg | lunch,dinner | 🌾 Bulgur, cooked | 1 cup cooked (182 g) | 182 | 5.6 | 75 | 125 | 10 | SR 170287 | NEEDS VERIFICATION |
+| wild-rice | us,veg | lunch,dinner | 🍚 Wild rice, cooked | 1 cup cooked (164 g) | 164 | 6.5 | 135 | 165 | 0 | SR 168897 | NEEDS VERIFICATION |
+| oats-dry | us,veg | breakfast | 🥣 Rolled oats, dry (uncooked) | ½ cup dry (40.5 g) | 40.5 | 5.3 | 165 | 145 | 0 | SR 173904 | NEEDS VERIFICATION |
+| quinoa-dry | us,veg | lunch,dinner | 🌾 Quinoa, dry (uncooked) | ¼ cup dry (42.5 g) | 42.5 | 6.0 | 195 | 240 | 0 | SR 168874 | NEEDS VERIFICATION |
+| puri | desi,veg,desinv | lunch,dinner | 🫓 Puri (USDA recipe) | 2 puris (72 g) | 72 | 4.9 | 85 | 95 | 120 | FNDDS 2707714 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| upma | desi,veg,desinv | breakfast | 🥣 Upma (USDA recipe) | 1 cup prepared (170 g) | 170 | 3.4 | 50 | 190 | 165 | FNDDS 2709128 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| pancakes | us,veg | breakfast | 🥞 Pancakes, plain | 2 medium pancakes (100 g) | 100 | 7.4 | 325 | 175 | 510 | FNDDS 2708294 | STANDARD RECIPE / NOT MEASURED RESTAURANT; NEEDS VERIFICATION |
+| french-toast | us,veg | breakfast | 🍞 French toast | 2 slices (130 g) | 130 | 13.5 | 190 | 175 | 395 | FNDDS 2708331 | STANDARD RECIPE / NOT MEASURED RESTAURANT; NEEDS VERIFICATION |
+| waffle | us,veg | breakfast | 🧇 Waffle, plain, frozen | 2 waffles (70 g) | 70 | 4.5 | 255 | 90 | 445 | SR 175038 | NEEDS VERIFICATION |
+| chicken-curry-rice | desinv | lunch,dinner | 🍛 Chicken curry with rice (USDA recipe) | 1 cup (200 g) | 200 | 9.9 | 130 | 365 | 650 | FNDDS 2706438 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| fish-curry-rice | desinv | lunch,dinner | 🍛 Fish curry with rice (USDA recipe) | 1 cup (200 g) | 200 | 8.1 | 140 | 360 | 620 | FNDDS 2706461 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| beef-curry | us | lunch,dinner | 🍛 Beef curry (USDA recipe) | 1 cup (240 g) | 240 | 18.2 | 180 | 690 | 860 | FNDDS 2706388 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| veg-biryani | desi,veg,desinv | lunch,dinner | 🍚 Vegetable biryani (USDA recipe) | 1 cup (172 g) | 172 | 3.3 | 60 | 175 | 305 | FNDDS 2708985 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| grilled-cheese | us,veg | lunch | 🥪 Grilled cheese sandwich, cheddar, on wheat | 1 sandwich (116 g) | 116 | 16.7 | 295 | 150 | 620 | FNDDS 2705805 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| pb-sandwich | us,veg | lunch,snack | 🥪 Peanut butter sandwich, on white bread | 1 sandwich (92 g) | 92 | 12.8 | 175 | 250 | 405 | FNDDS 2707550 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| turkey-sandwich | us,veg | lunch | 🥪 Turkey sandwich on wheat | 1 regular sandwich (115 g) | 115 | 15.0 | 235 | 320 | 710 | FNDDS 2706983 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| tuna-sandwich | us,veg | lunch | 🥪 Tuna salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 18.9 | 195 | 300 | 765 | FNDDS 2707036 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chicken-salad-sandwich | us,veg | lunch | 🥪 Chicken salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 23.5 | 255 | 360 | 845 | FNDDS 2706991 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| egg-salad-sandwich | us,veg | lunch | 🥪 Egg salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 19.2 | 270 | 240 | 720 | FNDDS 2707281 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| mac-cheese | us,veg | lunch,dinner | 🧀 Macaroni and cheese, box mix, prepared | 1 cup (189 g) | 189 | 12.6 | 440 | 150 | 870 | SR 169770 | STANDARD RECIPE / NOT MEASURED RESTAURANT; NEEDS VERIFICATION |
+| lasagna-meat | us,veg | dinner | 🍝 Lasagna with meat (USDA recipe) | 1 piece (206 g) | 206 | 15.3 | 235 | 425 | 805 | FNDDS 2708750 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| quesadilla-cheese | us,veg | lunch,dinner | 🫓 Cheese quesadilla | 1 quesadilla (120 g) | 120 | 16.0 | 350 | 130 | 810 | FNDDS 2708591 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chicken-nuggets | us,veg | lunch,dinner | 🍗 Chicken nuggets | 6 nuggets (96 g) | 96 | 15.3 | 260 | 240 | 570 | FNDDS 2706092 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chicken-tenders | us,veg | lunch,dinner | 🍗 Chicken tenders, breaded | 3 tenders (150 g) | 150 | 26.8 | 385 | 520 | 1050 | FNDDS 2706103 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| beef-stew | us,veg | dinner | 🍲 Beef stew (USDA recipe) | 1 cup (255 g) | 255 | 22.3 | 215 | 650 | 785 | FNDDS 2706592 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chili-beans | us,veg | lunch,dinner | 🌶️ Chili with beans, canned | 1 cup (256 g) | 256 | 15.7 | 395 | 935 | 1075 | SR 175207 | STANDARD RECIPE / NOT MEASURED RESTAURANT; NEEDS VERIFICATION |
+| taco-chicken | us,veg | lunch,dinner | 🌮 Chicken taco with cheese, corn tortilla | 1 small/regular taco (105 g) | 105 | 17.0 | 250 | 220 | 395 | FNDDS 2708519 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| burrito-beef-cheese | us,veg | lunch,dinner | 🌯 Beef and cheese burrito | 1 small/regular burrito (190 g) | 190 | 25.2 | 375 | 315 | 865 | FNDDS 2708535 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| tandoori-chicken | desinv | lunch,dinner | 🍗 Tandoori chicken (estimate) | 1 thigh, meat only (116 g cooked) + yogurt marinade & 1 tsp oil | 157.85 | 30.3 | 310 | 425 | 180 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chicken-tikka | desinv | lunch,dinner | 🍢 Chicken tikka (estimate) | 1 cup boneless chunks (140 g cooked breast) + yogurt marinade & 1 tsp oil | 181.85 | 45.1 | 360 | 470 | 160 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| lamb-keema | desinv | lunch,dinner | 🍛 Lamb keema (spiced minced lamb, estimate) | 1 serving: 3 oz (85 g) cooked ground lamb + onion, tomato & 1 tsp oil (≈174 g) | 176.4 | 22.3 | 205 | 500 | 75 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chicken-keema | desinv | lunch,dinner | 🍛 Chicken keema (spiced minced chicken, estimate) | 1 serving: 3 oz (85 g) cooked ground chicken + onion, tomato & 1 tsp oil (≈174 g) | 176.4 | 21.1 | 235 | 785 | 70 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| egg-biryani | desinv,veg | lunch,dinner | 🍚 Egg biryani (estimate) | 1 plate: 1 cup cooked rice (158 g) + 2 hard-boiled eggs + 1 tsp oil & spices | 283.5 | 17.2 | 250 | 230 | 130 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| masala-omelette | desinv,veg | breakfast,lunch | 🍳 Masala omelette (estimate) | 2-egg omelette with onion, tomato, green chili & 1 tsp oil (≈165 g) | 164.5 | 13.2 | 215 | 270 | 145 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| egg-bhurji | desinv,veg | breakfast,dinner | 🍳 Egg bhurji (spiced scrambled eggs, estimate) | 2 eggs scrambled with onion, tomato, green chili & 1 tsp oil (≈187 g) | 186.5 | 12.9 | 220 | 295 | 180 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| egg-curry | desinv,veg | lunch,dinner | 🍛 Egg curry (anda curry, estimate) | 2 hard-boiled eggs in onion-tomato gravy, 1 serving (≈219 g) | 215.35 | 14.0 | 205 | 375 | 170 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| butter-chicken | desinv | lunch,dinner | 🍛 Butter chicken (murgh makhani, estimate) | 1 cup: ¾ cup (105 g) cooked chicken in tomato-butter-cream gravy (≈254 g) | 257 | 34.7 | 290 | 555 | 135 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chicken-korma | desinv | lunch,dinner | 🍛 Chicken korma (estimate) | 1 cup: ¾ cup (105 g) cooked chicken in yogurt-onion gravy (≈229 g) | 219 | 35.3 | 315 | 440 | 110 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chana-masala | desi,veg,desinv | lunch,dinner | 🍛 Chana masala (chickpea curry, estimate) | 1 cup cooked chickpeas + onion-tomato masala & 2 tsp oil (≈269 g) | 279 | 15.9 | 310 | 715 | 20 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| rajma-masala | desi,veg,desinv | lunch,dinner | 🍛 Rajma masala (kidney bean curry, estimate) | 1 cup cooked kidney beans + onion-tomato masala & 2 tsp oil (≈282 g) | 292 | 16.7 | 280 | 955 | 10 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| dal-tadka | desi,veg,desinv | lunch,dinner | 🥣 Dal tadka (estimate) | 1 cup cooked masoor dal + tadka of 1 tsp ghee, onion & spices (≈226 g) | 249 | 18.6 | 375 | 835 | 10 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| matar-paneer | desi,veg,desinv | lunch,dinner | 🧀 Matar paneer (estimate) | 1 cup: paneer + cooked green peas in onion-tomato gravy (≈255 g) | 259 | 18.8 | 535 | 1025 | 165 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| paneer-tikka | desi,veg,desinv | lunch,dinner,snack | 🧀 Paneer tikka (estimate) | 3 oz (85 g) paneer cubes + yogurt marinade & 1 tsp oil (≈120 g) | 122.85 | 14.7 | 450 | 700 | 210 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| besan-chilla | desi,veg,desinv | breakfast,snack | 🥞 Besan chilla (chickpea-flour pancake, estimate) | 2 chillas: ½ cup (46 g) dry besan + onion & 1 tsp oil (≈71 g, plus water) | 75.5 | 10.6 | 155 | 435 | 30 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| lassi-sweet | desi,veg,desinv | snack,lunch | 🥛 Sweet lassi (estimate) | 1 glass: 1 cup (245 g) plain whole-milk yogurt + water & sugar (sugar not counted) | 245 | 8.5 | 235 | 380 | 115 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 
 Notes:
 - **Ascent**: newest USDA Vanilla Bean record (FDC 2608632). The older Vanilla Bean record FDC 1383893 (2021) has the same 80.65 g protein / 129 mg Na per 100 g.
@@ -2710,3 +3512,407 @@ Notes:
 - Counts now: Everyday US **228**, Vegetarian **172**, Desi vegetarian **132**, Desi non-veg **210**, total **256**.
 - [ ] Desi non-veg food list and exclusions accepted or corrected
 - [ ] 10 new USDA Desi non-veg foods and servings accepted
+
+
+## Dec 27 2026: food database expansion, estimated dishes, cooked/uncooked labels, brighter UI + plate congratulations — NEEDS DR D SIGN-OFF
+
+Dr D asked (Dec 27 call) for: 5 estimated Desi dishes (tandoori chicken, chicken tikka, keema, egg biryani, masala omelette); explicit cooked/uncooked labels on every dal; a brighter palette and a plate-completion congratulations moment; and a broad expansion of the food database across all 4 diets. `DRAFT = true` stays on. Nothing merged to `main`. Protein math and profile rates are unchanged.
+
+### Totals
+
+| List | Before (Dec 26) | Now |
+|---|---:|---:|
+| All foods | 256 | **350** |
+| Everyday US | 228 | **295** |
+| Vegetarian | 172 | **236** |
+| Desi vegetarian | 132 | **145** |
+| Desi non-veg | 210 | **247** |
+
+New foods: **94** = **77 USDA records** + **17 estimated dishes**. All 256 earlier foods are kept; only display labels changed on the dal/legume/grain entries listed below (grams and nutrients unchanged, checked by script).
+
+Calories below are per serving, for review only. The app does not track calories, except that estimated dishes show "Estimated from USDA ingredients · ≈N kcal" on the card so the estimate is transparent. Potassium and phosphorus are not tracked or shown.
+
+### New USDA foods (77), verified against `/workspace/pp-db-work/fdc.sqlite`
+
+| ID | Food | FDC ID | USDA description | Serving | g | Protein g | Sodium mg | Calories kcal | Sets |
+|---|---|---|---|---|---:|---:|---:|---:|---|
+| chicken-thigh-skin | 🍗 Chicken thigh, roasted, with skin | SR 173625 | Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted | 1 thigh with skin, cooked (137 g) | 137 | 31.9 | 140 | 318 | us |
+| chicken-breast-fried | 🍗 Chicken breast, fried, meat only (no breading listed) | SR 171078 | Chicken, broilers or fryers, breast, meat only, cooked, fried | 3 oz cooked | 85 | 28.4 | 65 | 159 | us |
+| turkey-dark | 🦃 Turkey, dark meat, roasted | SR 171091 | Turkey, whole, dark meat, cooked, roasted | 3 oz cooked | 85 | 23.6 | 90 | 147 | us |
+| ground-turkey-93 | 🦃 Ground turkey 93% lean, broiled patty | SR 174492 | Turkey, ground, 93% lean, 7% fat, patties, broiled | 3 oz cooked patty | 85 | 22.0 | 75 | 176 | us |
+| ground-beef-85 | 🍔 Ground beef 85% lean, broiled patty | SR 174032 | Beef, ground, 85% lean meat / 15% fat, patty, cooked, broiled | 3 oz cooked patty | 85 | 22.0 | 60 | 212 | us |
+| ground-beef-80 | 🍔 Ground beef 80% lean, broiled patty | SR 171797 | Beef, ground, 80% lean meat / 20% fat, patty, cooked, broiled | 3 oz cooked patty | 85 | 21.9 | 65 | 230 | us |
+| flank-steak | 🥩 Flank steak, broiled, lean | SR 174774 | Beef, flank, steak, separable lean only, trimmed to 0" fat, all grades, cooked, broiled | 3 oz cooked | 85 | 23.7 | 50 | 158 | us |
+| brisket | 🥩 Beef brisket, flat half, braised | SR 170613 | Beef, brisket, flat half, separable lean and fat, trimmed to 0" fat, all grades, cooked, braised | 3 oz cooked | 85 | 28.0 | 45 | 181 | us |
+| ribeye | 🥩 Rib eye steak, boneless, broiled | SR 172164 | Beef, rib eye steak, boneless, lip off, separable lean and fat, trimmed to 0" fat, all grades, cooked, grilled | 3 oz cooked | 85 | 21.1 | 50 | 230 | us |
+| bacon | 🥓 Bacon, cooked (pan-fried) | SR 168322 | Pork, cured, bacon, pre-sliced, cooked, pan-fried | 3 slices cooked (34.5 g) | 34.5 | 11.7 | 580 | 161 | us |
+| italian-sausage | 🌭 Italian pork sausage, cooked | SR 174586 | Sausage, Italian, pork, mild, cooked, pan-fried | 1 link (87 g) | 87 | 16.0 | 695 | 282 | us |
+| lamb-ground | 🍖 Ground lamb, broiled | SR 172544 | Lamb, ground, cooked, broiled | 3 oz cooked | 85 | 21.0 | 70 | 241 | desinv |
+| lamb-chop | 🍖 Lamb chop (USDA survey) | FNDDS 2705906 | Lamb, chop | 1 chop (90 g) | 90 | 24.6 | 350 | 238 | desinv |
+| sockeye-salmon | 🐟 Sockeye salmon, cooked | SR 173692 | Fish, salmon, sockeye, cooked, dry heat | 3 oz cooked | 85 | 22.5 | 80 | 133 | us,desinv |
+| sockeye-canned | 🐟 Sockeye salmon, canned, drained | SR 173693 | Fish, salmon, sockeye, canned, drained solids | 3 oz drained | 85 | 20.1 | 345 | 142 | us,desinv |
+| chinook-salmon | 🐟 Chinook (king) salmon, cooked | SR 171999 | Fish, salmon, chinook, cooked, dry heat | 3 oz cooked | 85 | 21.9 | 50 | 196 | us,desinv |
+| herring | 🐟 Atlantic herring, cooked | SR 175117 | Fish, herring, Atlantic, cooked, dry heat | 3 oz cooked | 85 | 19.6 | 100 | 173 | us,desinv |
+| octopus | 🐙 Octopus, cooked | SR 174249 | Mollusks, octopus, common, cooked, moist heat | 3 oz cooked | 85 | 25.3 | 390 | 139 | us,desinv |
+| squid-fried | 🦑 Squid (calamari), fried | SR 171982 | Mollusks, squid, mixed species, cooked, fried | 3 oz cooked | 85 | 15.2 | 260 | 149 | us,desinv |
+| oysters | 🦪 Pacific oysters, cooked | SR 174250 | Mollusks, oyster, Pacific, cooked, moist heat | 3 oz cooked | 85 | 16.1 | 180 | 139 | us,desinv |
+| crayfish | 🦞 Crayfish, cooked | SR 175170 | Crustaceans, crayfish, mixed species, farmed, cooked, moist heat | 3 oz cooked | 85 | 14.9 | 80 | 74 | us,desinv |
+| deviled-egg | 🥚 Deviled egg (USDA recipe) | FNDDS 2707181 | Egg, deviled | 2 halves = 1 egg (30 g) | 30 | 3.5 | 130 | 59 | us,veg,desinv |
+| egg-salad | 🥚 Egg salad, made with mayonnaise (USDA recipe) | FNDDS 2707182 | Egg salad, made with mayonnaise | ½ cup (111 g) | 111 | 11.4 | 420 | 285 | us,veg,desinv |
+| american-cheese | 🧀 American cheese, pasteurized process | SR 170853 | Cheese, pasteurized process, American, fortified with vitamin D | 1 slice (28 g) | 28 | 5.1 | 470 | 102 | us,veg |
+| monterey-cheese | 🧀 Monterey Jack cheese | SR 170844 | Cheese, monterey | 1 oz (28 g) | 28 | 6.9 | 170 | 104 | us,veg |
+| chocolate-milk | 🥛 Chocolate milk, reduced fat | SR 170880 | Milk, chocolate, fluid, commercial, reduced fat, with added vitamin A and vitamin D | 1 cup (250 g) | 250 | 7.5 | 165 | 190 | us,veg |
+| evaporated-milk | 🥛 Evaporated milk, canned | SR 171276 | Milk, canned, evaporated, with added vitamin D and without added vitamin A | ½ cup (126 g) | 126 | 8.6 | 135 | 169 | us,veg |
+| milk-powder-nonfat | 🥛 Nonfat dry milk powder | SR 172195 | Milk, dry, nonfat, regular, with added vitamin A and vitamin D | ¼ cup dry (30 g) | 30 | 10.8 | 160 | 109 | us,veg |
+| chana-saag | 🥬 Chana saag (chickpeas with greens, USDA recipe) | FNDDS 2709632 | Channa Saag | 1 cup prepared (245 g) | 245 | 10.0 | 660 | 218 | desi,veg,desinv |
+| kidney-beans-rice | 🍚 Kidney beans (rajma) and white rice (USDA recipe) | FNDDS 2708993 | Kidney beans and white rice | 1 cup prepared (170 g) | 170 | 10.0 | 390 | 269 | us,veg |
+| black-beans-rice | 🍚 Black beans and white rice (USDA recipe) | FNDDS 2708994 | Black beans and white rice | 1 cup prepared (170 g) | 170 | 10.2 | 390 | 272 | us,veg |
+| rice-lentils | 🍚 White rice with lentils (USDA recipe) | FNDDS 2709029 | Rice, white, with lentils, NS as to fat | 1 cup prepared (207 g) | 207 | 11.4 | 390 | 310 | desi,veg,desinv |
+| lentil-curry-rice | 🍛 Lentil curry with rice (USDA recipe) | FNDDS 2707432 | Lentil curry with rice | 1 cup prepared (200 g) | 200 | 6.6 | 655 | 236 | desi,veg,desinv |
+| baked-beans | 🫘 Baked beans, canned, no salt added | SR 168128 | Beans, baked, canned, no salt added | ½ cup (126.5 g) | 126.5 | 6.1 | 0 | 133 | us,veg |
+| pecans | 🥜 Pecans | SR 170182 | Nuts, pecans | 1 oz (28 g) | 28 | 2.6 | 0 | 193 | us,veg |
+| mixed-nuts | 🥜 Mixed nuts, dry roasted, no salt | SR 170585 | Nuts, mixed nuts, dry roasted, with peanuts, without salt added | 1 oz (28 g) | 28 | 5.5 | 0 | 170 | us,veg |
+| macadamias | 🥜 Macadamia nuts, dry roasted, no salt | SR 170179 | Nuts, macadamia nuts, dry roasted, without salt added | 1 oz (28 g) | 28 | 2.2 | 0 | 201 | us,veg |
+| almond-butter | 🥜 Almond butter, no salt | SR 168588 | Nuts, almond butter, plain, without salt added | 2 tbsp (32 g) | 32 | 6.7 | 0 | 196 | us,veg |
+| pasta | 🍝 Pasta, cooked, no salt | SR 169737 | Pasta, cooked, enriched, without added salt | 1 cup cooked (124 g) | 124 | 7.2 | 0 | 196 | us,veg |
+| egg-noodles | 🍜 Egg noodles, cooked | SR 168919 | Noodles, egg, cooked, enriched, with added salt | 1 cup cooked (160 g) | 160 | 7.3 | 265 | 221 | us,veg |
+| white-bread | 🍞 White bread | SR 174924 | Bread, white, commercially prepared (includes soft bread crumbs) | 1 slice (29 g) | 29 | 2.6 | 140 | 77 | us,veg |
+| rye-bread | 🍞 Rye bread | SR 172684 | Bread, rye | 1 slice (32 g) | 32 | 2.7 | 195 | 83 | us,veg |
+| pita | 🫓 Pita bread, white | SR 174915 | Bread, pita, white, enriched | 1 large pita (6½ in / 60 g) | 60 | 5.5 | 320 | 165 | us,veg |
+| bagel | 🥯 Bagel, plain | SR 175049 | Bagels, plain, enriched, without calcium propionate (includes onion, poppy, sesame) | 1 medium bagel (105 g) | 105 | 11.0 | 560 | 289 | us,veg |
+| english-muffin | 🥯 English muffin, plain | SR 175063 | English muffins, plain, enriched, without calcium propionate(includes sourdough) | 1 muffin (57 g) | 57 | 4.4 | 265 | 134 | us,veg |
+| flour-tortilla | 🫓 Flour tortilla | FNDDS 2707824 | Tortilla, flour | 1 medium tortilla (45 g) | 45 | 3.7 | 315 | 138 | us,veg |
+| corn-tortilla | 🫓 Corn tortilla | FNDDS 2707823 | Tortilla, corn | 2 medium tortillas (56 g) | 56 | 3.2 | 25 | 122 | us,veg |
+| couscous | 🌾 Couscous, cooked | SR 169700 | Couscous, cooked | 1 cup cooked (157 g) | 157 | 6.0 | 10 | 176 | us,veg |
+| barley | 🌾 Barley, pearled, cooked | SR 170285 | Barley, pearled, cooked | 1 cup cooked (157 g) | 157 | 3.5 | 0 | 193 | us,veg |
+| bulgur | 🌾 Bulgur, cooked | SR 170287 | Bulgur, cooked | 1 cup cooked (182 g) | 182 | 5.6 | 10 | 151 | us,veg |
+| wild-rice | 🍚 Wild rice, cooked | SR 168897 | Wild rice, cooked | 1 cup cooked (164 g) | 164 | 6.5 | 0 | 166 | us,veg |
+| oats-dry | 🥣 Rolled oats, dry (uncooked) | SR 173904 | Cereals, oats, regular and quick, not fortified, dry | ½ cup dry (40.5 g) | 40.5 | 5.3 | 0 | 153 | us,veg |
+| quinoa-dry | 🌾 Quinoa, dry (uncooked) | SR 168874 | Quinoa, uncooked | ¼ cup dry (42.5 g) | 42.5 | 6.0 | 0 | 156 | us,veg |
+| puri | 🫓 Puri (USDA recipe) | FNDDS 2707714 | Bread, puri | 2 puris (72 g) | 72 | 4.9 | 120 | 294 | desi,veg,desinv |
+| upma | 🥣 Upma (USDA recipe) | FNDDS 2709128 | Upma | 1 cup prepared (170 g) | 170 | 3.4 | 165 | 148 | desi,veg,desinv |
+| pancakes | 🥞 Pancakes, plain | FNDDS 2708294 | Pancakes, NFS | 2 medium pancakes (100 g) | 100 | 7.4 | 510 | 282 | us,veg |
+| french-toast | 🍞 French toast | FNDDS 2708331 | French toast, NFS | 2 slices (130 g) | 130 | 13.5 | 395 | 355 | us,veg |
+| waffle | 🧇 Waffle, plain, frozen | SR 175038 | Waffles, plain, frozen, ready-to-heat | 2 waffles (70 g) | 70 | 4.5 | 445 | 200 | us,veg |
+| chicken-curry-rice | 🍛 Chicken curry with rice (USDA recipe) | FNDDS 2706438 | Chicken curry with rice | 1 cup (200 g) | 200 | 9.9 | 650 | 232 | desinv |
+| fish-curry-rice | 🍛 Fish curry with rice (USDA recipe) | FNDDS 2706461 | Fish curry with rice | 1 cup (200 g) | 200 | 8.1 | 620 | 214 | desinv |
+| beef-curry | 🍛 Beef curry (USDA recipe) | FNDDS 2706388 | Beef curry | 1 cup (240 g) | 240 | 18.2 | 860 | 271 | us |
+| veg-biryani | 🍚 Vegetable biryani (USDA recipe) | FNDDS 2708985 | Biryani with vegetables | 1 cup (172 g) | 172 | 3.3 | 305 | 187 | desi,veg,desinv |
+| grilled-cheese | 🥪 Grilled cheese sandwich, cheddar, on wheat | FNDDS 2705805 | Grilled cheese sandwich, cheddar cheese, on wheat bread | 1 sandwich (116 g) | 116 | 16.7 | 620 | 425 | us,veg |
+| pb-sandwich | 🥪 Peanut butter sandwich, on white bread | FNDDS 2707550 | Peanut butter sandwich, with regular peanut butter, on white bread | 1 sandwich (92 g) | 92 | 12.8 | 405 | 351 | us,veg |
+| turkey-sandwich | 🥪 Turkey sandwich on wheat | FNDDS 2706983 | Turkey sandwich on wheat | 1 regular sandwich (115 g) | 115 | 15.0 | 710 | 215 | us,veg |
+| tuna-sandwich | 🥪 Tuna salad sandwich on wheat | FNDDS 2707036 | Tuna salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 18.9 | 765 | 391 | us,veg |
+| chicken-salad-sandwich | 🥪 Chicken salad sandwich on wheat | FNDDS 2706991 | Chicken salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 23.5 | 845 | 441 | us,veg |
+| egg-salad-sandwich | 🥪 Egg salad sandwich on wheat | FNDDS 2707281 | Egg salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 19.2 | 720 | 466 | us,veg |
+| mac-cheese | 🧀 Macaroni and cheese, box mix, prepared | SR 169770 | Macaroni and cheese, box mix with cheese sauce, prepared | 1 cup (189 g) | 189 | 12.6 | 870 | 310 | us,veg |
+| lasagna-meat | 🍝 Lasagna with meat (USDA recipe) | FNDDS 2708750 | Lasagna with meat | 1 piece (206 g) | 206 | 15.3 | 805 | 286 | us,veg |
+| quesadilla-cheese | 🫓 Cheese quesadilla | FNDDS 2708591 | Quesadilla, cheese only | 1 quesadilla (120 g) | 120 | 16.0 | 810 | 379 | us,veg |
+| chicken-nuggets | 🍗 Chicken nuggets | FNDDS 2706092 | Chicken nuggets, NFS | 6 nuggets (96 g) | 96 | 15.3 | 570 | 295 | us,veg |
+| chicken-tenders | 🍗 Chicken tenders, breaded | FNDDS 2706103 | Chicken tenders or strips, breaded, from other sources | 3 tenders (150 g) | 150 | 26.8 | 1050 | 393 | us,veg |
+| beef-stew | 🍲 Beef stew (USDA recipe) | FNDDS 2706592 | Stew, beef | 1 cup (255 g) | 255 | 22.3 | 785 | 273 | us,veg |
+| chili-beans | 🌶️ Chili with beans, canned | SR 175207 | Chili with beans, canned | 1 cup (256 g) | 256 | 15.7 | 1075 | 264 | us,veg |
+| taco-chicken | 🌮 Chicken taco with cheese, corn tortilla | FNDDS 2708519 | Taco, corn tortilla, chicken, cheese | 1 small/regular taco (105 g) | 105 | 17.0 | 395 | 222 | us,veg |
+| burrito-beef-cheese | 🌯 Beef and cheese burrito | FNDDS 2708535 | Burrito, beef, cheese | 1 small/regular burrito (190 g) | 190 | 25.2 | 865 | 507 | us,veg |
+
+Editorial notes for review:
+- Bacon (3 slices), Italian sausage, American cheese, bagel, sandwiches, nuggets/tenders, chili, lasagna, mac & cheese and burritos are high in sodium; they are shown with their USDA sodium on CKD/dialysis profiles, as for existing foods.
+- Egg noodles are the USDA "cooked, enriched, with added salt" record (USDA lists no unsalted cooked egg-noodle record).
+- Dry entries are labeled dry/uncooked: rolled oats dry, quinoa dry, nonfat dry milk powder.
+- Diet placement follows the existing rules: egg dishes join Vegetarian but not Desi vegetarian; fish/seafood join Desi non-veg; beef, pork, turkey and US restaurant items stay on Everyday US only. Please confirm.
+
+### ESTIMATED dishes (17), listed separately for sign-off
+
+No generic USDA record exists for these dishes. Each value is the sum of USDA component ingredients × grams, computed by `tools/build_content.py`. Component grams are chosen typical amounts (listed). Cooking losses, salt added at home, and recipe differences are not modeled. In the app each has an **Estimate** badge and the line "Estimated from USDA ingredients".
+
+| # | ID | Dish | Serving | Total g | Est. protein g | Est. kcal | Sodium mg (review) | Sets |
+|---:|---|---|---|---:|---:|---:|---:|---|
+| 1 | tandoori-chicken | 🍗 Tandoori chicken (estimate) | 1 thigh, meat only (116 g cooked) + yogurt marinade & 1 tsp oil | 157.85 | 30.3 | 279 | 180 | desinv |
+| 2 | chicken-tikka | 🍢 Chicken tikka (estimate) | 1 cup boneless chunks (140 g cooked breast) + yogurt marinade & 1 tsp oil | 181.85 | 45.1 | 303 | 160 | desinv |
+| 3 | lamb-keema | 🍛 Lamb keema (spiced minced lamb, estimate) | 1 serving: 3 oz (85 g) cooked ground lamb + onion, tomato & 1 tsp oil (≈174 g) | 176.4 | 22.3 | 314 | 75 | desinv |
+| 4 | chicken-keema | 🍛 Chicken keema (spiced minced chicken, estimate) | 1 serving: 3 oz (85 g) cooked ground chicken + onion, tomato & 1 tsp oil (≈174 g) | 176.4 | 21.1 | 234 | 70 | desinv |
+| 5 | egg-biryani | 🍚 Egg biryani (estimate) | 1 plate: 1 cup cooked rice (158 g) + 2 hard-boiled eggs + 1 tsp oil & spices | 283.5 | 17.2 | 412 | 130 | desinv,veg |
+| 6 | masala-omelette | 🍳 Masala omelette (estimate) | 2-egg omelette with onion, tomato, green chili & 1 tsp oil (≈165 g) | 164.5 | 13.2 | 200 | 145 | desinv,veg |
+| 7 | egg-bhurji | 🍳 Egg bhurji (spiced scrambled eggs, estimate) | 2 eggs scrambled with onion, tomato, green chili & 1 tsp oil (≈187 g) | 186.5 | 12.9 | 239 | 180 | desinv,veg |
+| 8 | egg-curry | 🍛 Egg curry (anda curry, estimate) | 2 hard-boiled eggs in onion-tomato gravy, 1 serving (≈219 g) | 215.35 | 14.0 | 271 | 170 | desinv,veg |
+| 9 | butter-chicken | 🍛 Butter chicken (murgh makhani, estimate) | 1 cup: ¾ cup (105 g) cooked chicken in tomato-butter-cream gravy (≈254 g) | 257 | 34.7 | 358 | 135 | desinv |
+| 10 | chicken-korma | 🍛 Chicken korma (estimate) | 1 cup: ¾ cup (105 g) cooked chicken in yogurt-onion gravy (≈229 g) | 219 | 35.3 | 311 | 110 | desinv |
+| 11 | chana-masala | 🍛 Chana masala (chickpea curry, estimate) | 1 cup cooked chickpeas + onion-tomato masala & 2 tsp oil (≈269 g) | 279 | 15.9 | 385 | 20 | desi,veg,desinv |
+| 12 | rajma-masala | 🍛 Rajma masala (kidney bean curry, estimate) | 1 cup cooked kidney beans + onion-tomato masala & 2 tsp oil (≈282 g) | 292 | 16.7 | 341 | 10 | desi,veg,desinv |
+| 13 | dal-tadka | 🥣 Dal tadka (estimate) | 1 cup cooked masoor dal + tadka of 1 tsp ghee, onion & spices (≈226 g) | 249 | 18.6 | 311 | 10 | desi,veg,desinv |
+| 14 | matar-paneer | 🧀 Matar paneer (estimate) | 1 cup: paneer + cooked green peas in onion-tomato gravy (≈255 g) | 259 | 18.8 | 428 | 165 | desi,veg,desinv |
+| 15 | paneer-tikka | 🧀 Paneer tikka (estimate) | 3 oz (85 g) paneer cubes + yogurt marinade & 1 tsp oil (≈120 g) | 122.85 | 14.7 | 318 | 210 | desi,veg,desinv |
+| 16 | besan-chilla | 🥞 Besan chilla (chickpea-flour pancake, estimate) | 2 chillas: ½ cup (46 g) dry besan + onion & 1 tsp oil (≈71 g, plus water) | 75.5 | 10.6 | 228 | 30 | desi,veg,desinv |
+| 17 | lassi-sweet | 🥛 Sweet lassi (estimate) | 1 glass: 1 cup (245 g) plain whole-milk yogurt + water & sugar (sugar not counted) | 245 | 8.5 | 149 | 115 | desi,veg,desinv |
+
+Components (USDA per 100 g, contribution per serving):
+
+**🍗 Tandoori chicken (estimate)**: Bone-in chicken thigh marinated in spiced yogurt and roasted/grilled in a tandoor.
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 1 chicken thigh, meat only, roasted (USDA portion 116 g) | SR 172388: Chicken, broilers or fryers, thigh, meat only, cooked, roasted | 116 | 28.72 | 207.6 | 123.0 |
+| 2 tbsp plain whole-milk yogurt (marinade) | SR 171284: Yogurt, plain, whole milk | 30 | 1.04 | 18.3 | 13.8 |
+| 1 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 4.5 | 0.00 | 39.8 | 0.0 |
+| 1 tsp ginger | SR 169231: Ginger root, raw | 2 | 0.04 | 1.6 | 0.3 |
+| 1 garlic clove | SR 169230: Garlic, raw | 3 | 0.19 | 4.5 | 0.5 |
+| ½ tsp cumin | SR 170923: Spices, cumin seed | 1 | 0.18 | 3.8 | 1.7 |
+| ½ tsp chili powder | SR 171319: Spices, chili powder | 1.35 | 0.18 | 3.8 | 38.7 |
+| **Total** | | 157.85 | **30.3** (card 30.3) | **279** | 178 (card 180) |
+
+**🍢 Chicken tikka (estimate)**: Boneless chicken chunks marinated in spiced yogurt, grilled or roasted.
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 1 cup chopped/diced chicken breast, roasted (USDA portion 140 g) | SR 171477: Chicken, broilers or fryers, breast, meat only, cooked, roasted | 140 | 43.43 | 231.0 | 103.6 |
+| 2 tbsp plain whole-milk yogurt (marinade) | SR 171284: Yogurt, plain, whole milk | 30 | 1.04 | 18.3 | 13.8 |
+| 1 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 4.5 | 0.00 | 39.8 | 0.0 |
+| 1 tsp ginger | SR 169231: Ginger root, raw | 2 | 0.04 | 1.6 | 0.3 |
+| 1 garlic clove | SR 169230: Garlic, raw | 3 | 0.19 | 4.5 | 0.5 |
+| ½ tsp cumin | SR 170923: Spices, cumin seed | 1 | 0.18 | 3.8 | 1.7 |
+| ½ tsp chili powder | SR 171319: Spices, chili powder | 1.35 | 0.18 | 3.8 | 38.7 |
+| **Total** | | 181.85 | **45.1** (card 45.1) | **303** | 159 (card 160) |
+
+**🍛 Lamb keema (spiced minced lamb, estimate)**: Spiced minced lamb cooked with onion, tomato, ginger, garlic and spices.
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 3 oz ground lamb, cooked, broiled | SR 172544: Lamb, ground, cooked, broiled | 85 | 21.04 | 240.6 | 68.8 |
+| 3 tbsp chopped onion | SR 170000: Onions, raw | 30 | 0.33 | 12.0 | 1.2 |
+| about ¼ cup chopped tomato | SR 170457: Tomatoes, red, ripe, raw, year round average | 50 | 0.44 | 9.0 | 2.5 |
+| 1 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 4.5 | 0.00 | 39.8 | 0.0 |
+| 1 tsp ginger | SR 169231: Ginger root, raw | 2 | 0.04 | 1.6 | 0.3 |
+| 1 garlic clove | SR 169230: Garlic, raw | 3 | 0.19 | 4.5 | 0.5 |
+| ½ tsp cumin | SR 170923: Spices, cumin seed | 1 | 0.18 | 3.8 | 1.7 |
+| ½ tsp coriander seed | SR 170922: Spices, coriander seed | 0.9 | 0.11 | 2.7 | 0.3 |
+| **Total** | | 176.4 | **22.3** (card 22.3) | **314** | 75 (card 75) |
+
+**🍛 Chicken keema (spiced minced chicken, estimate)**: Spiced minced chicken cooked with onion, tomato, ginger, garlic and spices.
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 3 oz ground chicken, cooked, pan-browned | SR 171117: Chicken, ground, crumbles, cooked, pan-browned | 85 | 19.79 | 160.7 | 63.8 |
+| 3 tbsp chopped onion | SR 170000: Onions, raw | 30 | 0.33 | 12.0 | 1.2 |
+| about ¼ cup chopped tomato | SR 170457: Tomatoes, red, ripe, raw, year round average | 50 | 0.44 | 9.0 | 2.5 |
+| 1 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 4.5 | 0.00 | 39.8 | 0.0 |
+| 1 tsp ginger | SR 169231: Ginger root, raw | 2 | 0.04 | 1.6 | 0.3 |
+| 1 garlic clove | SR 169230: Garlic, raw | 3 | 0.19 | 4.5 | 0.5 |
+| ½ tsp cumin | SR 170923: Spices, cumin seed | 1 | 0.18 | 3.8 | 1.7 |
+| ½ tsp coriander seed | SR 170922: Spices, coriander seed | 0.9 | 0.11 | 2.7 | 0.3 |
+| **Total** | | 176.4 | **21.1** (card 21.1) | **234** | 70 (card 70) |
+
+**🍚 Egg biryani (estimate)**: Spiced basmati-style rice with boiled eggs. USDA has no basmati record, so cooked long-grain white rice is used.
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 1 cup cooked white long-grain rice | SR 168878: Rice, white, long-grain, regular, enriched, cooked | 158 | 4.25 | 205.4 | 1.6 |
+| 2 large hard-boiled eggs | SR 173424: Egg, whole, cooked, hard-boiled | 100 | 12.58 | 155.0 | 124.0 |
+| 1 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 4.5 | 0.00 | 39.8 | 0.0 |
+| 2 tbsp chopped onion | SR 170000: Onions, raw | 20 | 0.22 | 8.0 | 0.8 |
+| ½ tsp cumin | SR 170923: Spices, cumin seed | 1 | 0.18 | 3.8 | 1.7 |
+| **Total** | | 283.5 | **17.2** (card 17.2) | **412** | 128 (card 130) |
+
+**🍳 Masala omelette (estimate)**: Masala omelette (estimate)
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 2 large eggs, raw | SR 171287: Egg, whole, raw, fresh | 100 | 12.56 | 143.0 | 142.0 |
+| 2 tbsp chopped onion | SR 170000: Onions, raw | 20 | 0.22 | 8.0 | 0.8 |
+| about 3 tbsp chopped tomato | SR 170457: Tomatoes, red, ripe, raw, year round average | 30 | 0.26 | 5.4 | 1.5 |
+| chopped green chili | SR 170497: Peppers, hot chili, green, raw | 10 | 0.20 | 4.0 | 0.7 |
+| 1 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 4.5 | 0.00 | 39.8 | 0.0 |
+| **Total** | | 164.5 | **13.2** (card 13.2) | **200** | 145 (card 145) |
+
+**🍳 Egg bhurji (spiced scrambled eggs, estimate)**: Egg bhurji (spiced scrambled eggs, estimate)
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 2 large eggs, scrambled (USDA portion 61 g each) | SR 172187: Egg, whole, cooked, scrambled | 122 | 12.19 | 181.8 | 176.9 |
+| 2 tbsp chopped onion | SR 170000: Onions, raw | 20 | 0.22 | 8.0 | 0.8 |
+| about 3 tbsp chopped tomato | SR 170457: Tomatoes, red, ripe, raw, year round average | 30 | 0.26 | 5.4 | 1.5 |
+| chopped green chili | SR 170497: Peppers, hot chili, green, raw | 10 | 0.20 | 4.0 | 0.7 |
+| 1 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 4.5 | 0.00 | 39.8 | 0.0 |
+| **Total** | | 186.5 | **12.9** (card 12.9) | **239** | 180 (card 180) |
+
+**🍛 Egg curry (anda curry, estimate)**: Egg curry (anda curry, estimate)
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 2 large hard-boiled eggs | SR 173424: Egg, whole, cooked, hard-boiled | 100 | 12.58 | 155.0 | 124.0 |
+| 4 tbsp chopped onion | SR 170000: Onions, raw | 40 | 0.44 | 16.0 | 1.6 |
+| about ⅓ cup chopped tomato | SR 170457: Tomatoes, red, ripe, raw, year round average | 60 | 0.53 | 10.8 | 3.0 |
+| 2 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 9 | 0.00 | 79.6 | 0.0 |
+| 1 tsp ginger | SR 169231: Ginger root, raw | 2 | 0.04 | 1.6 | 0.3 |
+| 1 garlic clove | SR 169230: Garlic, raw | 3 | 0.19 | 4.5 | 0.5 |
+| ½ tsp chili powder | SR 171319: Spices, chili powder | 1.35 | 0.18 | 3.8 | 38.7 |
+| **Total** | | 215.35 | **14.0** (card 14.0) | **271** | 168 (card 170) |
+
+**🍛 Butter chicken (murgh makhani, estimate)**: Butter chicken (murgh makhani, estimate)
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| ¾ cup chopped chicken breast, roasted | SR 171477: Chicken, broilers or fryers, breast, meat only, cooked, roasted | 105 | 32.57 | 173.2 | 77.7 |
+| about ½ cup tomato | SR 170457: Tomatoes, red, ripe, raw, year round average | 80 | 0.70 | 14.4 | 4.0 |
+| 3 tbsp chopped onion | SR 170000: Onions, raw | 30 | 0.33 | 12.0 | 1.2 |
+| ½ tbsp butter | SR 173410: Butter, salted | 7 | 0.06 | 50.2 | 45.0 |
+| 2 tbsp heavy cream | SR 170859: Cream, fluid, heavy whipping | 30 | 0.85 | 102.0 | 8.1 |
+| 1 tsp ginger | SR 169231: Ginger root, raw | 2 | 0.04 | 1.6 | 0.3 |
+| 1 garlic clove | SR 169230: Garlic, raw | 3 | 0.19 | 4.5 | 0.5 |
+| **Total** | | 257 | **34.7** (card 34.7) | **358** | 137 (card 135) |
+
+**🍛 Chicken korma (estimate)**: Chicken korma (estimate)
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| ¾ cup chopped chicken breast, roasted | SR 171477: Chicken, broilers or fryers, breast, meat only, cooked, roasted | 105 | 32.57 | 173.2 | 77.7 |
+| ¼ cup plain whole-milk yogurt | SR 171284: Yogurt, plain, whole milk | 60 | 2.08 | 36.6 | 27.6 |
+| 4 tbsp chopped onion | SR 170000: Onions, raw | 40 | 0.44 | 16.0 | 1.6 |
+| 2 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 9 | 0.00 | 79.6 | 0.0 |
+| 1 tsp ginger | SR 169231: Ginger root, raw | 2 | 0.04 | 1.6 | 0.3 |
+| 1 garlic clove | SR 169230: Garlic, raw | 3 | 0.19 | 4.5 | 0.5 |
+| **Total** | | 219 | **35.3** (card 35.3) | **311** | 108 (card 110) |
+
+**🍛 Chana masala (chickpea curry, estimate)**: Chana masala (chickpea curry, estimate)
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 1 cup chickpeas, cooked, boiled, no salt | SR 173757: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt | 164 | 14.53 | 269.0 | 11.5 |
+| 4 tbsp chopped onion | SR 170000: Onions, raw | 40 | 0.44 | 16.0 | 1.6 |
+| about ⅓ cup chopped tomato | SR 170457: Tomatoes, red, ripe, raw, year round average | 60 | 0.53 | 10.8 | 3.0 |
+| 2 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 9 | 0.00 | 79.6 | 0.0 |
+| 1 tsp ginger | SR 169231: Ginger root, raw | 2 | 0.04 | 1.6 | 0.3 |
+| 1 garlic clove | SR 169230: Garlic, raw | 3 | 0.19 | 4.5 | 0.5 |
+| ½ tsp cumin | SR 170923: Spices, cumin seed | 1 | 0.18 | 3.8 | 1.7 |
+| **Total** | | 279 | **15.9** (card 15.9) | **385** | 19 (card 20) |
+
+**🍛 Rajma masala (kidney bean curry, estimate)**: Rajma masala (kidney bean curry, estimate)
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 1 cup kidney beans, cooked, boiled, no salt | SR 173740: Beans, kidney, all types, mature seeds, cooked, boiled, without salt | 177 | 15.35 | 224.8 | 1.8 |
+| 4 tbsp chopped onion | SR 170000: Onions, raw | 40 | 0.44 | 16.0 | 1.6 |
+| about ⅓ cup chopped tomato | SR 170457: Tomatoes, red, ripe, raw, year round average | 60 | 0.53 | 10.8 | 3.0 |
+| 2 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 9 | 0.00 | 79.6 | 0.0 |
+| 1 tsp ginger | SR 169231: Ginger root, raw | 2 | 0.04 | 1.6 | 0.3 |
+| 1 garlic clove | SR 169230: Garlic, raw | 3 | 0.19 | 4.5 | 0.5 |
+| ½ tsp cumin | SR 170923: Spices, cumin seed | 1 | 0.18 | 3.8 | 1.7 |
+| **Total** | | 292 | **16.7** (card 16.7) | **341** | 9 (card 10) |
+
+**🥣 Dal tadka (estimate)**: Dal tadka (estimate)
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 1 cup masoor dal (lentils), cooked, boiled, no salt | SR 172421: Lentils, mature seeds, cooked, boiled, without salt | 198 | 17.86 | 229.7 | 4.0 |
+| ½ tbsp ghee | FNDDS 2710168: Ghee, clarified butter | 7 | 0.02 | 61.3 | 0.1 |
+| 2 tbsp chopped onion | SR 170000: Onions, raw | 20 | 0.22 | 8.0 | 0.8 |
+| about 2 tbsp chopped tomato | SR 170457: Tomatoes, red, ripe, raw, year round average | 20 | 0.18 | 3.6 | 1.0 |
+| 1 garlic clove | SR 169230: Garlic, raw | 3 | 0.19 | 4.5 | 0.5 |
+| ½ tsp cumin | SR 170923: Spices, cumin seed | 1 | 0.18 | 3.8 | 1.7 |
+| **Total** | | 249 | **18.6** (card 18.6) | **311** | 8 (card 10) |
+
+**🧀 Matar paneer (estimate)**: Matar paneer (estimate)
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 3 oz paneer | FNDDS 2705740: Cheese, paneer | 85 | 13.48 | 254.2 | 157.2 |
+| ½ cup green peas, cooked | SR 170420: Peas, green, cooked, boiled, drained, without salt | 80 | 4.29 | 67.2 | 2.4 |
+| 3 tbsp chopped onion | SR 170000: Onions, raw | 30 | 0.33 | 12.0 | 1.2 |
+| about ¼ cup chopped tomato | SR 170457: Tomatoes, red, ripe, raw, year round average | 50 | 0.44 | 9.0 | 2.5 |
+| 2 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 9 | 0.00 | 79.6 | 0.0 |
+| 1 tsp ginger | SR 169231: Ginger root, raw | 2 | 0.04 | 1.6 | 0.3 |
+| 1 garlic clove | SR 169230: Garlic, raw | 3 | 0.19 | 4.5 | 0.5 |
+| **Total** | | 259 | **18.8** (card 18.8) | **428** | 164 (card 165) |
+
+**🧀 Paneer tikka (estimate)**: Paneer tikka (estimate)
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 3 oz paneer | FNDDS 2705740: Cheese, paneer | 85 | 13.48 | 254.2 | 157.2 |
+| 2 tbsp plain whole-milk yogurt (marinade) | SR 171284: Yogurt, plain, whole milk | 30 | 1.04 | 18.3 | 13.8 |
+| 1 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 4.5 | 0.00 | 39.8 | 0.0 |
+| 1 tsp ginger | SR 169231: Ginger root, raw | 2 | 0.04 | 1.6 | 0.3 |
+| ½ tsp chili powder | SR 171319: Spices, chili powder | 1.35 | 0.18 | 3.8 | 38.7 |
+| **Total** | | 122.85 | **14.7** (card 14.7) | **318** | 210 (card 210) |
+
+**🥞 Besan chilla (chickpea-flour pancake, estimate)**: Besan chilla (chickpea-flour pancake, estimate)
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| ½ cup dry besan (chickpea flour) | SR 174288: Chickpea flour (besan) | 46 | 10.30 | 178.0 | 29.4 |
+| 2 tbsp chopped onion | SR 170000: Onions, raw | 20 | 0.22 | 8.0 | 0.8 |
+| 1 tsp oil | SR 172370: Oil, vegetable, soybean, refined | 4.5 | 0.00 | 39.8 | 0.0 |
+| chopped green chili | SR 170497: Peppers, hot chili, green, raw | 5 | 0.10 | 2.0 | 0.3 |
+| **Total** | | 75.5 | **10.6** (card 10.6) | **228** | 31 (card 30) |
+
+**🥛 Sweet lassi (estimate)**: Sweet lassi (estimate)
+
+| Component | USDA record | g | Protein g | kcal | Na mg |
+|---|---|---:|---:|---:|---:|
+| 1 cup plain whole-milk yogurt | SR 171284: Yogurt, plain, whole milk | 245 | 8.50 | 149.4 | 112.7 |
+| **Total** | | 245 | **8.5** (card 8.5) | **149** | 113 (card 115) |
+
+Estimate notes for review:
+- Tandoori chicken uses roasted thigh meat only (skin not counted); tikka uses roasted breast. Marinade yogurt is counted in full (some drips off in real cooking).
+- Keema: lamb keema is the standard; chicken keema is added as a second option. Salt added in cooking is not included, so estimated sodium is low.
+- Egg biryani uses cooked long-grain white rice because USDA has no basmati record. It is an egg dish: on Desi non-veg and Vegetarian, not Desi vegetarian (same as Vegetable omelet). Masala omelette, egg bhurji and egg curry are tagged the same way.
+- Lassi: sugar/water added to taste are not counted (sugar adds calories, not protein).
+- Besan chilla: water used to make the batter adds weight only.
+
+### Cooked / uncooked labels (dal, legumes, grains)
+
+Each underlying USDA record was checked in sqlite. Only names/serving text changed.
+
+| ID | Name now | Serving now | USDA record | USDA description | Label basis |
+|---|---|---|---|---|---|
+| black-beans | Black beans, cooked (boiled), no salt | ½ cup cooked (86 g) | SR 173735 | Beans, black, mature seeds, cooked, boiled, without salt | cooked |
+| lentils | Masoor dal (lentils), cooked (boiled), no salt | ½ cup cooked (99 g) | SR 172421 | Lentils, mature seeds, cooked, boiled, without salt | cooked |
+| chickpeas | Chickpeas (chana), cooked (boiled), no salt | ½ cup cooked (82 g) | SR 173757 | Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt | cooked |
+| kidney-beans | Rajma (kidney beans), cooked (boiled), no salt | ½ cup cooked (89 g) | SR 173740 | Beans, kidney, all types, mature seeds, cooked, boiled, without salt | cooked |
+| moong | Moong dal (whole mung beans), cooked (boiled), no salt | ½ cup cooked (101 g) | SR 174257 | Mung beans, mature seeds, cooked, boiled, without salt | cooked |
+| moong-sprouts | Moong sprouts, cooked (boiled), no salt | 1 cup cooked (124 g) | SR 169137 | Mung beans, mature seeds, sprouted, cooked, boiled, drained, without salt | cooked |
+| toor | Toor / arhar dal (pigeon peas), cooked (boiled), no salt | ½ cup cooked (84 g) | SR 172437 | Pigeon peas (red gram), mature seeds, cooked, boiled, without salt | cooked |
+| lobia | Lobia (black-eyed peas), cooked (boiled), no salt | ½ cup cooked (86 g) | SR 173759 | Cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt | cooked |
+| urad | Urad dal (mungo beans), cooked (boiled), no salt | ½ cup cooked (90 g) | SR 172427 | Mungo beans, mature seeds, cooked, boiled, without salt | cooked |
+| navy-beans | Navy beans, cooked (boiled), no salt | ½ cup cooked (91 g) | SR 173746 | Beans, navy, mature seeds, cooked, boiled, without salt | cooked |
+| pinto-beans | Pinto beans, cooked (boiled), no salt | ½ cup cooked (86 g) | SR 175200 | Beans, pinto, mature seeds, cooked, boiled, without salt | cooked |
+| great-northern | Great northern beans, cooked (boiled), no salt | ½ cup cooked (89 g) | SR 175191 | Beans, great northern, mature seeds, cooked, boiled, without salt | cooked |
+| white-beans | White beans, cooked (boiled), no salt | ½ cup cooked (90 g) | SR 175203 | Beans, white, mature seeds, cooked, boiled, without salt | cooked |
+| lima-beans | Lima beans, cooked (boiled), no salt | ½ cup cooked (94 g) | SR 174253 | Lima beans, large, mature seeds, cooked, boiled, without salt | cooked |
+| split-peas | Split peas (matar dal-style), cooked (boiled), no salt | ½ cup cooked (98 g) | SR 172429 | Peas, split, mature seeds, cooked, boiled, without salt | cooked |
+| green-soybeans | Green soybeans, cooked (boiled) | ½ cup cooked (90 g) | SR 169283 | Soybeans, green, cooked, boiled, drained, without salt | cooked |
+| green-peas | Green peas, cooked (boiled), no salt | ½ cup cooked (80 g) | SR 170420 | Peas, green, cooked, boiled, drained, without salt | cooked |
+| fava-beans | Fava beans (broad beans), cooked (boiled), no salt | ½ cup cooked (85 g) | SR 173753 | Broadbeans (fava beans), mature seeds, cooked, boiled, without salt | cooked |
+| moth-beans | Moth beans (matki), cooked (boiled), no salt | ½ cup cooked (88.5 g) | SR 172426 | Mothbeans, mature seeds, cooked, boiled, without salt | cooked |
+| adzuki-beans | Adzuki beans, cooked (boiled), no salt | ½ cup cooked (115 g) | SR 173728 | Beans, adzuki, mature seeds, cooked, boiled, without salt | cooked |
+| lupins | Lupini beans, cooked (boiled), no salt | ½ cup cooked (83 g) | SR 172424 | Lupins, mature seeds, cooked, boiled, without salt | cooked |
+| soybeans-boiled | Soybeans, mature, cooked (boiled), no salt | ½ cup cooked (86 g) | SR 174271 | Soybeans, mature cooked, boiled, without salt | cooked |
+| edamame | Edamame, cooked (prepared from frozen) | ½ cup cooked (78 g) | SR 168411 | Edamame, frozen, prepared | cooked |
+| natto | Natto (fermented soybeans, ready to eat) | ½ cup (88 g) | SR 172443 | Natto | fermented, ready to eat |
+| dal | Dal (cooked lentil dish, USDA recipe) | 1 cup prepared (240 g) | FNDDS 2707427 | Dal | prepared dish (cooked, as served) |
+| sambar | Sambar (cooked lentil-vegetable stew, USDA recipe) | 1 cup prepared (248 g) | FNDDS 2707430 | Sambar, vegetable stew | prepared dish (cooked, as served) |
+| lentil-curry | Lentil curry (cooked dal curry, USDA recipe) | 1 cup prepared (240 g) | FNDDS 2707431 | Lentil curry | prepared dish (cooked, as served) |
+| besan | Besan (chickpea flour), dry / uncooked | ¼ cup dry (23 g) | SR 174288 | Chickpea flour (besan) | dry / uncooked |
+| chana-dal-dry | Chana dal (split chickpeas), dry / uncooked (Bob's Red Mill) | ¼ cup dry / uncooked (51 g) | BRAND 2055007 | BOB'S RED MILL, CHANA DAL HERITAGE BEANS | dry / uncooked |
+| tvp-dry | Soya chunks / TVP (textured vegetable protein), dry / uncooked | ¼ cup dry (17 g) | FNDDS 2707451 | Textured vegetable protein, dry | dry / uncooked |
+| chickpeas-canned-rinsed | Chickpeas (chana), canned (cooked), drained and rinsed | ½ cup canned (76 g) | SR 173801 | Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water | canned (cooked beans) |
+| kidney-beans-canned-rinsed | Rajma (kidney beans), canned (cooked), drained and rinsed | ½ cup canned (79 g) | SR 175243 | Beans, kidney, red, mature seeds, canned, drained solids, rinsed in tap water | canned (cooked beans) |
+| roasted-chickpeas | Roasted chickpeas, barbecue (cooked, crunchy) (Three Farmers) | ⅓ cup (30 g) | BRAND 2428635 | BARBECUE ROASTED CHICKPEAS, BARBECUE | roasted (cooked) |
+| soybeans-roasted | Roasted soybeans (soy nuts), no salt | 1 oz (28 g) | SR 174300 | Soybeans, mature seeds, roasted, no salt added | roasted (cooked) |
+| quinoa | Quinoa, cooked | 1 cup cooked (185 g) | SR 168917 | Quinoa, cooked | cooked |
+| oats | Oatmeal, cooked in water, no salt | 1 cup cooked (234 g) | SR 173905 | Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt | cooked |
+| rice | White rice, cooked | 1 cup cooked (158 g) | SR 168878 | Rice, white, long-grain, regular, enriched, cooked | cooked |
+| brown-rice | Brown rice, cooked | 1 cup cooked (202 g) | SR 169704 | Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program) | cooked |
+
+New legume/grain entries added today also say cooked, dry/uncooked, or prepared in the name or serving (e.g. "Pasta, cooked", "Rolled oats, dry (uncooked)", "Chana saag ... 1 cup prepared"). Estimated dals/legume curries say "cooked" in the serving (e.g. "1 cup cooked chickpeas").
+
+### UI changes (no nutrient changes)
+
+- Brighter palette: violet, pink and orange background with sunny yellow highlights; orange-pink primary and + buttons; purple category/diet selection; gold protein badges. Text stays dark on white cards for contrast.
+- Plate congratulations card: appears when a meal reaches its protein share, when the daily goal is reached, or when "✓ Done with my plate" is tapped on the Plate tab. Message names the foods on the plate and the protein. Buttons: "See my plate", "Keep building", and ✕. Non-blocking (no overlay). Confetti burst unless the device asks for reduced motion; with reduced motion the card shows without animation.
+- Browsing: new "⭐ Popular picks" category with 16 everyday starter foods per diet; search also matches common names (dal, rajma, chana, dahi, keema, anda, tikka, tandoori). Serving text now wraps instead of being cut off with "…".
+- Estimate badge + "Estimated from USDA ingredients" line on estimated dishes (browse cards, top picks, Plate list).
+
+- [ ] 77 new USDA foods and servings accepted
+- [ ] 17 estimated dishes, components and servings accepted or corrected
+- [ ] Cooked/uncooked labels accepted
+- [ ] Diet placement of new foods accepted
+- [ ] UI copy for congratulations and estimate labels accepted
