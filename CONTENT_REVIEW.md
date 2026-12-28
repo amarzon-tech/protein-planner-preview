@@ -3413,19 +3413,19 @@ All were skipped earlier only because USDA lists no phosphorus. Each has a verif
 | veg-biryani | desi,veg,desinv | lunch,dinner | 🍚 Vegetable biryani (USDA recipe) | 1 cup (172 g) | 172 | 3.3 | 60 | 175 | 305 | FNDDS 2708985 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | grilled-cheese | us,veg | lunch | 🥪 Grilled cheese sandwich, cheddar, on wheat | 1 sandwich (116 g) | 116 | 16.7 | 295 | 150 | 620 | FNDDS 2705805 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | pb-sandwich | us,veg | lunch,snack | 🥪 Peanut butter sandwich, on white bread | 1 sandwich (92 g) | 92 | 12.8 | 175 | 250 | 405 | FNDDS 2707550 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| turkey-sandwich | us,veg | lunch | 🥪 Turkey sandwich on wheat | 1 regular sandwich (115 g) | 115 | 15.0 | 235 | 320 | 710 | FNDDS 2706983 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| tuna-sandwich | us,veg | lunch | 🥪 Tuna salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 18.9 | 195 | 300 | 765 | FNDDS 2707036 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| chicken-salad-sandwich | us,veg | lunch | 🥪 Chicken salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 23.5 | 255 | 360 | 845 | FNDDS 2706991 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| turkey-sandwich | us | lunch | 🥪 Turkey sandwich on wheat | 1 regular sandwich (115 g) | 115 | 15.0 | 235 | 320 | 710 | FNDDS 2706983 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| tuna-sandwich | us | lunch | 🥪 Tuna salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 18.9 | 195 | 300 | 765 | FNDDS 2707036 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chicken-salad-sandwich | us | lunch | 🥪 Chicken salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 23.5 | 255 | 360 | 845 | FNDDS 2706991 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | egg-salad-sandwich | us,veg | lunch | 🥪 Egg salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 19.2 | 270 | 240 | 720 | FNDDS 2707281 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | mac-cheese | us,veg | lunch,dinner | 🧀 Macaroni and cheese, box mix, prepared | 1 cup (189 g) | 189 | 12.6 | 440 | 150 | 870 | SR 169770 | STANDARD RECIPE / NOT MEASURED RESTAURANT; NEEDS VERIFICATION |
-| lasagna-meat | us,veg | dinner | 🍝 Lasagna with meat (USDA recipe) | 1 piece (206 g) | 206 | 15.3 | 235 | 425 | 805 | FNDDS 2708750 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| lasagna-meat | us | dinner | 🍝 Lasagna with meat (USDA recipe) | 1 piece (206 g) | 206 | 15.3 | 235 | 425 | 805 | FNDDS 2708750 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | quesadilla-cheese | us,veg | lunch,dinner | 🫓 Cheese quesadilla | 1 quesadilla (120 g) | 120 | 16.0 | 350 | 130 | 810 | FNDDS 2708591 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| chicken-nuggets | us,veg | lunch,dinner | 🍗 Chicken nuggets | 6 nuggets (96 g) | 96 | 15.3 | 260 | 240 | 570 | FNDDS 2706092 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| chicken-tenders | us,veg | lunch,dinner | 🍗 Chicken tenders, breaded | 3 tenders (150 g) | 150 | 26.8 | 385 | 520 | 1050 | FNDDS 2706103 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| beef-stew | us,veg | dinner | 🍲 Beef stew (USDA recipe) | 1 cup (255 g) | 255 | 22.3 | 215 | 650 | 785 | FNDDS 2706592 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| chili-beans | us,veg | lunch,dinner | 🌶️ Chili with beans, canned | 1 cup (256 g) | 256 | 15.7 | 395 | 935 | 1075 | SR 175207 | STANDARD RECIPE / NOT MEASURED RESTAURANT; NEEDS VERIFICATION |
-| taco-chicken | us,veg | lunch,dinner | 🌮 Chicken taco with cheese, corn tortilla | 1 small/regular taco (105 g) | 105 | 17.0 | 250 | 220 | 395 | FNDDS 2708519 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
-| burrito-beef-cheese | us,veg | lunch,dinner | 🌯 Beef and cheese burrito | 1 small/regular burrito (190 g) | 190 | 25.2 | 375 | 315 | 865 | FNDDS 2708535 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chicken-nuggets | us | lunch,dinner | 🍗 Chicken nuggets | 6 nuggets (96 g) | 96 | 15.3 | 260 | 240 | 570 | FNDDS 2706092 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chicken-tenders | us | lunch,dinner | 🍗 Chicken tenders, breaded | 3 tenders (150 g) | 150 | 26.8 | 385 | 520 | 1050 | FNDDS 2706103 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| beef-stew | us | dinner | 🍲 Beef stew (USDA recipe) | 1 cup (255 g) | 255 | 22.3 | 215 | 650 | 785 | FNDDS 2706592 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| chili-beans | us | lunch,dinner | 🌶️ Chili with beans, canned | 1 cup (256 g) | 256 | 15.7 | 395 | 935 | 1075 | SR 175207 | STANDARD RECIPE / NOT MEASURED RESTAURANT; NEEDS VERIFICATION |
+| taco-chicken | us | lunch,dinner | 🌮 Chicken taco with cheese, corn tortilla | 1 small/regular taco (105 g) | 105 | 17.0 | 250 | 220 | 395 | FNDDS 2708519 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
+| burrito-beef-cheese | us | lunch,dinner | 🌯 Beef and cheese burrito | 1 small/regular burrito (190 g) | 190 | 25.2 | 375 | 315 | 865 | FNDDS 2708535 | STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | tandoori-chicken | desinv | lunch,dinner | 🍗 Tandoori chicken (estimate) | 1 thigh, meat only (116 g cooked) + yogurt marinade & 1 tsp oil | 157.85 | 30.3 | 310 | 425 | 180 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | chicken-tikka | desinv | lunch,dinner | 🍢 Chicken tikka (estimate) | 1 cup boneless chunks (140 g cooked breast) + yogurt marinade & 1 tsp oil | 181.85 | 45.1 | 360 | 470 | 160 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
 | lamb-keema | desinv | lunch,dinner | 🍛 Lamb keema (spiced minced lamb, estimate) | 1 serving: 3 oz (85 g) cooked ground lamb + onion, tomato & 1 tsp oil (≈174 g) | 176.4 | 22.3 | 205 | 500 | 75 | ESTIMATE (USDA components) | CHOSEN SERVING; STANDARD RECIPE / NOT MEASURED RESTAURANT; See nv; NEEDS VERIFICATION |
@@ -3600,19 +3600,19 @@ Calories below are per serving, for review only. The app does not track calories
 | veg-biryani | 🍚 Vegetable biryani (USDA recipe) | FNDDS 2708985 | Biryani with vegetables | 1 cup (172 g) | 172 | 3.3 | 305 | 187 | desi,veg,desinv |
 | grilled-cheese | 🥪 Grilled cheese sandwich, cheddar, on wheat | FNDDS 2705805 | Grilled cheese sandwich, cheddar cheese, on wheat bread | 1 sandwich (116 g) | 116 | 16.7 | 620 | 425 | us,veg |
 | pb-sandwich | 🥪 Peanut butter sandwich, on white bread | FNDDS 2707550 | Peanut butter sandwich, with regular peanut butter, on white bread | 1 sandwich (92 g) | 92 | 12.8 | 405 | 351 | us,veg |
-| turkey-sandwich | 🥪 Turkey sandwich on wheat | FNDDS 2706983 | Turkey sandwich on wheat | 1 regular sandwich (115 g) | 115 | 15.0 | 710 | 215 | us,veg |
-| tuna-sandwich | 🥪 Tuna salad sandwich on wheat | FNDDS 2707036 | Tuna salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 18.9 | 765 | 391 | us,veg |
-| chicken-salad-sandwich | 🥪 Chicken salad sandwich on wheat | FNDDS 2706991 | Chicken salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 23.5 | 845 | 441 | us,veg |
+| turkey-sandwich | 🥪 Turkey sandwich on wheat | FNDDS 2706983 | Turkey sandwich on wheat | 1 regular sandwich (115 g) | 115 | 15.0 | 710 | 215 | us |
+| tuna-sandwich | 🥪 Tuna salad sandwich on wheat | FNDDS 2707036 | Tuna salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 18.9 | 765 | 391 | us |
+| chicken-salad-sandwich | 🥪 Chicken salad sandwich on wheat | FNDDS 2706991 | Chicken salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 23.5 | 845 | 441 | us |
 | egg-salad-sandwich | 🥪 Egg salad sandwich on wheat | FNDDS 2707281 | Egg salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 19.2 | 720 | 466 | us,veg |
 | mac-cheese | 🧀 Macaroni and cheese, box mix, prepared | SR 169770 | Macaroni and cheese, box mix with cheese sauce, prepared | 1 cup (189 g) | 189 | 12.6 | 870 | 310 | us,veg |
-| lasagna-meat | 🍝 Lasagna with meat (USDA recipe) | FNDDS 2708750 | Lasagna with meat | 1 piece (206 g) | 206 | 15.3 | 805 | 286 | us,veg |
+| lasagna-meat | 🍝 Lasagna with meat (USDA recipe) | FNDDS 2708750 | Lasagna with meat | 1 piece (206 g) | 206 | 15.3 | 805 | 286 | us |
 | quesadilla-cheese | 🫓 Cheese quesadilla | FNDDS 2708591 | Quesadilla, cheese only | 1 quesadilla (120 g) | 120 | 16.0 | 810 | 379 | us,veg |
-| chicken-nuggets | 🍗 Chicken nuggets | FNDDS 2706092 | Chicken nuggets, NFS | 6 nuggets (96 g) | 96 | 15.3 | 570 | 295 | us,veg |
-| chicken-tenders | 🍗 Chicken tenders, breaded | FNDDS 2706103 | Chicken tenders or strips, breaded, from other sources | 3 tenders (150 g) | 150 | 26.8 | 1050 | 393 | us,veg |
-| beef-stew | 🍲 Beef stew (USDA recipe) | FNDDS 2706592 | Stew, beef | 1 cup (255 g) | 255 | 22.3 | 785 | 273 | us,veg |
-| chili-beans | 🌶️ Chili with beans, canned | SR 175207 | Chili with beans, canned | 1 cup (256 g) | 256 | 15.7 | 1075 | 264 | us,veg |
-| taco-chicken | 🌮 Chicken taco with cheese, corn tortilla | FNDDS 2708519 | Taco, corn tortilla, chicken, cheese | 1 small/regular taco (105 g) | 105 | 17.0 | 395 | 222 | us,veg |
-| burrito-beef-cheese | 🌯 Beef and cheese burrito | FNDDS 2708535 | Burrito, beef, cheese | 1 small/regular burrito (190 g) | 190 | 25.2 | 865 | 507 | us,veg |
+| chicken-nuggets | 🍗 Chicken nuggets | FNDDS 2706092 | Chicken nuggets, NFS | 6 nuggets (96 g) | 96 | 15.3 | 570 | 295 | us |
+| chicken-tenders | 🍗 Chicken tenders, breaded | FNDDS 2706103 | Chicken tenders or strips, breaded, from other sources | 3 tenders (150 g) | 150 | 26.8 | 1050 | 393 | us |
+| beef-stew | 🍲 Beef stew (USDA recipe) | FNDDS 2706592 | Stew, beef | 1 cup (255 g) | 255 | 22.3 | 785 | 273 | us |
+| chili-beans | 🌶️ Chili with beans, canned | SR 175207 | Chili with beans, canned | 1 cup (256 g) | 256 | 15.7 | 1075 | 264 | us |
+| taco-chicken | 🌮 Chicken taco with cheese, corn tortilla | FNDDS 2708519 | Taco, corn tortilla, chicken, cheese | 1 small/regular taco (105 g) | 105 | 17.0 | 395 | 222 | us |
+| burrito-beef-cheese | 🌯 Beef and cheese burrito | FNDDS 2708535 | Burrito, beef, cheese | 1 small/regular burrito (190 g) | 190 | 25.2 | 865 | 507 | us |
 
 Editorial notes for review:
 - Bacon (3 slices), Italian sausage, American cheese, bagel, sandwiches, nuggets/tenders, chili, lasagna, mac & cheese and burritos are high in sodium; they are shown with their USDA sodium on CKD/dialysis profiles, as for existing foods.
@@ -3916,3 +3916,410 @@ New legume/grain entries added today also say cooked, dry/uncooked, or prepared 
 - [ ] Cooked/uncooked labels accepted
 - [ ] Diet placement of new foods accepted
 - [ ] UI copy for congratulations and estimate labels accepted
+
+## Dec 28 2026 update: Vegetarian audit, USDA calories, calorie allowance (DRAFT — NEEDS DR D SIGN-OFF)
+
+### Vegetarian & Desi vegetarian audit
+
+Every food tagged `veg` (Vegetarian: eggs and dairy allowed, no meat/poultry/fish/seafood) and `desi` (Desi vegetarian: lacto-vegetarian, no meat/poultry/fish/seafood **and no eggs**) was checked by name, category and USDA description.
+
+**Removed from the Vegetarian (`veg`) list (10 items).** They stay on Everyday US. None of them was on the Desi vegetarian list.
+
+| ID | Food | Why removed | Sets now |
+|---|---|---|---|
+| turkey-sandwich | Turkey sandwich on wheat | Contains turkey (poultry) | us |
+| tuna-sandwich | Tuna salad sandwich on wheat | Contains tuna (fish) | us |
+| chicken-salad-sandwich | Chicken salad sandwich on wheat | Contains chicken (poultry) | us |
+| lasagna-meat | Lasagna with meat (USDA recipe) | Contains meat | us |
+| chicken-nuggets | Chicken nuggets | Contains chicken (poultry) | us |
+| chicken-tenders | Chicken tenders, breaded | Contains chicken (poultry) | us |
+| beef-stew | Beef stew (USDA recipe) | Contains beef | us |
+| chili-beans | Chili with beans, canned | Canned chili with beans is a meat chili (the label lists cholesterol) | us |
+| taco-chicken | Chicken taco with cheese, corn tortilla | Contains chicken (poultry) | us |
+| burrito-beef-cheese | Beef and cheese burrito | Contains beef | us |
+
+**Result after the fix:** Vegetarian = 226 foods, Desi vegetarian = 145 foods. No meat, poultry, fish or seafood items remain in `veg` or `desi`, and no egg items are in `desi` (checked by script).
+- Egg dishes (eggs, omelets, egg salad, egg biryani, masala omelette, egg bhurji, egg curry, egg noodles, pancakes, French toast, waffles) stay on Vegetarian, which allows eggs; none of them is on Desi vegetarian.
+- The build script (`tools/build_content.py`) now excludes these 10 items from `veg`, so a rebuild keeps the fix.
+
+### USDA calories per serving
+
+- Calories were added to the food database on Dec 28 2026 for the Day Plan & Results screen. **No calorie number is typed by hand:** for each USDA food, kcal per serving = USDA energy (kcal per 100 g) × serving grams ÷ 100, rounded to the nearest kcal, from the same USDA record already used for that food's protein.
+- Estimated dishes keep the kcal already computed from their USDA ingredients (shown with ≈).
+- **No USDA calorie record (3 foods):** Kellogg's Nutri-Grain granola bar, cherry (`bar-nutrigrain-cherry`, BRAND 345442); Kellogg's Special K granola bar, chocolate peanut butter (`bar-specialk-granola-pb`, BRAND 345580); Kellogg's Special K granola bar, almond honey oat (`bar-specialk-almond-honey`, BRAND 348054). Their calories are left blank, never estimated. When one is on the plate, the calorie total leaves it out and the screen names it.
+- Coverage: 347 of 350 foods have calories.
+
+| ID | Food | Serving | g | USDA kcal / 100 g | kcal / serving | Source |
+|---|---|---|---:|---:|---:|---|
+| chicken-breast | 🍗 Chicken breast, roasted | 3 oz cooked (≈½ breast) | 85 | 165 | 140 | SR 171477 |
+| chicken-thigh | 🍗 Chicken thigh, roasted, meat only | 3 oz cooked | 85 | 179 | 152 | SR 172388 |
+| turkey-breast | 🦃 Turkey breast, roasted | 3 oz cooked | 85 | 147 | 125 | SR 171496 |
+| ground-beef-90 | 🥩 Ground beef 90% lean, broiled | 3 oz cooked patty | 85 | 217 | 184 | SR 174031 |
+| sirloin | 🥩 Top sirloin steak, broiled, lean | 3 oz cooked | 85 | 188 | 160 | SR 168635 |
+| pork-loin | 🐷 Pork loin chop, lean, broiled | 3 oz cooked | 85 | 180 | 153 | SR 168240 |
+| pork-tenderloin | 🐷 Pork tenderloin, roasted, lean | 3 oz cooked | 85 | 143 | 122 | SR 168250 |
+| ham-deli | 🥓 Deli ham, sliced (96% fat free) | 2 oz (56 g) | 56 | 107 | 60 | SR 173863 |
+| salmon | 🐟 Atlantic salmon, farmed, cooked | 3 oz cooked | 85 | 206 | 175 | SR 175168 |
+| cod | 🐟 Atlantic cod, cooked | 3 oz cooked | 85 | 105 | 89 | SR 171956 |
+| tuna-canned | 🐟 Canned light tuna in water, drained | 3 oz drained | 85 | 86 | 73 | SR 173709 |
+| shrimp | 🦐 Shrimp, cooked | 3 oz cooked | 85 | 99 | 84 | SR 175180 |
+| tilapia | 🐟 Tilapia, cooked, dry heat | 1 fillet (87 g) | 87 | 128 | 111 | SR 175177 |
+| catfish | 🐟 Catfish, farmed, cooked, dry heat | 3 oz cooked | 85 | 144 | 122 | SR 175166 |
+| trout | 🐟 Rainbow trout, farmed, cooked, dry heat | 3 oz cooked | 85 | 168 | 143 | SR 173718 |
+| tuna-fresh | 🐟 Yellowfin tuna, fresh, cooked, dry heat | 3 oz cooked | 85 | 130 | 110 | SR 172006 |
+| sardines-oil | 🐟 Sardines, Atlantic, canned in oil, drained | 1 can drained (~3.2 oz / 92 g) | 92 | 208 | 191 | SR 175139 |
+| pollock | 🐟 Alaska pollock, cooked | 3 oz cooked | 85 | 86.6164 | 74 | SR 173726 |
+| halibut | 🐟 Halibut, Atlantic & Pacific, cooked, dry heat | 3 oz cooked | 85 | 111 | 94 | SR 174201 |
+| mahi | 🐟 Mahi-mahi, cooked, dry heat | 3 oz cooked | 85 | 109 | 93 | SR 171992 |
+| egg | 🥚 Hard-boiled egg | 1 large | 50 | 155 | 78 | SR 173424 |
+| egg-white | 🥚 Egg white, raw | 3 large whites (≈99 g) | 99 | 52 | 51 | SR 172183 |
+| greek-yogurt | 🥛 Greek yogurt, plain, nonfat | 1 container (170 g) | 170 | 59 | 100 | SR 170894 |
+| greek-yogurt-lowfat | 🥛 Greek yogurt, plain, lowfat | 1 container (200 g) | 200 | 73 | 146 | SR 170903 |
+| greek-yogurt-whole | 🥛 Greek yogurt, plain, whole milk | ¾ cup (170 g) | 170 | 97 | 165 | SR 171304 |
+| yogurt-lf | 🥛 Yogurt (dahi-style), plain, low fat | 1 cup (245 g) | 245 | 63 | 154 | SR 170886 |
+| yogurt-whole | 🥛 Yogurt (dahi), plain, whole milk | 1 cup (245 g) | 245 | 61 | 149 | SR 171284 |
+| cottage | 🧀 Cottage cheese, 2% milkfat | ½ cup (113 g) | 113 | 81 | 92 | SR 172182 |
+| cottage-1pct | 🧀 Cottage cheese, 1% milkfat | ½ cup (113 g) | 113 | 72 | 81 | SR 173417 |
+| cheddar | 🧀 Cheddar cheese | 1 oz (28 g) | 28 | 410 | 115 | SR 170899 |
+| mozzarella | 🧀 Mozzarella, part-skim | 1 oz (28 g) | 28 | 254 | 71 | SR 170847 |
+| milk-2pct | 🥛 Milk, 2% reduced fat | 1 cup (244 g) | 244 | 50 | 122 | SR 171267 |
+| buttermilk | 🥛 Buttermilk (chaas-style), cultured, reduced fat | 1 cup (245 g) | 245 | 56 | 137 | SR 167697 |
+| paneer | 🧀 Paneer | 3 oz (85 g) | 85 | 299 | 254 | FNDDS 2705740 |
+| tofu-firm | 🧈 Firm tofu (calcium-set) | ¼ cup (63 g) | 63 | 144 | 91 | SR 172475 |
+| tempeh | 🫘 Tempeh | 3 oz (85 g) | 85 | 192 | 163 | SR 174272 |
+| edamame | 🫛 Edamame, cooked (prepared from frozen) | ½ cup cooked (78 g) | 78 | 121 | 94 | SR 168411 |
+| black-beans | 🫘 Black beans, cooked (boiled), no salt | ½ cup cooked (86 g) | 86 | 132 | 114 | SR 173735 |
+| lentils | 🥣 Masoor dal (lentils), cooked (boiled), no salt | ½ cup cooked (99 g) | 99 | 116 | 115 | SR 172421 |
+| chickpeas | 🫘 Chickpeas (chana), cooked (boiled), no salt | ½ cup cooked (82 g) | 82 | 164 | 134 | SR 173757 |
+| kidney-beans | 🫘 Rajma (kidney beans), cooked (boiled), no salt | ½ cup cooked (89 g) | 89 | 127 | 113 | SR 173740 |
+| moong | 🫘 Moong dal (whole mung beans), cooked (boiled), no salt | ½ cup cooked (101 g) | 101 | 105 | 106 | SR 174257 |
+| moong-sprouts | 🌱 Moong sprouts, cooked (boiled), no salt | 1 cup cooked (124 g) | 124 | 21 | 26 | SR 169137 |
+| toor | 🥣 Toor / arhar dal (pigeon peas), cooked (boiled), no salt | ½ cup cooked (84 g) | 84 | 121 | 102 | SR 172437 |
+| lobia | 🫘 Lobia (black-eyed peas), cooked (boiled), no salt | ½ cup cooked (86 g) | 86 | 116 | 100 | SR 173759 |
+| urad | 🥣 Urad dal (mungo beans), cooked (boiled), no salt | ½ cup cooked (90 g) | 90 | 105 | 94 | SR 172427 |
+| peanut-butter | 🥜 Peanut butter, smooth, no salt | 2 tbsp (32 g) | 32 | 598 | 191 | SR 172470 |
+| peanuts | 🥜 Peanuts, dry-roasted, no salt | 1 oz (28 g) | 28 | 587 | 164 | SR 173806 |
+| almonds | 🌰 Almonds | 1 oz (28 g) | 28 | 579 | 162 | SR 170567 |
+| quinoa | 🍚 Quinoa, cooked | 1 cup cooked (185 g) | 185 | 120 | 222 | SR 168917 |
+| soymilk | 🥛 Soymilk, original, unfortified | 1 cup (243 g) | 243 | 54 | 131 | SR 172446 |
+| soy-isolate | 🥤 Soy protein isolate (dry) | 1 oz (28 g) | 28 | 335 | 94 | SR 174276 |
+| oats | 🥣 Oatmeal, cooked in water, no salt | 1 cup cooked (234 g) | 234 | 71 | 166 | SR 173905 |
+| ww-bread | 🍞 Whole-wheat bread | 1 slice (28 g) | 28 | 252 | 71 | SR 172688 |
+| rice | 🍚 White rice, cooked | 1 cup cooked (158 g) | 158 | 130 | 205 | SR 168878 |
+| potato | 🥔 Potato, boiled in skin, flesh only | 1 medium (167 g) | 167 | 87 | 145 | SR 170438 |
+| broccoli | 🥦 Broccoli, boiled, no salt | ½ cup (78 g) | 78 | 35 | 27 | SR 169967 |
+| spinach | 🥬 Spinach, boiled, no salt | ½ cup (90 g) | 90 | 23 | 21 | SR 168463 |
+| avocado | 🥑 Avocado | ½ fruit (68 g) | 68 | 160 | 109 | SR 171705 |
+| banana | 🍌 Banana | 1 medium (118 g) | 118 | 89 | 105 | SR 173944 |
+| apple | 🍎 Apple, with skin | 1 medium (182 g) | 182 | 52 | 95 | SR 171688 |
+| idli | 🍚 Idli (USDA recipe) | 2 idli (76 g) | 76 | 128 | 97 | FNDDS 2708346 |
+| dosa-plain | 🥞 Plain dosa (USDA recipe) | 1 medium (80 g) | 80 | 210 | 168 | FNDDS 2708347 |
+| mcdonalds-burger | 🍔 Hamburger (McDonald's style, USDA) | 1 hamburger (100 g) | 100 | 263 | 263 | FNDDS 2706924 |
+| cheeseburger-ff | 🍔 Cheeseburger, fast food, small patty | 1 cheeseburger (115 g) | 115 | 299 | 344 | FNDDS 2706889 |
+| grilled-chicken-sandwich | 🥪 Grilled chicken sandwich, fast food | 1 regular sandwich (140 g) | 140 | 226 | 316 | FNDDS 2707005 |
+| fried-fish-sandwich | 🐟 Fried fish sandwich, fast food | 1 regular sandwich (130 g) | 130 | 235 | 306 | FNDDS 2707020 |
+| egg-meat-cheese-sandwich | 🥪 Egg sandwich with meat and cheese | 1 regular (180 g) | 180 | 278 | 500 | FNDDS 2707310 |
+| cheese-pizza | 🍕 Cheese pizza, restaurant, thin crust | 1 medium-pizza slice (63 g) | 63 | 266 | 168 | FNDDS 2708615 |
+| burrito-beans-cheese | 🌯 Burrito with beans and cheese (and beef) | 1 small/regular (220 g) | 220 | 219 | 482 | FNDDS 2708537 |
+| taco-beef-cheese | 🌮 Hard taco, beef and cheese | 1 taco (105 g) | 105 | 249 | 261 | FNDDS 2708515 |
+| pad-thai-chicken | 🍜 Pad Thai with chicken (USDA recipe) | 1 cup (200 g) | 200 | 154 | 308 | FNDDS 2708806 |
+| beef-veg-stirfry | 🥡 Beef and vegetables, soy-based sauce | 1 cup (217 g) | 217 | 144 | 312 | FNDDS 2706737 |
+| california-roll | 🍣 California sushi roll | 6 pieces (180 g) | 180 | 94 | 169 | FNDDS 2708961 |
+| protein-shake-rtd | 🥤 High-protein shake, ready-to-drink (NFS) | 1 cup / ~8 fl oz (256 g) | 256 | 61 | 156 | FNDDS 2710726 |
+| shake-premier-chocolate | 🥤 Premier Protein shake, chocolate | 1 shake (330 ml ≈ 330 g) | 330 | 48 | 158 | BRAND 2666265 |
+| shake-premier-vanilla | 🥤 Premier Protein shake, vanilla | 1 shake (330 ml ≈ 330 g) | 330 | 48 | 158 | BRAND 2622649 |
+| shake-orgain-chocolate | 🥤 Orgain grass-fed protein shake, chocolate fudge (16 g) | 1 carton (330 ml ≈ 330 g) | 330 | 76 | 251 | BRAND 2665167 |
+| shake-orgain-plant-vanilla | 🥤 Orgain plant protein shake, vanilla bean (16 g) | 1 carton (330 ml ≈ 330 g) | 330 | 70 | 231 | BRAND 2640564 |
+| shake-on-vanilla | 🥤 Optimum Nutrition Gold Standard shake, vanilla (24 g) | 1 carton (325 ml ≈ 325 g) | 325 | 40 | 130 | BRAND 2627740 |
+| shake-ensure-max-chocolate | 🥤 Ensure Max Protein shake, milk chocolate (30 g) | 1 carton (330 ml ≈ 330 g) | 330 | 45 | 148 | BRAND 2381365 |
+| bar-clif-builders-mint | 🍫 Clif Builder's Max protein bar, mint chocolate chip | 1 bar (97 g) | 97 | 392 | 380 | BRAND 498022 |
+| bar-kirkland-pb-choc | 🍫 Kirkland Signature protein bar, chocolate peanut butter chunk | 1 bar (60 g) | 60 | 317 | 190 | BRAND 2160566 |
+| bar-one-cookie-dough | 🍫 ONE protein bar, chocolate chip cookie dough | 1 bar (60 g) | 60 | 383 | 230 | BRAND 2666696 |
+| bar-zoneperfect-cinnamon | 🍫 ZonePerfect bar, cinnamon roll | 1 bar (50 g) | 50 | 440 | 220 | BRAND 1837730 |
+| bar-kind-protein-cinnamon | 🍫 KIND Protein bar, white chocolate cinnamon almond | 1 bar (50 g) | 50 | 500 | 250 | BRAND 1949774 |
+| bar-luna-nutz-choc | 🍫 Luna whole nutrition bar, Nutz Over Chocolate | 1 bar (48 g) | 48 | 438 | 210 | BRAND 2660113 |
+| bar-premier-yogurt-pb | 🍫 Premier Protein bar, yogurt peanut crunch | 1 bar (72 g) | 72 | 403 | 290 | BRAND 2297389 |
+| bar-nutrigrain-cherry | 🍪 Kellogg's Nutri-Grain granola bar, cherry | 1 bar (34 g) | 34 | not listed | not listed | BRAND 345442 |
+| bar-specialk-granola-pb | 🍪 Kellogg's Special K granola bar, chocolate peanut butter | 1 bar (27 g) | 27 | not listed | not listed | BRAND 345580 |
+| bar-specialk-almond-honey | 🍪 Kellogg's Special K granola bar, almond honey oat | 1 bar (27 g) | 27 | not listed | not listed | BRAND 348054 |
+| bar-rxbar-choc-sea-salt | 🍫 RXBAR protein bar, chocolate sea salt | 1 bar (52 g) | 52 | 404 | 210 | BRAND 641088 |
+| bar-rxbar-peanut-butter | 🍫 RXBAR protein bar, peanut butter | 1 bar (52 g) | 52 | 404 | 210 | BRAND 537419 |
+| bar-rxbar-blueberry | 🍫 RXBAR protein bar, blueberry | 1 bar (52 g) | 52 | 404 | 210 | BRAND 641086 |
+| bar-perfect-pb | 🍫 Perfect Bar, peanut butter | 1 bar (71 g) | 71 | 479 | 340 | BRAND 2664698 |
+| bar-perfect-choc-pb | 🍫 Perfect Bar, dark chocolate chip peanut butter with sea salt | 1 bar (65 g) | 65 | 508 | 330 | BRAND 2664730 |
+| bar-kind-protein-plus-awm | 🍫 KIND Protein Plus bar, almond walnut macadamia | 1 bar (40 g) | 40 | 500 | 200 | BRAND 1291127 |
+| bar-kind-crunchy-pb | 🍫 KIND protein bar, crunchy peanut butter | 1 bar (50 g) | 50 | 500 | 250 | BRAND 2585614 |
+| mushrooms-white | 🍄 White mushrooms, boiled, no salt | ½ cup pieces (78 g) | 78 | 28 | 22 | SR 169252 |
+| mushrooms-portabella | 🍄 Portabella mushrooms, grilled | 1 cup sliced (121 g) | 121 | 29 | 35 | SR 169243 |
+| mushrooms-shiitake | 🍄 Shiitake mushrooms, cooked, no salt | 4 mushrooms (72 g) | 72 | 56 | 40 | SR 168437 |
+| mushrooms-oyster | 🍄 Oyster mushrooms, raw | 1 cup sliced (86 g) | 86 | 33 | 28 | SR 168580 |
+| mushrooms-crimini | 🍄 Crimini (brown) mushrooms, raw | 1 cup whole (87 g) | 87 | 22 | 19 | SR 168434 |
+| chicken-drumstick | 🍗 Chicken drumstick, roasted, meat only | 1 drumstick (~3.4 oz / 96 g) | 96 | 155 | 149 | SR 172376 |
+| chicken-wing | 🍗 Chicken wing, roasted, meat only | 4 wings meat only (≈84 g) | 84 | 203 | 171 | SR 172392 |
+| chicken-dark | 🍗 Chicken dark meat, roasted, meat only | 3 oz cooked | 85 | 205 | 174 | SR 171069 |
+| chicken-rotisserie-breast | 🍗 Rotisserie chicken breast, BBQ, meat only | 3 oz cooked | 85 | 144 | 122 | SR 171445 |
+| ground-turkey | 🦃 Ground turkey, cooked | 3 oz cooked | 85 | 203 | 173 | SR 171506 |
+| turkey-deli | 🦃 Turkey breast, deli sliced | 2 oz (≈2 slices / 56 g) | 56 | 106 | 59 | SR 172941 |
+| duck-roast | 🦆 Duck, roasted, meat only | 3 oz cooked | 85 | 201 | 171 | SR 172411 |
+| ground-beef-93 | 🥩 Ground beef 93% lean, broiled | 3 oz cooked patty | 85 | 193 | 164 | SR 174752 |
+| ground-beef-95 | 🥩 Ground beef 95% lean, broiled | 3 oz cooked patty | 85 | 174 | 148 | SR 171791 |
+| beef-tenderloin | 🥩 Beef tenderloin steak, broiled, lean | 3 oz cooked | 85 | 198 | 168 | SR 170641 |
+| pot-roast | 🥩 Beef pot roast (arm), braised, lean | 3 oz cooked | 85 | 212 | 180 | SR 170615 |
+| lamb-leg | 🐑 Lamb leg, roasted, lean | 3 oz cooked | 85 | 191 | 162 | SR 174314 |
+| ground-pork | 🐷 Ground pork, cooked | 3 oz cooked | 85 | 297 | 252 | SR 167903 |
+| ham-roast | 🥓 Ham, boneless, extra lean, roasted | 3 oz cooked | 85 | 145 | 123 | SR 167871 |
+| egg-scrambled | 🍳 Scrambled egg | 1 large | 61 | 149 | 91 | SR 172187 |
+| egg-fried | 🍳 Fried egg | 1 large | 46 | 196 | 90 | SR 173423 |
+| egg-omelet | 🍳 Omelet (1 large egg) | 1 large | 61 | 154 | 94 | SR 172185 |
+| egg-substitute | 🥚 Egg substitute, liquid, fat free | ¼ cup (60 g) | 60 | 48 | 29 | SR 173462 |
+| cottage-nonfat | 🧀 Cottage cheese, nonfat (dry curd) | ½ cup (113 g) | 113 | 72 | 81 | SR 172181 |
+| cottage-creamed | 🧀 Cottage cheese, creamed | ½ cup (113 g) | 113 | 98 | 111 | SR 172179 |
+| ricotta-skim | 🧀 Ricotta cheese, part-skim | ½ cup (124 g) | 124 | 138 | 171 | SR 171248 |
+| ricotta-whole | 🧀 Ricotta cheese, whole milk | ½ cup (124 g) | 124 | 150 | 186 | SR 170851 |
+| swiss | 🧀 Swiss cheese | 1 oz (28 g) | 28 | 393 | 110 | SR 171251 |
+| feta | 🧀 Feta cheese | 1 oz (28 g) | 28 | 265 | 74 | SR 173420 |
+| parmesan | 🧀 Parmesan cheese, grated | 2 tbsp (10 g) | 10 | 420 | 42 | SR 171247 |
+| provolone | 🧀 Provolone cheese | 1 oz (28 g) | 28 | 351 | 98 | SR 170850 |
+| goat-cheese | 🧀 Goat cheese, soft | 1 oz (28 g) | 28 | 364 | 102 | SR 173433 |
+| mozzarella-whole | 🧀 Mozzarella, whole milk | 1 oz (28 g) | 28 | 299 | 84 | SR 170845 |
+| milk-skim | 🥛 Milk, nonfat (skim) | 1 cup (245 g) | 245 | 34 | 83 | SR 171269 |
+| milk-whole | 🥛 Milk, whole (3.25%) | 1 cup (244 g) | 244 | 61 | 149 | SR 171265 |
+| yogurt-skim | 🥛 Yogurt, plain, skim milk | 1 cup (245 g) | 245 | 56 | 137 | SR 170887 |
+| tuna-oil | 🐟 Canned light tuna in oil, drained | 3 oz drained | 85 | 198 | 168 | SR 173708 |
+| mackerel | 🐟 Atlantic mackerel, cooked | 3 oz cooked | 85 | 262 | 223 | SR 175120 |
+| anchovies | 🐟 Anchovies, canned in oil, drained | 1 can drained (45 g) | 45 | 210 | 94 | SR 174183 |
+| striped-bass | 🐟 Striped bass, cooked | 3 oz cooked | 85 | 124 | 105 | SR 174228 |
+| snapper | 🐟 Snapper, cooked | 3 oz cooked | 85 | 128 | 109 | SR 173699 |
+| swordfish | 🐟 Swordfish, cooked | 3 oz cooked | 85 | 172 | 146 | SR 173704 |
+| haddock | 🐟 Haddock, cooked | 3 oz cooked | 85 | 90 | 76 | SR 174198 |
+| grouper | 🐟 Grouper, cooked | 3 oz cooked | 85 | 118 | 100 | SR 171963 |
+| perch | 🐟 Perch, cooked | 3 oz cooked | 85 | 117 | 99 | SR 173679 |
+| flounder | 🐟 Flounder / sole, cooked | 3 oz cooked | 85 | 86 | 73 | SR 174197 |
+| crab | 🦀 Blue crab, cooked | 3 oz cooked | 85 | 83 | 71 | SR 174205 |
+| lobster | 🦞 Lobster, cooked | 3 oz cooked | 85 | 89 | 76 | SR 174209 |
+| scallops | 🐚 Scallops, steamed | 3 oz cooked | 85 | 111 | 94 | SR 167742 |
+| clams | 🐚 Clams, cooked, moist heat | 3 oz cooked | 85 | 148 | 126 | SR 171975 |
+| tofu-soft | 🧈 Soft tofu (nigari) | ½ cup cubes (124 g) | 124 | 61 | 76 | SR 172449 |
+| tofu-extra-firm | 🧈 Extra-firm tofu (nigari) | ≈⅕ block (91 g) | 91 | 83 | 76 | SR 174290 |
+| natto | 🫘 Natto (fermented soybeans, ready to eat) | ½ cup (88 g) | 88 | 211 | 186 | SR 172443 |
+| navy-beans | 🫘 Navy beans, cooked (boiled), no salt | ½ cup cooked (91 g) | 91 | 140 | 127 | SR 173746 |
+| pinto-beans | 🫘 Pinto beans, cooked (boiled), no salt | ½ cup cooked (86 g) | 86 | 143 | 123 | SR 175200 |
+| great-northern | 🫘 Great northern beans, cooked (boiled), no salt | ½ cup cooked (89 g) | 89 | 118 | 105 | SR 175191 |
+| white-beans | 🫘 White beans, cooked (boiled), no salt | ½ cup cooked (90 g) | 90 | 139 | 125 | SR 175203 |
+| lima-beans | 🫘 Lima beans, cooked (boiled), no salt | ½ cup cooked (94 g) | 94 | 115 | 108 | SR 174253 |
+| split-peas | 🥣 Split peas (matar dal-style), cooked (boiled), no salt | ½ cup cooked (98 g) | 98 | 118 | 116 | SR 172429 |
+| green-soybeans | 🫛 Green soybeans, cooked (boiled) | ½ cup cooked (90 g) | 90 | 141 | 127 | SR 169283 |
+| pumpkin-seeds | 🎃 Pumpkin seeds, roasted, no salt | 1 oz (28 g) | 28 | 574 | 161 | SR 170557 |
+| hemp-seeds | 🌱 Hemp seeds, hulled | 3 tbsp (30 g) | 30 | 553 | 166 | SR 170148 |
+| sunflower-seeds | 🌻 Sunflower seeds, dry roasted, no salt | 1 oz (28 g) | 28 | 582 | 163 | SR 170563 |
+| chia-seeds | 🌱 Chia seeds, dried | 1 oz (28 g) | 28.35 | 486 | 138 | SR 170554 |
+| cashews | 🥜 Cashews, dry roasted, no salt | 1 oz (28 g) | 28 | 574 | 161 | SR 170571 |
+| pistachios | 🥜 Pistachios, dry roasted, no salt | 1 oz (28 g) | 28 | 572 | 160 | SR 170185 |
+| hummus | 🥣 Hummus, commercial | ¼ cup (60 g) | 60 | 237 | 142 | SR 174289 |
+| brown-rice | 🍚 Brown rice, cooked | 1 cup cooked (202 g) | 202 | 123 | 248 | SR 169704 |
+| dal | 🥣 Dal (cooked lentil dish, USDA recipe) | 1 cup prepared (240 g) | 240 | 145 | 348 | FNDDS 2707427 |
+| sambar | 🥣 Sambar (cooked lentil-vegetable stew, USDA recipe) | 1 cup prepared (248 g) | 248 | 86 | 213 | FNDDS 2707430 |
+| naan | 🫓 Naan bread (USDA recipe) | 1 piece (¼ of 10″ / 44 g) | 44 | 311 | 137 | FNDDS 2707613 |
+| paratha | 🫓 Paratha (USDA recipe) | 1 paratha (70 g) | 70 | 326 | 228 | FNDDS 2707715 |
+| palak-paneer | 🧀 Palak paneer (USDA recipe) | 1 cup (200 g) | 200 | 101 | 202 | FNDDS 2709631 |
+| veggie-burger | 🍔 Veggie burger patty (no bun) | 1 patty (100 g) | 100 | 177 | 177 | FNDDS 2707473 |
+| falafel | 🧆 Falafel patties | 3 small patties (≈51 g) | 51 | 514 | 262 | FNDDS 2707408 |
+| shake-fairlife-chocolate | 🥤 fairlife Core Power / Nutrition shake, chocolate (30 g) | 1 bottle (340 ml ≈ 340 g) | 340 | 44 | 150 | BRAND 2482477 |
+| shake-fairlife-vanilla | 🥤 fairlife Nutrition shake, vanilla (30 g) | 1 bottle (340 ml ≈ 340 g) | 340 | 44 | 150 | BRAND 2624250 |
+| chicken-breast-grilled | 🍗 Chicken breast, grilled, skinless | 3 oz cooked | 85 | 151 | 128 | SR 171534 |
+| chicken-rotisserie-thigh | 🍗 Rotisserie chicken thigh, BBQ, meat only | 3 oz cooked | 85 | 193 | 164 | SR 171118 |
+| turkey-deli-low-salt | 🦃 Deli turkey breast, low salt | 2 oz (57 g) | 57 | 109 | 62 | SR 174572 |
+| bison-ground | 🥩 Ground bison, grass-fed, cooked | 3 oz cooked | 85 | 179 | 152 | SR 173847 |
+| salmon-wild | 🐟 Atlantic salmon, wild, cooked | 3 oz cooked | 85 | 182 | 155 | SR 171998 |
+| salmon-canned | 🐟 Canned pink salmon, drained, no skin or bones | 3 oz drained | 85 | 136 | 116 | SR 173724 |
+| cod-pacific | 🐟 Pacific cod, cooked | 3 oz cooked | 85 | 84 | 71 | SR 175178 |
+| tuna-white-canned | 🐟 Canned white (albacore) tuna in water, drained | 3 oz drained | 85 | 128 | 109 | SR 175158 |
+| tuna-light-no-salt | 🐟 Canned light tuna in water, no salt added, drained | 3 oz drained | 85 | 116 | 99 | SR 171986 |
+| sea-bass | 🐟 Sea bass, cooked | 3 oz cooked | 85 | 124 | 105 | SR 173694 |
+| rockfish | 🐟 Pacific rockfish, cooked | 3 oz cooked | 85 | 109 | 93 | SR 175131 |
+| orange-roughy | 🐟 Orange roughy, cooked | 3 oz cooked | 85 | 105 | 89 | SR 174251 |
+| mussels | 🦪 Mussels, cooked | 3 oz cooked | 85 | 172 | 146 | SR 174217 |
+| spiny-lobster | 🦞 Spiny lobster, cooked | 3 oz cooked | 85 | 143 | 122 | SR 172009 |
+| egg-poached | 🥚 Poached egg | 1 large | 50 | 143 | 72 | SR 172186 |
+| egg-white-liquid | 🥚 Liquid egg whites, pasteurized | 3 tbsp (≈3 oz / 84 g) | 84 | 48 | 40 | SR 172203 |
+| kefir-plain | 🥛 Kefir, plain, lowfat | 1 cup (243 g) | 243 | 43 | 104 | SR 170904 |
+| milk-1pct | 🥛 Milk, 1% lowfat | 1 cup (244 g) | 244 | 42 | 102 | SR 170872 |
+| milk-fairlife | 🥛 fairlife ultra-filtered milk, 2% | 1 cup (240 ml ≈ 240 g) | 240 | 50 | 120 | BRAND 1789480 |
+| string-cheese | 🧀 String cheese, reduced fat (Sargento) | 1 stick (21 g) | 21 | 238 | 50 | BRAND 393370 |
+| mozzarella-low-moisture | 🧀 Mozzarella, low-moisture, part-skim | 1 oz (28 g) | 28 | 295 | 83 | SR 171244 |
+| cheddar-reduced-fat | 🧀 Cheddar cheese, reduced fat | 1 slice (21 g) | 21 | 316 | 66 | SR 171292 |
+| cottage-no-salt | 🧀 Cottage cheese, 1% milkfat, no salt added | ½ cup (113 g) | 113 | 72 | 81 | SR 168114 |
+| besan | 🥣 Besan (chickpea flour), dry / uncooked | ¼ cup dry (23 g) | 23 | 387 | 89 | SR 174288 |
+| chana-dal-dry | 🥣 Chana dal (split chickpeas), dry / uncooked (Bob's Red Mill) | ¼ cup dry / uncooked (51 g) | 51 | 373 | 190 | BRAND 2055007 |
+| chickpeas-canned-rinsed | 🫘 Chickpeas (chana), canned (cooked), drained and rinsed | ½ cup canned (76 g) | 76 | 138 | 105 | SR 173801 |
+| kidney-beans-canned-rinsed | 🫘 Rajma (kidney beans), canned (cooked), drained and rinsed | ½ cup canned (79 g) | 79 | 121 | 96 | SR 175243 |
+| roasted-chickpeas | 🫘 Roasted chickpeas, barbecue (cooked, crunchy) (Three Farmers) | ⅓ cup (30 g) | 30 | 400 | 120 | BRAND 2428635 |
+| green-peas | 🟢 Green peas, cooked (boiled), no salt | ½ cup cooked (80 g) | 80 | 84 | 67 | SR 170420 |
+| fava-beans | 🫘 Fava beans (broad beans), cooked (boiled), no salt | ½ cup cooked (85 g) | 85 | 110 | 94 | SR 173753 |
+| moth-beans | 🫘 Moth beans (matki), cooked (boiled), no salt | ½ cup cooked (88.5 g) | 88.5 | 117 | 104 | SR 172426 |
+| adzuki-beans | 🫘 Adzuki beans, cooked (boiled), no salt | ½ cup cooked (115 g) | 115 | 128 | 147 | SR 173728 |
+| lupins | 🫘 Lupini beans, cooked (boiled), no salt | ½ cup cooked (83 g) | 83 | 119 | 99 | SR 172424 |
+| soybeans-boiled | 🫘 Soybeans, mature, cooked (boiled), no salt | ½ cup cooked (86 g) | 86 | 172 | 148 | SR 174271 |
+| soybeans-roasted | 🫘 Roasted soybeans (soy nuts), no salt | 1 oz (28 g) | 28 | 469 | 131 | SR 174300 |
+| tofu-silken-extra-firm | 🧈 Silken tofu, extra firm (Mori-Nu) | 1 slice (84 g) | 84 | 55 | 46 | SR 172462 |
+| tofu-hard | 🧈 Hard tofu (nigari) | ¼ block (122 g) | 122 | 145 | 177 | SR 174291 |
+| tvp-dry | 🫘 Soya chunks / TVP (textured vegetable protein), dry / uncooked | ¼ cup dry (17 g) | 17 | 366 | 62 | FNDDS 2707451 |
+| lentil-curry | 🥣 Lentil curry (cooked dal curry, USDA recipe) | 1 cup prepared (240 g) | 240 | 111 | 266 | FNDDS 2707431 |
+| flaxseed | 🌱 Flaxseed, ground | 2 tbsp ground (14 g) | 14 | 534 | 75 | SR 169414 |
+| walnuts | 🌰 Walnuts | 1 oz (28 g) | 28.35 | 654 | 185 | SR 170187 |
+| tahini | 🥣 Tahini (sesame butter) | 2 tbsp (30 g) | 30 | 595 | 178 | SR 170189 |
+| sesame-seeds | 🌱 Sesame seeds, roasted | 1 oz (28 g) | 28.35 | 565 | 160 | SR 170151 |
+| ezekiel-bread | 🍞 Ezekiel 4:9 sprouted grain bread, sesame | 1 slice (34 g) | 34 | 235 | 80 | BRAND 372404 |
+| ezekiel-bread-low-sodium | 🍞 Ezekiel 4:9 sprouted grain bread, low sodium | 1 slice (34 g) | 34 | 235 | 80 | BRAND 372408 |
+| sprouted-wheat-bread | 🍞 Sprouted wheat bread | 1 slice (38 g) | 38 | 188 | 71 | SR 171850 |
+| roti | 🫓 Chapati / roti (USDA recipe) | 1 medium roti (7" / 40 g) | 40 | 299 | 120 | FNDDS 2707713 |
+| dosa-masala | 🥞 Masala dosa (dosa with filling, USDA recipe) | 1 small (113 g) | 113 | 184 | 208 | FNDDS 2709129 |
+| samosa | 🥟 Samosa (USDA recipe) | 1 small (25 g) | 25 | 310 | 78 | FNDDS 2708730 |
+| pakora | 🧆 Pakora (USDA recipe) | 4 pakoras (48 g) | 48 | 125 | 60 | FNDDS 2710066 |
+| powder-whey | 🥤 Whey protein powder (USDA generic) | ⅓ cup (32 g) | 32 | 352 | 113 | SR 173180 |
+| powder-whey-isolate | 🥤 Whey protein isolate powder (USDA generic) | 1 scoop (≈30 g) | 30 | 359 | 108 | SR 173177 |
+| powder-soy | 🥤 Soy protein powder (USDA generic) | 1 scoop (45 g) | 45 | 388 | 175 | SR 173181 |
+| powder-quest-pb | 🥤 Quest protein powder, peanut butter | 1 scoop (30 g) | 30 | 367 | 110 | BRAND 2338652 |
+| powder-isopure | 🥤 Isopure whey protein isolate powder | 2 scoops (61 g) | 61 | 344 | 210 | BRAND 2339518 |
+| powder-casein | 🥤 Nutricost micellar casein powder, vanilla | ⅓ cup (32 g) | 32 | 344 | 110 | BRAND 2412811 |
+| powder-gol-plant | 🥤 Garden of Life organic plant protein powder, coffee | 1 packet (24 g) | 24 | 375 | 90 | BRAND 2340283 |
+| powder-orgain-plant | 🥤 Orgain plant-based protein & greens powder, vanilla bean | 2 scoops (49 g) | 49 | 327 | 160 | BRAND 2338335 |
+| bar-quest-mixed-berry | 🍫 Quest protein bar, mixed berry bliss | 1 bar (60 g) | 60 | 317 | 190 | BRAND 2669757 |
+| bar-built-banana | 🍫 Built Bar puff, banana cream pie | 1 bar (40 g) | 40 | 325 | 130 | BRAND 2272146 |
+| powder-ascent-vanilla | 🥤 Ascent whey protein powder, vanilla bean | 1 scoop (31 g) | 31 | 387 | 120 | BRAND 2608632 |
+| powder-on-gold-vanilla | 🥤 Optimum Nutrition Gold Standard 100% Whey powder, vanilla ice cream | 1 scoop (31 g) | 31 | 387 | 120 | BRAND 2508555 |
+| bar-barebells-caramel-cashew | 🍫 Barebells protein bar, caramel cashew | 1 bar (55 g) | 55 | 364 | 200 | BRAND 2663833 |
+| skyr-siggis-plain | 🥛 Siggi's Icelandic skyr, plain nonfat | 1 container (150 g) | 150 | 60 | 90 | BRAND 2744861 |
+| skyr-siggis-vanilla | 🥛 Siggi's Icelandic skyr, vanilla nonfat | 1 container (150 g) | 150 | 73.3333 | 110 | BRAND 2756761 |
+| seitan-sweet-earth | 🌾 Seitan slices, traditional (Sweet Earth) | 3 oz (85 g) | 85 | 153 | 130 | BRAND 2658596 |
+| powder-pea-now | 🥤 NOW pea protein powder | 1 scoop (33 g) | 33 | 364 | 120 | BRAND 2586352 |
+| bar-aloha-cookie-dough | 🍫 ALOHA organic protein bar, chocolate chip cookie dough | 1 bar (56 g) | 56 | 429 | 240 | BRAND 2652715 |
+| bar-iqbar-choc-sea-salt | 🍫 IQBAR, chocolate sea salt | 1 bar (45 g) | 45 | 400 | 180 | BRAND 2663640 |
+| bar-larabar-protein-pb-choc | 🍫 Larabar Protein, peanut butter chocolate | 1 bar (45 g) | 45 | 489 | 220 | BRAND 2772242 |
+| bar-gomacro-oatmeal-choc | 🍫 GoMacro MacroBar, oatmeal chocolate chip | 1 bar (65 g) | 65 | 415 | 270 | BRAND 2664498 |
+| chicken-curry | 🍛 Chicken curry (USDA recipe) | 1 cup (240 g) | 240 | 107 | 257 | FNDDS 2706437 |
+| fish-curry | 🍛 Fish curry (USDA recipe) | 1 cup (240 g) | 240 | 93 | 223 | FNDDS 2706460 |
+| chicken-biryani | 🍚 Chicken biryani (USDA recipe) | 1 cup (196 g) | 196 | 104 | 204 | FNDDS 2706538 |
+| meat-biryani | 🍚 Meat biryani (USDA recipe) | 1 cup (196 g) | 196 | 145 | 284 | FNDDS 2706490 |
+| goat-roasted | 🐐 Goat, roasted | 3 oz cooked | 85 | 143 | 122 | SR 175304 |
+| lamb-mutton-gravy | 🍖 Lamb or mutton with gravy (USDA recipe) | 1 cup (244 g) | 244 | 219 | 534 | FNDDS 2706413 |
+| chicken-kabob | 🍢 Chicken shish kabob with vegetables (USDA recipe) | 1 shish kabob (202 g) | 202 | 104 | 210 | FNDDS 2706783 |
+| lamb-kabob | 🍢 Lamb shish kabob with vegetables (USDA recipe) | 1 shish kabob (202 g) | 202 | 162 | 327 | FNDDS 2706780 |
+| shrimp-kabob | 🍢 Shrimp shish kabob with vegetables (USDA recipe) | 1 shish kabob (202 g) | 202 | 83 | 168 | FNDDS 2706855 |
+| egg-omelet-veg | 🍳 Vegetable omelet / scrambled eggs with tomato & greens (USDA recipe) | 1 egg portion (75 g) | 75 | 165 | 124 | FNDDS 2707237 |
+| chicken-thigh-skin | 🍗 Chicken thigh, roasted, with skin | 1 thigh with skin, cooked (137 g) | 137 | 232 | 318 | SR 173625 |
+| chicken-breast-fried | 🍗 Chicken breast, fried, meat only (no breading listed) | 3 oz cooked | 85 | 187 | 159 | SR 171078 |
+| turkey-dark | 🦃 Turkey, dark meat, roasted | 3 oz cooked | 85 | 173 | 147 | SR 171091 |
+| ground-turkey-93 | 🦃 Ground turkey 93% lean, broiled patty | 3 oz cooked patty | 85 | 207 | 176 | SR 174492 |
+| ground-beef-85 | 🍔 Ground beef 85% lean, broiled patty | 3 oz cooked patty | 85 | 250 | 212 | SR 174032 |
+| ground-beef-80 | 🍔 Ground beef 80% lean, broiled patty | 3 oz cooked patty | 85 | 270 | 230 | SR 171797 |
+| flank-steak | 🥩 Flank steak, broiled, lean | 3 oz cooked | 85 | 186 | 158 | SR 174774 |
+| brisket | 🥩 Beef brisket, flat half, braised | 3 oz cooked | 85 | 213 | 181 | SR 170613 |
+| ribeye | 🥩 Rib eye steak, boneless, broiled | 3 oz cooked | 85 | 271 | 230 | SR 172164 |
+| bacon | 🥓 Bacon, cooked (pan-fried) | 3 slices cooked (34.5 g) | 34.5 | 468 | 161 | SR 168322 |
+| italian-sausage | 🌭 Italian pork sausage, cooked | 1 link (87 g) | 87 | 324 | 282 | SR 174586 |
+| lamb-ground | 🍖 Ground lamb, broiled | 3 oz cooked | 85 | 283 | 241 | SR 172544 |
+| lamb-chop | 🍖 Lamb chop (USDA survey) | 1 chop (90 g) | 90 | 264 | 238 | FNDDS 2705906 |
+| sockeye-salmon | 🐟 Sockeye salmon, cooked | 3 oz cooked | 85 | 156 | 133 | SR 173692 |
+| sockeye-canned | 🐟 Sockeye salmon, canned, drained | 3 oz drained | 85 | 167 | 142 | SR 173693 |
+| chinook-salmon | 🐟 Chinook (king) salmon, cooked | 3 oz cooked | 85 | 231 | 196 | SR 171999 |
+| herring | 🐟 Atlantic herring, cooked | 3 oz cooked | 85 | 203 | 173 | SR 175117 |
+| octopus | 🐙 Octopus, cooked | 3 oz cooked | 85 | 164 | 139 | SR 174249 |
+| squid-fried | 🦑 Squid (calamari), fried | 3 oz cooked | 85 | 175 | 149 | SR 171982 |
+| oysters | 🦪 Pacific oysters, cooked | 3 oz cooked | 85 | 163 | 139 | SR 174250 |
+| crayfish | 🦞 Crayfish, cooked | 3 oz cooked | 85 | 87 | 74 | SR 175170 |
+| deviled-egg | 🥚 Deviled egg (USDA recipe) | 2 halves = 1 egg (30 g) | 30 | 198 | 59 | FNDDS 2707181 |
+| egg-salad | 🥚 Egg salad, made with mayonnaise (USDA recipe) | ½ cup (111 g) | 111 | 257 | 285 | FNDDS 2707182 |
+| american-cheese | 🧀 American cheese, pasteurized process | 1 slice (28 g) | 28 | 366 | 102 | SR 170853 |
+| monterey-cheese | 🧀 Monterey Jack cheese | 1 oz (28 g) | 28 | 373 | 104 | SR 170844 |
+| chocolate-milk | 🥛 Chocolate milk, reduced fat | 1 cup (250 g) | 250 | 76 | 190 | SR 170880 |
+| evaporated-milk | 🥛 Evaporated milk, canned | ½ cup (126 g) | 126 | 134 | 169 | SR 171276 |
+| milk-powder-nonfat | 🥛 Nonfat dry milk powder | ¼ cup dry (30 g) | 30 | 362 | 109 | SR 172195 |
+| chana-saag | 🥬 Chana saag (chickpeas with greens, USDA recipe) | 1 cup prepared (245 g) | 245 | 89 | 218 | FNDDS 2709632 |
+| kidney-beans-rice | 🍚 Kidney beans (rajma) and white rice (USDA recipe) | 1 cup prepared (170 g) | 170 | 158 | 269 | FNDDS 2708993 |
+| black-beans-rice | 🍚 Black beans and white rice (USDA recipe) | 1 cup prepared (170 g) | 170 | 160 | 272 | FNDDS 2708994 |
+| rice-lentils | 🍚 White rice with lentils (USDA recipe) | 1 cup prepared (207 g) | 207 | 150 | 310 | FNDDS 2709029 |
+| lentil-curry-rice | 🍛 Lentil curry with rice (USDA recipe) | 1 cup prepared (200 g) | 200 | 118 | 236 | FNDDS 2707432 |
+| baked-beans | 🫘 Baked beans, canned, no salt added | ½ cup (126.5 g) | 126.5 | 105 | 133 | SR 168128 |
+| pecans | 🥜 Pecans | 1 oz (28 g) | 28 | 691 | 193 | SR 170182 |
+| mixed-nuts | 🥜 Mixed nuts, dry roasted, no salt | 1 oz (28 g) | 28 | 607 | 170 | SR 170585 |
+| macadamias | 🥜 Macadamia nuts, dry roasted, no salt | 1 oz (28 g) | 28 | 718 | 201 | SR 170179 |
+| almond-butter | 🥜 Almond butter, no salt | 2 tbsp (32 g) | 32 | 614 | 196 | SR 168588 |
+| pasta | 🍝 Pasta, cooked, no salt | 1 cup cooked (124 g) | 124 | 158 | 196 | SR 169737 |
+| egg-noodles | 🍜 Egg noodles, cooked | 1 cup cooked (160 g) | 160 | 138 | 221 | SR 168919 |
+| white-bread | 🍞 White bread | 1 slice (29 g) | 29 | 266 | 77 | SR 174924 |
+| rye-bread | 🍞 Rye bread | 1 slice (32 g) | 32 | 259 | 83 | SR 172684 |
+| pita | 🫓 Pita bread, white | 1 large pita (6½ in / 60 g) | 60 | 275 | 165 | SR 174915 |
+| bagel | 🥯 Bagel, plain | 1 medium bagel (105 g) | 105 | 275 | 289 | SR 175049 |
+| english-muffin | 🥯 English muffin, plain | 1 muffin (57 g) | 57 | 235 | 134 | SR 175063 |
+| flour-tortilla | 🫓 Flour tortilla | 1 medium tortilla (45 g) | 45 | 306 | 138 | FNDDS 2707824 |
+| corn-tortilla | 🫓 Corn tortilla | 2 medium tortillas (56 g) | 56 | 218 | 122 | FNDDS 2707823 |
+| couscous | 🌾 Couscous, cooked | 1 cup cooked (157 g) | 157 | 112 | 176 | SR 169700 |
+| barley | 🌾 Barley, pearled, cooked | 1 cup cooked (157 g) | 157 | 123 | 193 | SR 170285 |
+| bulgur | 🌾 Bulgur, cooked | 1 cup cooked (182 g) | 182 | 83 | 151 | SR 170287 |
+| wild-rice | 🍚 Wild rice, cooked | 1 cup cooked (164 g) | 164 | 101 | 166 | SR 168897 |
+| oats-dry | 🥣 Rolled oats, dry (uncooked) | ½ cup dry (40.5 g) | 40.5 | 379 | 153 | SR 173904 |
+| quinoa-dry | 🌾 Quinoa, dry (uncooked) | ¼ cup dry (42.5 g) | 42.5 | 368 | 156 | SR 168874 |
+| puri | 🫓 Puri (USDA recipe) | 2 puris (72 g) | 72 | 409 | 294 | FNDDS 2707714 |
+| upma | 🥣 Upma (USDA recipe) | 1 cup prepared (170 g) | 170 | 87 | 148 | FNDDS 2709128 |
+| pancakes | 🥞 Pancakes, plain | 2 medium pancakes (100 g) | 100 | 282 | 282 | FNDDS 2708294 |
+| french-toast | 🍞 French toast | 2 slices (130 g) | 130 | 273 | 355 | FNDDS 2708331 |
+| waffle | 🧇 Waffle, plain, frozen | 2 waffles (70 g) | 70 | 285 | 200 | SR 175038 |
+| chicken-curry-rice | 🍛 Chicken curry with rice (USDA recipe) | 1 cup (200 g) | 200 | 116 | 232 | FNDDS 2706438 |
+| fish-curry-rice | 🍛 Fish curry with rice (USDA recipe) | 1 cup (200 g) | 200 | 107 | 214 | FNDDS 2706461 |
+| beef-curry | 🍛 Beef curry (USDA recipe) | 1 cup (240 g) | 240 | 113 | 271 | FNDDS 2706388 |
+| veg-biryani | 🍚 Vegetable biryani (USDA recipe) | 1 cup (172 g) | 172 | 109 | 187 | FNDDS 2708985 |
+| grilled-cheese | 🥪 Grilled cheese sandwich, cheddar, on wheat | 1 sandwich (116 g) | 116 | 366 | 425 | FNDDS 2705805 |
+| pb-sandwich | 🥪 Peanut butter sandwich, on white bread | 1 sandwich (92 g) | 92 | 382 | 351 | FNDDS 2707550 |
+| turkey-sandwich | 🥪 Turkey sandwich on wheat | 1 regular sandwich (115 g) | 115 | 187 | 215 | FNDDS 2706983 |
+| tuna-sandwich | 🥪 Tuna salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 217 | 391 | FNDDS 2707036 |
+| chicken-salad-sandwich | 🥪 Chicken salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 245 | 441 | FNDDS 2706991 |
+| egg-salad-sandwich | 🥪 Egg salad sandwich on wheat | 1 regular sandwich (180 g) | 180 | 259 | 466 | FNDDS 2707281 |
+| mac-cheese | 🧀 Macaroni and cheese, box mix, prepared | 1 cup (189 g) | 189 | 164 | 310 | SR 169770 |
+| lasagna-meat | 🍝 Lasagna with meat (USDA recipe) | 1 piece (206 g) | 206 | 139 | 286 | FNDDS 2708750 |
+| quesadilla-cheese | 🫓 Cheese quesadilla | 1 quesadilla (120 g) | 120 | 316 | 379 | FNDDS 2708591 |
+| chicken-nuggets | 🍗 Chicken nuggets | 6 nuggets (96 g) | 96 | 307 | 295 | FNDDS 2706092 |
+| chicken-tenders | 🍗 Chicken tenders, breaded | 3 tenders (150 g) | 150 | 262 | 393 | FNDDS 2706103 |
+| beef-stew | 🍲 Beef stew (USDA recipe) | 1 cup (255 g) | 255 | 107 | 273 | FNDDS 2706592 |
+| chili-beans | 🌶️ Chili with beans, canned | 1 cup (256 g) | 256 | 103 | 264 | SR 175207 |
+| taco-chicken | 🌮 Chicken taco with cheese, corn tortilla | 1 small/regular taco (105 g) | 105 | 211 | 222 | FNDDS 2708519 |
+| burrito-beef-cheese | 🌯 Beef and cheese burrito | 1 small/regular burrito (190 g) | 190 | 267 | 507 | FNDDS 2708535 |
+| tandoori-chicken | 🍗 Tandoori chicken (estimate) | 1 thigh, meat only (116 g cooked) + yogurt marinade & 1 tsp oil | 157.85 | — | ≈279 | Estimate from USDA ingredients |
+| chicken-tikka | 🍢 Chicken tikka (estimate) | 1 cup boneless chunks (140 g cooked breast) + yogurt marinade & 1 tsp oil | 181.85 | — | ≈303 | Estimate from USDA ingredients |
+| lamb-keema | 🍛 Lamb keema (spiced minced lamb, estimate) | 1 serving: 3 oz (85 g) cooked ground lamb + onion, tomato & 1 tsp oil (≈174 g) | 176.4 | — | ≈314 | Estimate from USDA ingredients |
+| chicken-keema | 🍛 Chicken keema (spiced minced chicken, estimate) | 1 serving: 3 oz (85 g) cooked ground chicken + onion, tomato & 1 tsp oil (≈174 g) | 176.4 | — | ≈234 | Estimate from USDA ingredients |
+| egg-biryani | 🍚 Egg biryani (estimate) | 1 plate: 1 cup cooked rice (158 g) + 2 hard-boiled eggs + 1 tsp oil & spices | 283.5 | — | ≈412 | Estimate from USDA ingredients |
+| masala-omelette | 🍳 Masala omelette (estimate) | 2-egg omelette with onion, tomato, green chili & 1 tsp oil (≈165 g) | 164.5 | — | ≈200 | Estimate from USDA ingredients |
+| egg-bhurji | 🍳 Egg bhurji (spiced scrambled eggs, estimate) | 2 eggs scrambled with onion, tomato, green chili & 1 tsp oil (≈187 g) | 186.5 | — | ≈239 | Estimate from USDA ingredients |
+| egg-curry | 🍛 Egg curry (anda curry, estimate) | 2 hard-boiled eggs in onion-tomato gravy, 1 serving (≈219 g) | 215.35 | — | ≈271 | Estimate from USDA ingredients |
+| butter-chicken | 🍛 Butter chicken (murgh makhani, estimate) | 1 cup: ¾ cup (105 g) cooked chicken in tomato-butter-cream gravy (≈254 g) | 257 | — | ≈358 | Estimate from USDA ingredients |
+| chicken-korma | 🍛 Chicken korma (estimate) | 1 cup: ¾ cup (105 g) cooked chicken in yogurt-onion gravy (≈229 g) | 219 | — | ≈311 | Estimate from USDA ingredients |
+| chana-masala | 🍛 Chana masala (chickpea curry, estimate) | 1 cup cooked chickpeas + onion-tomato masala & 2 tsp oil (≈269 g) | 279 | — | ≈385 | Estimate from USDA ingredients |
+| rajma-masala | 🍛 Rajma masala (kidney bean curry, estimate) | 1 cup cooked kidney beans + onion-tomato masala & 2 tsp oil (≈282 g) | 292 | — | ≈341 | Estimate from USDA ingredients |
+| dal-tadka | 🥣 Dal tadka (estimate) | 1 cup cooked masoor dal + tadka of 1 tsp ghee, onion & spices (≈226 g) | 249 | — | ≈311 | Estimate from USDA ingredients |
+| matar-paneer | 🧀 Matar paneer (estimate) | 1 cup: paneer + cooked green peas in onion-tomato gravy (≈255 g) | 259 | — | ≈428 | Estimate from USDA ingredients |
+| paneer-tikka | 🧀 Paneer tikka (estimate) | 3 oz (85 g) paneer cubes + yogurt marinade & 1 tsp oil (≈120 g) | 122.85 | — | ≈318 | Estimate from USDA ingredients |
+| besan-chilla | 🥞 Besan chilla (chickpea-flour pancake, estimate) | 2 chillas: ½ cup (46 g) dry besan + onion & 1 tsp oil (≈71 g, plus water) | 75.5 | — | ≈228 | Estimate from USDA ingredients |
+| lassi-sweet | 🥛 Sweet lassi (estimate) | 1 glass: 1 cup (245 g) plain whole-milk yogurt + water & sugar (sugar not counted) | 245 | — | ≈149 | Estimate from USDA ingredients |
+
+### Calorie allowance & deficit / surplus (Results screen)
+
+Formula: **daily calorie allowance = body weight (kg) × kcal/kg/day for the profile**, rounded to the nearest kcal. The weight is the same entered body weight used for the protein target. Users can enter their own allowance (for example one given by their doctor or dietitian); it is saved on the device only and can be reset to the weight estimate.
+
+| Profile | Default kcal/kg/day | Basis | Status |
+|---|---:|---|---|
+| CKD, not on dialysis | 30 | Midpoint of KDOQI 2020 energy intake 25–35 kcal/kg/day | **NEEDS VERIFICATION** |
+| Dialysis (HD / PD) | 30 | Midpoint of KDOQI 2020 energy intake 25–35 kcal/kg/day | **NEEDS VERIFICATION** |
+| General adult | 30 | Educational default (no single guideline value); user can override | **NEEDS VERIFICATION** |
+| Older adult (65+) | 30 | Educational default; user can override | **NEEDS VERIFICATION** |
+| Active / athlete | 35 | Educational default within common athlete energy ranges; user can override | **NEEDS VERIFICATION** |
+| My own goal (custom) | 30 | Educational default; user can override | **NEEDS VERIFICATION** |
+
+- **Balance = allowance − day's total calories.** More than 50 kcal under the allowance → “N kcal deficit (below allowance)”; more than 50 kcal over → “N kcal surplus (above allowance)”; within ±50 kcal → “On target”. Marked ≈ when estimated dishes are on the plate.
+- Note shown for CKD / dialysis: “KDOQI 2020 recommends 25–35 kcal/kg/day for adults with kidney disease. Check with your nephrologist or renal dietitian before running a large calorie deficit, to avoid muscle loss.”
+- Note shown for other profiles: “If weight loss is your goal, a steady deficit of about 300–500 kcal a day is typical for gradual weight loss. Check with your doctor or dietitian about what's right for you.”
+- The allowance does not account for age, sex, height or activity level (except the athlete default). Please decide whether that is acceptable for an educational app.
+
+- [ ] Vegetarian audit removals accepted
+- [ ] USDA calorie values accepted
+- [ ] Calorie allowance defaults (kcal/kg/day) and deficit/surplus wording accepted

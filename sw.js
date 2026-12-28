@@ -1,6 +1,6 @@
 /* Protein Planner service worker: precache shell for offline use.
    Bump CACHE_VERSION whenever any cached file changes. */
-const CACHE_VERSION = "protein-planner-v0.3.21-results-hub-draft";
+const CACHE_VERSION = "protein-planner-v0.3.22-veg-audit-draft";
 const ASSETS = [
   "./",
   "./index.html",

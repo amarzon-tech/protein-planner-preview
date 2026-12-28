@@ -1283,6 +1283,21 @@
     #printPlan .ppDisc{ font-size:9pt; margin-top:.6rem; border-top:1px solid #999; padding-top:.3rem; color:#333; }
     #printPlan tr{ break-inside:avoid; }
   }
+
+  /* ---- Dec 28 2026: calorie allowance & deficit/surplus (DRAFT) ---- */
+  .calRow{ display:flex; justify-content:space-between; gap:.6rem; align-items:baseline; padding:.25rem 0; font-size:.95rem; color:#334155; font-weight:600; }
+  .calRow b{ color:#1f2937; font-weight:900; font-size:1.05rem; white-space:nowrap; }
+  .calBalance{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.45rem; margin:.5rem 0 .3rem; padding:.55rem .8rem; border-radius:1rem; border:1.5px solid #e2e8f0; background:#f8fafc; }
+  .calBalLabel{ font-weight:900; font-size:1.15rem; }
+  .calBalSub{ font-weight:700; font-size:.82rem; color:#475569; }
+  .calBalance.bal-deficit{ background:#eff6ff; border-color:#bfdbfe; } .calBalance.bal-deficit .calBalLabel{ color:#1d4ed8; }
+  .calBalance.bal-surplus{ background:#fff7ed; border-color:#fed7aa; } .calBalance.bal-surplus .calBalLabel{ color:#c2410c; }
+  .calBalance.bal-on{ background:#f0fdf4; border-color:#bbf7d0; } .calBalance.bal-on .calBalLabel{ color:#15803d; }
+  .calAllowEdit{ margin:.4rem 0; }
+  .calAllowForm{ display:flex; flex-direction:column; gap:.35rem; align-items:flex-start; }
+  .calAllowControls{ display:flex; gap:.35rem; align-items:center; flex-wrap:wrap; }
+  .calStep{ min-width:44px; min-height:44px; padding:.3rem .8rem; }
+  .calAllowInput{ width:7.5rem; min-height:44px; border-radius:.8rem; border:1.5px solid #f9a8d4; padding:.3rem .6rem; font-size:1rem; font-weight:800; color:#1f2937; }
 </style>
 </head>
 <body>

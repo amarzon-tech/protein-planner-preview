@@ -63,6 +63,7 @@ const state = {
   lastAdded: null, // food id just added (brief highlight)
   gameMode: "hub", // hub | daily | duel | guess
   dailyReveal: null,
+  customKcalAllowance: null, // user-entered daily calorie allowance (kcal), saved on this device
 };
 
 function load() {
@@ -91,6 +92,7 @@ function load() {
       plan: Array.isArray(s.plan) ? s.plan.map(x => ({id: x.id, servings: x.servings, meal: x.meal ?? 0})) : [],
       screen: s.profileId && (s.weightKg || s.customTarget) && !weightBoundsError() ? "play" : "profile",
       doctorOn: typeof s.doctorOn === "boolean" ? s.doctorOn : (s.profileId === "custom" || s.targetMode === "custom"),
+      customKcalAllowance: (typeof s.customKcalAllowance === "number" && isFinite(s.customKcalAllowance)) ? s.customKcalAllowance : null,
       tab: "add",
     });
   } catch (_) { /* ignore */ }
@@ -113,6 +115,7 @@ function save() {
       quizAge: state.quizAge,
       quizActivity: state.quizActivity,
       doctorOn: state.doctorOn,
+      customKcalAllowance: state.customKcalAllowance ?? null,
       foodSet: state.foodSet,
       mealSlots: state.mealSlots,
       activeMeal: state.activeMeal,
@@ -426,6 +429,7 @@ function clearAll() {
     quizStep: "kidney", quizKidney: null, quizAge: null, quizActivity: null, quizDir: 0,
     foodSet: "us", mealSlots: 3, activeMeal: 0, plan: [],
     filter: "for-you", query: "", flash: "", showCustom: false, showSrc: null,
+    customKcalAllowance: null,
   });
   render();
 }
@@ -4027,6 +4031,7 @@ function buildResultsPlanText() {
   lines.push("Daily protein target: " + (target != null ? target + "g" : "—"));
   lines.push("Total protein: " + numG(t.protein) + "g" + (target ? " (" + st.pct + "% of target) · " + st.label : ""));
   lines.push("Total calories: " + calorieText(cals));
+  for (const l of calorieBalanceLines()) lines.push(l);
   if (p && p.show_minerals) lines.push("Sodium: " + t.sodium + " mg");
   lines.push("");
   for (const row of mealRows()) {
@@ -4148,6 +4153,142 @@ function resultsGauge(st, target, protein) {
       el("div", { class: "resGaugePct", id: "resultsPct", text: target ? st.pct + "%" : "—" })
     )
   );
+}
+
+
+/* ---------- 🔥 Calorie allowance & deficit / surplus (draft, Dec 28 2026) ----------
+   Allowance = body weight (kg) × a published kcal/kg/day default for the profile, unless the user
+   enters their own allowance (e.g. from their doctor or dietitian). Defaults — NEEDS DR D VERIFICATION:
+   - CKD (not on dialysis) and Dialysis: 30 kcal/kg/day, midpoint of KDOQI 2020 25–35 kcal/kg/day.
+   - General adult, Older adult, custom goal: 30 kcal/kg/day (educational default, same midpoint).
+   - Active / athlete: 35 kcal/kg/day (educational default within common athlete energy ranges).
+   Deficit / surplus = allowance − day's total calories (USDA kcal from the app's food database). */
+const KCAL_PER_KG = { ckd: 30, dialysis: 30, general: 30, older: 30, athlete: 35, custom: 30 };
+const KCAL_ALLOW_MIN = 500, KCAL_ALLOW_MAX = 6000;
+const KCAL_ON_TARGET = 50;
+
+function kcalPerKgForProfile() { return KCAL_PER_KG[state.profileId] ?? 30; }
+function estimatedCalorieAllowance() {
+  if (!state.weightKg) return null;
+  return Math.round(state.weightKg * kcalPerKgForProfile());
+}
+function customCalorieAllowance() {
+  const v = state.customKcalAllowance;
+  return (typeof v === "number" && isFinite(v) && v >= KCAL_ALLOW_MIN && v <= KCAL_ALLOW_MAX) ? Math.round(v) : null;
+}
+function calorieAllowance() {
+  const c = customCalorieAllowance();
+  return c != null ? c : estimatedCalorieAllowance();
+}
+function allowanceSourceText() {
+  if (customCalorieAllowance() != null) return "Your entered allowance";
+  if (!state.weightKg) return "";
+  const p = profile();
+  const kg = Math.round(state.weightKg * 10) / 10;
+  const kidney = state.profileId === "ckd" || state.profileId === "dialysis";
+  return "Weight estimate: " + kg + " kg × " + kcalPerKgForProfile() + " kcal/kg/day" + (p ? " (" + p.label + ")" : "")
+    + (kidney ? " · KDOQI 2020 range 25–35 kcal/kg/day" : "");
+}
+function calorieBalance() {
+  const cals = calorieTotals();
+  const allow = calorieAllowance();
+  if (allow == null || !cals.items || cals.missing === cals.items) return { allow, cals, id: "na" };
+  const diff = allow - cals.kcal; // positive = deficit
+  const approx = cals.estimated ? "≈" : "";
+  if (diff > KCAL_ON_TARGET) return { allow, cals, diff, id: "deficit", label: approx + diff.toLocaleString("en-US") + " kcal deficit", sub: "below allowance" };
+  if (diff < -KCAL_ON_TARGET) return { allow, cals, diff, id: "surplus", label: approx + (-diff).toLocaleString("en-US") + " kcal surplus", sub: "above allowance" };
+  return { allow, cals, diff, id: "on", label: "On target", sub: "within " + KCAL_ON_TARGET + " kcal of allowance" };
+}
+function calorieBalanceNote() {
+  const kidney = state.profileId === "ckd" || state.profileId === "dialysis";
+  if (kidney) return "KDOQI 2020 recommends 25–35 kcal/kg/day for adults with kidney disease. Check with your nephrologist or renal dietitian before running a large calorie deficit, to avoid muscle loss.";
+  return "If weight loss is your goal, a steady deficit of about 300–500 kcal a day is typical for gradual weight loss. Check with your doctor or dietitian about what's right for you.";
+}
+function missingKcalNames() {
+  const names = [];
+  for (const item of state.plan) {
+    const f = foodById(item.id);
+    if (f && f.kcal == null && !names.includes(f.name)) names.push(f.name);
+  }
+  return names;
+}
+function setCustomAllowance(raw) {
+  const n = parseFloat(String(raw).replace(/,/g, ""));
+  if (!isFinite(n) || n < KCAL_ALLOW_MIN || n > KCAL_ALLOW_MAX) {
+    resultsUI.allowError = "Enter a daily calorie allowance between " + KCAL_ALLOW_MIN.toLocaleString("en-US") + " and " + KCAL_ALLOW_MAX.toLocaleString("en-US") + " kcal.";
+    render();
+    return;
+  }
+  state.customKcalAllowance = Math.round(n);
+  resultsUI.allowError = ""; resultsUI.allowEdit = false;
+  save(); render();
+}
+
+function resultsCalorieCard() {
+  const b = calorieBalance();
+  const cals = b.cals;
+  const est = estimatedCalorieAllowance();
+  const custom = customCalorieAllowance();
+  const missingNames = missingKcalNames();
+  const rows = [
+    el("div", { class: "calRow" }, el("span", { text: "Total calories today" }), el("b", { id: "calTotal", text: calorieText(cals) })),
+    el("div", { class: "calRow" }, el("span", { text: "Daily calorie allowance" }),
+      el("b", { id: "calAllowance", text: b.allow != null ? b.allow.toLocaleString("en-US") + " kcal" : "not set" })),
+  ];
+  const bal = b.id === "na"
+    ? el("div", { class: "calBalance na", id: "calBalance", text: b.allow == null ? "Enter a calorie allowance to see your deficit or surplus." : "Calories are not listed for the foods on this plate." })
+    : el("div", { class: "calBalance bal-" + b.id, id: "calBalance" },
+        el("span", { class: "calBalLabel", text: b.label }),
+        el("span", { class: "calBalSub", text: b.sub }));
+  const notes = [];
+  const cn = calorieNote(cals);
+  if (cn) notes.push(cn);
+  if (missingNames.length) notes.push("No USDA calorie value for: " + missingNames.join(", ") + ".");
+  const editOpen = resultsUI.allowEdit || custom != null;
+  const input = el("input", { type: "number", inputmode: "numeric", id: "calAllowInput", class: "calAllowInput",
+    min: String(KCAL_ALLOW_MIN), max: String(KCAL_ALLOW_MAX), step: "10",
+    value: custom != null ? String(custom) : (est != null ? String(est) : ""),
+    "aria-label": "Custom daily calorie allowance in kcal",
+    onkeydown: (e) => { if (e.key === "Enter") setCustomAllowance(e.target.value); } });
+  return el("section", { class: "card resCalories", id: "resultsCalorieAllowance" },
+    el("h3", { class: "resH", text: "🔥 Calories: allowance & deficit / surplus" }),
+    ...rows,
+    allowanceSourceText() ? el("p", { class: "tiny muted", id: "calAllowSource", text: allowanceSourceText() }) : null,
+    bal,
+    ...notes.map((n) => el("p", { class: "tiny muted", text: n })),
+    el("div", { class: "calAllowEdit" },
+      editOpen ? el("div", { class: "calAllowForm", id: "calAllowForm" },
+        el("label", { class: "tiny", for: "calAllowInput", text: "Custom allowance (kcal/day)" }),
+        el("div", { class: "calAllowControls" },
+          el("button", { class: "btn btnGhost calStep", type: "button", id: "calAllowMinus", "aria-label": "Decrease allowance by 50 kcal",
+            onclick: () => { const i = document.getElementById("calAllowInput"); i.value = String(Math.max(KCAL_ALLOW_MIN, (parseFloat(i.value) || est || 2000) - 50)); }, text: "−" }),
+          input,
+          el("button", { class: "btn btnGhost calStep", type: "button", id: "calAllowPlus", "aria-label": "Increase allowance by 50 kcal",
+            onclick: () => { const i = document.getElementById("calAllowInput"); i.value = String(Math.min(KCAL_ALLOW_MAX, (parseFloat(i.value) || est || 2000) + 50)); }, text: "+" }),
+          el("button", { class: "btn btnPrimary calStep", type: "button", id: "calAllowSave", onclick: () => setCustomAllowance(document.getElementById("calAllowInput").value), text: "Save" })
+        ),
+        resultsUI.allowError ? el("p", { class: "goalError", id: "calAllowError", role: "alert", text: resultsUI.allowError }) : null,
+        custom != null ? el("button", { class: "linkish", type: "button", id: "calAllowReset",
+          onclick: () => { state.customKcalAllowance = null; resultsUI.allowEdit = false; resultsUI.allowError = ""; save(); render(); },
+          text: "Reset to weight estimate" + (est != null ? " (" + est.toLocaleString("en-US") + " kcal)" : "") }) : null,
+        el("p", { class: "tiny muted", text: "Saved on this device only." })
+      ) : el("button", { class: "linkish", type: "button", id: "calAllowEditBtn",
+          onclick: () => { resultsUI.allowEdit = true; render(); const i = document.getElementById("calAllowInput"); if (i) i.focus(); },
+          text: "✏️ Custom allowance (from my doctor or dietitian)" })
+    ),
+    el("p", { class: "disclaimer", id: "calBalanceNote", text: calorieBalanceNote() })
+  );
+}
+
+function calorieBalanceLines() {
+  const b = calorieBalance();
+  const lines = [];
+  lines.push("Daily calorie allowance: " + (b.allow != null ? b.allow.toLocaleString("en-US") + " kcal" : "not set") + (allowanceSourceText() ? " (" + allowanceSourceText() + ")" : ""));
+  if (b.id !== "na") lines.push("Calorie balance: " + b.label + (b.id === "on" ? " (" + b.sub + ")" : " (" + b.sub + ")"));
+  const missingNames = missingKcalNames();
+  if (missingNames.length) lines.push("No USDA calorie value for: " + missingNames.join(", ") + ".");
+  lines.push(calorieBalanceNote());
+  return lines;
 }
 
 function resultsSummaryCard() {
@@ -4394,6 +4535,7 @@ function renderResultsTab() {
   }
   return el("div", { class: "resultsView", id: "resultsView" },
     resultsSummaryCard(),
+    resultsCalorieCard(),
     resultsCoachingCard(),
     resultsGapCard(),
     resultsMealsCard(),
@@ -4431,6 +4573,15 @@ function printPlanSheet() {
         el("th", { text: "Total calories" }), el("td", { text: calorieText(cals) + (p && p.show_minerals ? " · Sodium " + t.sodium + " mg" : "") }))
     )),
     note ? el("p", { class: "ppNote", text: note }) : null,
+    (() => { const b = calorieBalance(); const miss = missingKcalNames();
+      return el("p", { class: "ppNote ppCalBal" },
+        el("b", { text: "Calorie allowance: " }),
+        (b.allow != null ? b.allow.toLocaleString("en-US") + " kcal" : "not set") + (allowanceSourceText() ? " (" + allowanceSourceText() + ")" : ""),
+        b.id !== "na" ? " · " : "",
+        b.id !== "na" ? el("b", { text: "Balance: " }) : "",
+        b.id !== "na" ? b.label + " (" + b.sub + ")" : "",
+        miss.length ? " · No USDA calorie value for: " + miss.join(", ") + "." : "",
+        el("br"), calorieBalanceNote()); })(),
     el("h2", { text: "Meals" }),
     el("table", { class: "ppMeals" },
       el("colgroup", {}, el("col", { style: { width: "20%" } }), el("col", { style: { width: "36%" } }), el("col", { style: { width: "32%" } }), el("col", { style: { width: "12%" } })),
@@ -4602,7 +4753,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-window.__PP = { DRAFT: () => DRAFT, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
+window.__PP = { DRAFT: () => DRAFT, calorieAllowance, estimatedCalorieAllowance, calorieBalance, kcalPerKgForProfile, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
 
 function syncPlannerBadgesQuiet() {
   const ids = [];
