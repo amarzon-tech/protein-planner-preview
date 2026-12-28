@@ -680,6 +680,8 @@ const SEARCH_SYNONYMS = {
   "lamb-keema": "keema kheema mince", "chicken-keema": "keema kheema mince", "chicken-tikka": "tikka",
   "tandoori-chicken": "tandoori", "greek-yogurt": "dahi", "cottage": "cottage cheese",
 };
+// Short complete food words that are prefixes of unrelated words: match the whole word only.
+const EXACT_SEARCH_WORDS = new Set(["roti"]);
 function searchMatches(f, q) {
   const hay = (f.name + " " + f.serving + " " + f.cat + " " + shopName(f) + " " + (SEARCH_SYNONYMS[f.id] || "")).toLowerCase();
   // Match from the start of a word only ("egg" must not match "veggie", "oat" must not match "goat").
@@ -687,7 +689,9 @@ function searchMatches(f, q) {
   return q.split(/\s+/).filter(Boolean).every((w) => {
     const parts = w.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
     if (!parts.length) return hay.includes(w);
-    return parts.every((part) => words.some((hw) => hw.startsWith(part)));
+    return parts.every((part) => EXACT_SEARCH_WORDS.has(part)
+      ? words.some((hw) => hw === part)            // "roti" must not match "rotisserie"
+      : words.some((hw) => hw.startsWith(part)));
   });
 }
 
@@ -935,7 +939,8 @@ const SHOP_NAMES = {
   "soybeans-boiled": "soybeans",
   "soybeans-roasted": "roasted soybeans",
   "tofu-silken-extra-firm": "silken tofu",
-  "tofu-hard": "firm tofu",
+  "tofu-hard": "hard tofu",
+  "baked-beans": "baked beans",
   "tvp-dry": "soya chunks",
   "lentil-curry": "lentils",
   "flaxseed": "ground flaxseed",
@@ -2920,7 +2925,11 @@ function renderMoreTab() {
       el("h2", { text: "About & sources" }),
       el("p", { class: "muted", text: "Protein goals in this app come from published nutrition guidelines. They are for learning only — your care team has the final say." }),
       el("p", { class: "groupNote kidneyNote", text: KIDNEY_CARE_NOTE }),
-      ...sourceItems()
+      ...sourceItems(),
+      el("div", { class: "sourceItem", id: "calorieSourcesAbout" },
+        el("div", { class: "howHead", text: "Calorie allowance & weight-change estimate" }),
+        el("p", { class: "howSmall", text: "For CKD and dialysis, the calorie allowance uses 30 kcal/kg/day, the midpoint of the KDOQI 2020 range of 25–35 kcal/kg/day. For general adult, older adult, athlete (35 kcal/kg/day) and custom goals, the allowance is an educational default, not a guideline value. You can enter your own allowance from your doctor or dietitian." }),
+        el("p", { class: "howSmall", text: "The 30-day weight-change estimate (not shown for CKD or dialysis) uses the 3,500 kcal per lb (7,700 kcal per kg) rule of thumb (Wishnofsky M, American Journal of Clinical Nutrition, 1958). This static rule tends to overestimate real weight change over time as metabolism adapts (Hall KD et al., Quantification of the effect of energy imbalance on bodyweight, Lancet, 2011)." }))
     )
   );
 }
@@ -3128,6 +3137,11 @@ function plateFoodNames(meal) {
   }
   return names;
 }
+function joinAnd(names) {
+  if (names.length <= 1) return names[0] || "";
+  if (names.length === 2) return names[0] + " and " + names[1];
+  return names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
+}
 function joinNames(names) {
   const short = names.map((n) => n.replace(/\s*\(.*?\)\s*/g, " ").replace(/,.*$/, "").trim());
   if (short.length <= 1) return short[0] || "";
@@ -3158,8 +3172,19 @@ function congratsContent(kind, meal) {
 function showCongrats(kind, meal) {
   state.congrats = { kind, meal: meal ?? state.activeMeal, at: Date.now() };
   if (!prefersReducedMotion()) state.celebrateBurst = true;
+  scheduleCongratsDismiss();
+  const app = document.getElementById("app");
+  congratsScrollBase = app ? app.scrollTop : 0;
+}
+let congratsTimer = null;
+let congratsScrollBase = null;
+const CONGRATS_AUTO_DISMISS_MS = 7000;
+function scheduleCongratsDismiss() {
+  clearTimeout(congratsTimer);
+  congratsTimer = setTimeout(() => { if (state.congrats) dismissCongrats(); }, CONGRATS_AUTO_DISMISS_MS);
 }
 function dismissCongrats() {
+  clearTimeout(congratsTimer);
   state.congrats = null;
   const n = document.getElementById("congratsCard");
   if (n) n.remove();
@@ -3699,7 +3724,7 @@ function renderPlay() {
         type: "button", role: "tab", id: `tab-${id}`,
         class: (state.tab === id || (id === "plate" && state.tab === "results") ? "on" : "") + (id === "game" ? " tabPlay" : ""),
         "aria-selected": state.tab === id,
-        onclick: () => { state.tab = id; render(); },
+        onclick: () => { state.tab = id; state.congrats = null; render(); },
         text: label
       })
     )
@@ -3725,7 +3750,7 @@ const GAP_UNDER_G = 3; // show add suggestions when more than 3 g remain
 const GAP_OVER_G = 5;  // show trim suggestions when more than 5 g over
 const MAX_SAVED_DAYS = 30;
 
-const resultsUI = { gapMeal: null, saveOpen: false, saveLabel: "", savedOpen: false, copyMsg: {}, confirmLoad: null, pendingSavedScroll: false };
+const resultsUI = { gapMeal: null, saveOpen: false, saveLabel: "", savedOpen: false, copyMsg: {}, confirmLoad: null, confirmDelete: null, pendingSavedScroll: false };
 
 function r1(n) { return Math.round(n * 10) / 10; }
 function numG(n) { const r = r1(n); return Number.isInteger(r) ? String(r) : r.toFixed(1); }
@@ -3791,12 +3816,16 @@ function coachingCallouts() {
         text: numG(p) + "g of " + t + "g (" + st.pct + "%). " + (pid === "ckd" ? "Nicely planned within your daily target." : "Great planning!") });
     } else if (st.id === "slightover") {
       out.push({ tone: pid === "ckd" ? "warn" : "good", emoji: pid === "ckd" ? "🧭" : "👍", title: "Slightly over target",
-        text: numG(st.diff) + "g over your " + t + "g target. " + (pid === "ckd"
+        text: numG(st.diff) + "g over your " + t + "g target. " + (pid === "dialysis"
+          ? "Nice work meeting your protein goal. People on dialysis usually need plenty of protein."
+          : pid === "ckd"
           ? "For kidney health, staying close to your target matters. A small trim below can bring you right into range."
           : "That's close to your goal.") });
     } else if (st.id === "over") {
       out.push({ tone: "warn", emoji: "🧭", title: numG(st.diff) + "g over your target",
-        text: pid === "ckd"
+        text: pid === "dialysis"
+          ? "You've gone past your " + t + "g protein target. People on dialysis usually need more protein, not less, so this is often fine. Your care team's goal comes first."
+          : pid === "ckd"
           ? "For CKD, going well over the protein target is worth a look. The 1-tap trims below can bring your day back toward " + t + "g. Check with your care team about your goal."
           : "You're above your " + t + "g target. Use a 1-tap trim below if you'd like to come closer." });
     } else {
@@ -3815,7 +3844,7 @@ function coachingCallouts() {
         text: top.label + " has " + Math.round(share * 100) + "% of today's protein. Spreading protein across meals can make each meal more satisfying." });
     }
     if (empty.length) {
-      out.push({ tone: "info", emoji: "🍽️", title: empty.map((r) => r.label).join(" & ") + (empty.length === 1 ? " is" : " are") + " empty",
+      out.push({ tone: "info", emoji: "🍽️", title: joinAnd(empty.map((r) => r.label)) + (empty.length === 1 ? " is" : " are") + " empty",
         text: "Adding some protein to " + (empty.length === 1 ? "it" : "them") + " helps spread your protein through the day." });
     }
     if (share <= 0.5 && !empty.length) {
@@ -3882,15 +3911,26 @@ function gapAddSuggestions(n = 5) {
     if (best) scored.push(best);
   }
   scored.sort((a, b) => b.score - a.score);
+  // Whole foods first: protein powders and shakes (supplements) come after whole-food suggestions,
+  // and at most one supplement is offered. Powders sold as 2 scoops are suggested at 1 scoop.
+  const isSupp = (f) => f.cat === "supplement";
+  const whole = scored.filter((s) => !isSupp(s.f));
+  const supps = scored.filter((s) => isSupp(s.f)).map((s) => {
+    if (/^powder-/.test(s.f.id) && /2 scoops/i.test(s.f.serving) && s.servings === 1) {
+      return { ...s, servings: 0.5, add: r1(s.f.protein * 0.5), after: r1(totals().protein + s.f.protein * 0.5) };
+    }
+    return s;
+  });
   // diversify: at most 2 per browse group
   const out = [], groups = {};
-  for (const s of scored) {
+  for (const s of whole) {
     const g = browseGroup(s.f);
     if ((groups[g] || 0) >= 2) continue;
     groups[g] = (groups[g] || 0) + 1;
     out.push(s);
     if (out.length >= n) break;
   }
+  if (supps.length && out.length < n && (out.length < 3)) out.push(supps[0]);
   return out;
 }
 
@@ -3977,7 +4017,9 @@ function resultGroupOf(f) {
 }
 function prepNoteFor(f) {
   const blob = (f.name + " " + f.serving).toLowerCase();
-  if (isDryIngredient(f) || /\bdry\b|uncooked/.test(blob)) return "Dry / uncooked: cook or prepare before eating";
+  // "dry-roasted" / "dry roasted" nuts and seeds and "cooked, dry heat" fish are ready to eat, not dry ingredients.
+  const cleaned = blob.replace(/\bdry[- ]roasted\b/g, " ").replace(/\bdry heat\b/g, " ");
+  if (isDryIngredient(f) || /\bdry\b|uncooked/.test(cleaned)) return "Dry / uncooked: cook or prepare before eating";
   if (/\bcooked\b|\bprepared\b|\bboiled\b/.test(blob)) return "Cooked / prepared amount";
   if (f.estimate) return "Prepared dish (estimate)";
   return "";
@@ -4027,7 +4069,7 @@ function buildResultsPlanText() {
   lines.push("🍽️ My Protein Planner Day Plan" + (DRAFT ? " (DRAFT)" : ""));
   lines.push(new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" }));
   lines.push("Profile: " + (p ? p.label : "—") + " · Diet list: " + ((CONTENT.foodSets[state.foodSet] || {}).label || state.foodSet));
-  if (state.weightKg) lines.push("Weight: " + Math.round(kgToLb(state.weightKg)) + " lb (" + r1(state.weightKg) + " kg)");
+  if (state.weightKg) lines.push("Weight: " + weightBothUnits());
   lines.push("Daily protein target: " + (target != null ? target + "g" : "—"));
   lines.push("Total protein: " + numG(t.protein) + "g" + (target ? " (" + st.pct + "% of target) · " + st.label : ""));
   lines.push("Total calories: " + calorieText(cals));
@@ -4083,9 +4125,21 @@ function defaultSavedLabel() {
   const set = (CONTENT.foodSets[state.foodSet] || {}).short || "";
   return "Day " + n + (set ? " · " + set : "");
 }
+function savedDaySignature(foodSet, mealSlots, plan) {
+  return foodSet + "|" + mealSlots + "|" + (plan || []).map((x) => x.id + ":" + r1(x.servings) + ":" + (x.meal ?? 0)).sort().join(",");
+}
 function saveThisDay(label) {
   if (!state.plan.length) return;
   const list = loadSavedDays();
+  const sig = savedDaySignature(state.foodSet, state.mealSlots, state.plan);
+  const dup = list.find((d) => savedDaySignature(d.foodSet, d.mealSlots, d.plan) === sig);
+  if (dup) {
+    resultsUI.saveOpen = false; resultsUI.saveLabel = ""; resultsUI.savedOpen = true;
+    flash("This day is already saved as “" + dup.label + "”.");
+    render();
+    return;
+  }
+  const droppingOldest = list.length >= MAX_SAVED_DAYS;
   const cals = calorieTotals();
   list.unshift({
     id: "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -4098,18 +4152,24 @@ function saveThisDay(label) {
   });
   const ok = storeSavedDays(list);
   resultsUI.saveOpen = false; resultsUI.saveLabel = "";
-  flash(ok ? "Day saved on this device." : "Couldn't save on this device.");
+  flash(!ok ? "Couldn't save on this device." : droppingOldest ? "Day saved. You have " + MAX_SAVED_DAYS + " saved days, so the oldest one was removed." : "Day saved on this device.");
+  render();
+}
+function askDeleteSavedDay(id) {
+  resultsUI.confirmDelete = id; resultsUI.confirmLoad = null; resultsUI.savedOpen = true;
   render();
 }
 function deleteSavedDay(id) {
   storeSavedDays(loadSavedDays().filter((d) => d.id !== id));
+  resultsUI.confirmDelete = null;
   flash("Saved day deleted.");
   render();
 }
 function loadSavedDay(id, force) {
   const d = loadSavedDays().find((x) => x.id === id);
   if (!d) return;
-  if (state.plan.length && !force) { resultsUI.confirmLoad = id; resultsUI.savedOpen = true; render(); return; }
+  const switchesDiet = ["us", "veg", "desi", "desinv"].includes(d.foodSet) && d.foodSet !== state.foodSet;
+  if (!force && (state.plan.length || switchesDiet)) { resultsUI.confirmLoad = id; resultsUI.confirmDelete = null; resultsUI.savedOpen = true; render(); return; }
   resultsUI.confirmLoad = null;
   state.plan = (d.plan || []).filter((x) => foodById(x.id)).map((x) => ({ id: x.id, servings: x.servings, meal: Math.min(x.meal ?? 0, 5) }));
   if (d.mealSlots) state.mealSlots = Math.min(6, Math.max(2, d.mealSlots));
@@ -4164,7 +4224,7 @@ function resultsGauge(st, target, protein) {
    - Active / athlete: 35 kcal/kg/day (educational default within common athlete energy ranges).
    Deficit / surplus = allowance − day's total calories (USDA kcal from the app's food database). */
 const KCAL_PER_KG = { ckd: 30, dialysis: 30, general: 30, older: 30, athlete: 35, custom: 30 };
-const KCAL_ALLOW_MIN = 500, KCAL_ALLOW_MAX = 6000;
+const KCAL_ALLOW_MIN = 1200, KCAL_ALLOW_MAX = 6000; // floor raised from 500 to 1,200 kcal/day (Dr D, Dec 28 2026)
 const KCAL_ON_TARGET = 50;
 
 function kcalPerKgForProfile() { return KCAL_PER_KG[state.profileId] ?? 30; }
@@ -4187,7 +4247,7 @@ function allowanceSourceText() {
   const kg = Math.round(state.weightKg * 10) / 10;
   const kidney = state.profileId === "ckd" || state.profileId === "dialysis";
   return "Weight estimate: " + kg + " kg × " + kcalPerKgForProfile() + " kcal/kg/day" + (p ? " (" + p.label + ")" : "")
-    + (kidney ? " · KDOQI 2020 range 25–35 kcal/kg/day" : "");
+    + (kidney ? " · KDOQI 2020 range 25–35 kcal/kg/day" : " · educational default (see Sources)");
 }
 function calorieBalance() {
   const cals = calorieTotals();
@@ -4210,15 +4270,31 @@ function calorieBalanceNote() {
    "3,500 kcal ≈ 1 lb" rule of thumb; 7,700 kcal ≈ 1 kg). Below allowance → loss; above → gain.
    Within ±50 kcal/day of the allowance (the same band as "On target") → roughly weight-neutral. */
 const KCAL_PER_LB = 3500, KCAL_PER_KG_BODY = 7700, WEIGHT_PROJ_DAYS = 30;
-const WEIGHT_DISCLAIMER = "Rough educational estimate (3,500 kcal/lb · 7,700 kcal/kg over 30 days). Actual weight change varies with metabolism, activity, hydration, and lean vs. fat mass — not medical advice.";
-const WEIGHT_DISCLAIMER_KIDNEY = " In kidney disease, fluid balance can shift scale weight, so review any intentional weight-loss goal with your nephrologist or renal dietitian.";
+const WEIGHT_LOSS_DISCLAIMER = "Weight-loss disclaimer: This is an educational rough estimate only. The static 3,500 kcal/lb (7,700 kcal/kg) rule of thumb tends to overestimate real weight change over time as metabolism adapts. Real weight change varies with metabolism, activity, hydration, and lean vs. fat mass. This is not medical advice — check with a clinician or dietitian before starting a weight-loss plan.";
+const WEIGHT_LOSS_CAUTION_KIDNEY = "Weight-loss caution: In kidney disease, intentional weight loss or large calorie deficits can risk muscle loss and protein-energy wasting. Fluid balance affects scale weight. Review any weight-loss goal with your nephrologist or renal dietitian.";
+const WEIGHT_SOURCES = "Sources: KDOQI 2020 Clinical Practice Guideline for Nutrition in CKD (energy 25–35 kcal/kg/day). 3,500 kcal/lb rule: Wishnofsky M, Am J Clin Nutr, 1958. Limits of the static rule: Hall KD et al., Lancet, 2011.";
+const PARTIAL_DAY_NOTE = "Add the rest of your day's meals to see a 30-day weight estimate.";
+function isKidneyProfile() { return state.profileId === "ckd" || state.profileId === "dialysis"; }
+/** Dr D, Dec 28 2026: no 1-month weight projection on CKD / dialysis profiles. */
+function weightProjectionHidden() { return isKidneyProfile(); }
 function weightProjectionDisclaimer() {
-  const kidney = state.profileId === "ckd" || state.profileId === "dialysis";
-  return WEIGHT_DISCLAIMER + (kidney ? WEIGHT_DISCLAIMER_KIDNEY : "");
+  return isKidneyProfile() ? WEIGHT_LOSS_CAUTION_KIDNEY : WEIGHT_LOSS_DISCLAIMER;
+}
+/** A day looks complete for the 30-day estimate: at least 2 different meals have food, and
+    either at least 600 kcal or at least 50% of the protein target is on the plate. */
+function dayLooksCompleteForProjection() {
+  const meals = new Set(state.plan.map((x) => x.meal ?? 0));
+  if (meals.size < 2) return false;
+  const cals = calorieTotals();
+  const t = dailyTarget();
+  const pct = t ? totals().protein / t : 0;
+  return cals.kcal >= 600 || pct >= 0.5;
 }
 function weightProjection() {
   const b = calorieBalance();
   if (b.id === "na") return { id: "na", text: "" };
+  if (weightProjectionHidden()) return { id: "hidden", text: "" };
+  if (!dayLooksCompleteForProjection()) return { id: "partial", text: PARTIAL_DAY_NOTE };
   if (b.id === "on") return { id: "on", text: "Roughly weight-neutral over 30 days" };
   const monthlyKcal = (b.cals.kcal - b.allow) * WEIGHT_PROJ_DAYS; // negative = deficit
   const lb = (Math.abs(monthlyKcal) / KCAL_PER_LB).toFixed(1);
@@ -4283,12 +4359,20 @@ function resultsCalorieCard() {
     allowanceSourceText() ? el("p", { class: "tiny muted", id: "calAllowSource", text: allowanceSourceText() }) : null,
     bal,
     ...notes.map((n) => el("p", { class: "tiny muted", text: n })),
-    (() => { const wp = weightProjection(); if (wp.id === "na") return null;
+    (() => { const wp = weightProjection();
+      if (wp.id === "hidden") return b.id === "na" ? null : el("div", { class: "weightProj wp-kidney", id: "kidneyCalorieNote" },
+        el("div", { class: "wpTitle", text: "🩺 Calories and kidney nutrition" }),
+        el("p", { class: "wlDisc", id: "weightLossDisclaimer", text: WEIGHT_LOSS_CAUTION_KIDNEY }));
+      if (wp.id === "na") return null;
+      if (wp.id === "partial") return el("div", { class: "weightProj wp-partial", id: "weightProjection" },
+        el("div", { class: "wpTitle", text: "⚖️ 1-month estimated weight change" }),
+        el("p", { class: "wpPartial", id: "weightProjectionPartial", text: PARTIAL_DAY_NOTE }),
+        el("p", { class: "wlDisc", id: "weightLossDisclaimer", text: WEIGHT_LOSS_DISCLAIMER }));
       return el("div", { class: "weightProj wp-" + wp.id, id: "weightProjection" },
         el("div", { class: "wpTitle", text: "⚖️ 1-month estimated weight change" }),
         el("div", { class: "wpValue", id: "weightProjectionValue", text: wp.text }),
         missingNames.length ? el("p", { class: "tiny muted", text: "This estimate uses the calorie total above, which leaves out: " + missingNames.join(", ") + "." }) : null,
-        el("p", { class: "disclaimer wpDisc", id: "weightProjectionDisclaimer", text: weightProjectionDisclaimer() })); })(),
+        el("p", { class: "wlDisc", id: "weightLossDisclaimer", text: WEIGHT_LOSS_DISCLAIMER })); })(),
     el("div", { class: "calAllowEdit" },
       editOpen ? el("div", { class: "calAllowForm", id: "calAllowForm" },
         el("label", { class: "tiny", for: "calAllowInput", text: "Custom allowance (kcal/day)" }),
@@ -4309,7 +4393,8 @@ function resultsCalorieCard() {
           onclick: () => { resultsUI.allowEdit = true; render(); const i = document.getElementById("calAllowInput"); if (i) i.focus(); },
           text: "✏️ Custom allowance (from my doctor or dietitian)" })
     ),
-    el("p", { class: "disclaimer", id: "calBalanceNote", text: calorieBalanceNote() })
+    isKidneyProfile() ? null : el("p", { class: "disclaimer", id: "calBalanceNote", text: calorieBalanceNote() }),
+    el("p", { class: "tiny muted", id: "calorieSources", text: WEIGHT_SOURCES })
   );
 }
 
@@ -4321,12 +4406,25 @@ function calorieBalanceLines() {
   const missingNames = missingKcalNames();
   if (missingNames.length) lines.push("No USDA calorie value for: " + missingNames.join(", ") + ".");
   const wp = weightProjection();
-  if (wp.id !== "na") {
+  if (wp.id === "hidden") {
+    if (b.id !== "na") lines.push(WEIGHT_LOSS_CAUTION_KIDNEY);
+  } else if (wp.id === "partial") {
+    lines.push("1-month estimated weight change: " + PARTIAL_DAY_NOTE);
+    lines.push(WEIGHT_LOSS_DISCLAIMER);
+  } else if (wp.id !== "na") {
     lines.push("1-month estimated weight change: " + wp.text + (missingNames.length ? " (leaves out the foods with no USDA calorie value listed above)" : ""));
-    lines.push(weightProjectionDisclaimer());
+    lines.push(WEIGHT_LOSS_DISCLAIMER);
   }
-  lines.push(calorieBalanceNote());
+  if (!isKidneyProfile()) lines.push(calorieBalanceNote());
+  lines.push(WEIGHT_SOURCES);
   return lines;
+}
+
+/** Weight in both units, with the user's selected unit first. */
+function weightBothUnits() {
+  if (!state.weightKg) return "";
+  const lb = Math.round(kgToLb(state.weightKg)) + " lb", kg = r1(state.weightKg) + " kg";
+  return state.weightUnit === "kg" ? kg + " (" + lb + ")" : lb + " (" + kg + ")";
 }
 
 function resultsSummaryCard() {
@@ -4340,7 +4438,7 @@ function resultsSummaryCard() {
   return el("section", { class: "card resHero status-" + st.id, id: "resultsSummary" },
     el("div", { class: "resHeroTop" },
       el("div", { class: "resKicker", text: "Your Day Plan & Results" }),
-      el("h2", { class: "resTitle", id: "resultsTitle", text: st.id === "hit" ? "Wonderful! You hit your target 🎉" : st.id === "slightover" ? "Nicely done, almost exactly on target!" : st.id === "over" ? "Your day plan is ready" : "Your day plan is ready 💪" })
+      el("h2", { class: "resTitle", id: "resultsTitle", text: st.id === "hit" ? "Wonderful! You hit your target 🎉" : st.id === "slightover" ? "Nicely done, almost exactly on target!" : st.id === "over" ? "Your day plan is ready" : st.pct < 70 ? "Your day so far" : "Keep building your day 💪" })
     ),
     el("div", { class: "resHeroRow" },
       resultsGauge(st, t, tot.protein),
@@ -4353,7 +4451,7 @@ function resultsSummaryCard() {
       )
     ),
     note ? el("p", { class: "tiny muted resCalNote", id: "resultsCalNote", text: note }) : null,
-    el("div", { class: "resMeta", text: (p ? p.label : "") + " · " + ((CONTENT.foodSets[state.foodSet] || {}).label || "") + (state.weightKg ? " · " + Math.round(kgToLb(state.weightKg)) + " lb" : "") })
+    el("div", { class: "resMeta", text: (p ? p.label : "") + " · " + ((CONTENT.foodSets[state.foodSet] || {}).label || "") + (state.weightKg ? " · " + weightBothUnits() : "") })
   );
 }
 
@@ -4429,6 +4527,13 @@ function resultsGapCard() {
     );
   }
   if (st.id === "over" || (st.id === "slightover" && st.diff > GAP_OVER_G)) {
+    if (state.profileId === "dialysis") {
+      // Dialysis patients typically need higher protein: no trim nudges; acknowledge positively.
+      return el("section", { class: "card resGap resGapDone", id: "resultsGap" },
+        el("h3", { class: "resH", text: "✅ You've met your protein target" }),
+        el("p", { class: "muted", text: "Your day is " + numG(totals().protein) + "g of protein, " + numG(st.diff) + "g above your " + t + "g target. People on dialysis usually need more protein, not less. Follow the goal from your care team." })
+      );
+    }
     const trims = gapTrimSuggestions(4);
     return el("section", { class: "card resGap", id: "resultsGap" },
       el("h3", { class: "resH", text: "✂️ Ease back toward " + t + "g · " + numG(st.diff) + "g over" }),
@@ -4506,6 +4611,12 @@ function savedDaysList() {
     const set = CONTENT.foodSets[d.foodSet] || {};
     const cals = d.kcalMissing && d.kcalMissing >= (d.plan || []).length ? "calories not listed" : (d.kcalEstimated ? "≈" : "") + Number(d.kcal || 0).toLocaleString("en-US") + " kcal";
     const confirming = resultsUI.confirmLoad === d.id;
+    const deleting = resultsUI.confirmDelete === d.id;
+    const switchesDiet = ["us", "veg", "desi", "desinv"].includes(d.foodSet) && d.foodSet !== state.foodSet;
+    const curLabel = (CONTENT.foodSets[state.foodSet] || {}).label || state.foodSet;
+    const savedLabel = set.label || d.foodSet;
+    const confirmText = (switchesDiet ? "This saved day uses " + savedLabel + " and will switch your current " + curLabel + " diet list. " : "")
+      + (state.plan.length ? "Replace today's plate?" : "Continue?");
     return el("div", { class: "savedItem", dataset: { id: d.id } },
       el("div", { class: "savedBody" },
         el("div", { class: "savedLabel", text: d.label }),
@@ -4514,12 +4625,17 @@ function savedDaysList() {
       ),
       confirming
         ? el("div", { class: "savedActions" },
-            el("span", { class: "tiny", text: "Replace today's plate?" }),
-            el("button", { class: "btn btnPrimary savedBtn", type: "button", id: "confirmLoad-" + d.id, onclick: () => loadSavedDay(d.id, true), text: "Replace" }),
+            el("span", { class: "tiny savedConfirmText", id: "confirmLoadText-" + d.id, text: confirmText }),
+            el("button", { class: "btn btnPrimary savedBtn", type: "button", id: "confirmLoad-" + d.id, onclick: () => loadSavedDay(d.id, true), text: state.plan.length ? "Replace" : "Continue" }),
             el("button", { class: "btn btnGhost savedBtn", type: "button", onclick: () => { resultsUI.confirmLoad = null; render(); }, text: "Cancel" }))
+        : deleting
+        ? el("div", { class: "savedActions" },
+            el("span", { class: "tiny savedConfirmText", id: "confirmDeleteText-" + d.id, text: "Delete this saved day?" }),
+            el("button", { class: "btn btnGhost savedBtn danger", type: "button", id: "confirmDelete-" + d.id, onclick: () => deleteSavedDay(d.id), text: "Delete" }),
+            el("button", { class: "btn btnGhost savedBtn", type: "button", id: "cancelDelete-" + d.id, onclick: () => { resultsUI.confirmDelete = null; render(); }, text: "Keep" }))
         : el("div", { class: "savedActions" },
             el("button", { class: "btn btnPrimary savedBtn", type: "button", id: "loadDay-" + d.id, onclick: () => loadSavedDay(d.id, false), text: "Load Day" }),
-            el("button", { class: "btn btnGhost savedBtn danger", type: "button", id: "deleteDay-" + d.id, "aria-label": "Delete " + d.label, onclick: () => deleteSavedDay(d.id), text: "Delete" }))
+            el("button", { class: "btn btnGhost savedBtn danger", type: "button", id: "deleteDay-" + d.id, "aria-label": "Delete " + d.label, onclick: () => askDeleteSavedDay(d.id), text: "Delete" }))
     );
   }));
 }
@@ -4538,7 +4654,7 @@ function resultsSavedCard() {
       : el("button", { class: "btn btnPrimary btnBlock", type: "button", id: "saveDayBtn",
           onclick: () => { resultsUI.saveOpen = true; resultsUI.saveLabel = defaultSavedLabel(); render(); const i = document.getElementById("saveDayLabel"); if (i) { i.focus(); i.select(); } },
           text: "💾 Save This Day" })) : null,
-    el("p", { class: "tiny muted", text: "Saved on this device only — never uploaded." }),
+    el("p", { class: "tiny muted", id: "savedDaysCapNote", text: "Saved on this device only — never uploaded. Saves up to " + MAX_SAVED_DAYS + " days on this device." }),
     el("button", { class: "linkish", type: "button", id: "toggleSavedBtn", "aria-expanded": resultsUI.savedOpen ? "true" : "false",
       onclick: () => { resultsUI.savedOpen = !resultsUI.savedOpen; render(); },
       text: (resultsUI.savedOpen ? "Hide" : "Show") + " saved days (" + loadSavedDays().length + ")" }),
@@ -4567,7 +4683,7 @@ function renderResultsTab() {
       ),
       el("section", { class: "card", id: "resultsSaved" },
         el("h3", { class: "resH", text: "⭐ Saved days · weekly rotation" }),
-        el("p", { class: "tiny muted", text: "Saved on this device only — never uploaded." }),
+        el("p", { class: "tiny muted", text: "Saved on this device only — never uploaded. Saves up to " + MAX_SAVED_DAYS + " days on this device." }),
         savedDaysList())
     );
   }
@@ -4605,7 +4721,7 @@ function printPlanSheet() {
     el("table", { class: "ppInfo" }, el("tbody", {},
       el("tr", {}, el("th", { text: "Profile" }), el("td", { text: p ? p.label : "—" }),
         el("th", { text: "Diet list" }), el("td", { text: (CONTENT.foodSets[state.foodSet] || {}).label || state.foodSet })),
-      el("tr", {}, el("th", { text: "Weight" }), el("td", { text: state.weightKg ? Math.round(kgToLb(state.weightKg)) + " lb (" + r1(state.weightKg) + " kg)" : "—" }),
+      el("tr", {}, el("th", { text: "Weight" }), el("td", { text: state.weightKg ? weightBothUnits() : "—" }),
         el("th", { text: "Daily protein target" }), el("td", { text: target != null ? target + " g" + (state.targetMode === "custom" ? " (entered goal)" : "") : "—" })),
       el("tr", {}, el("th", { text: "Total protein" }), el("td", { text: numG(t.protein) + " g" + (target ? " (" + st.pct + "% of target, " + st.label.toLowerCase() + ")" : "") }),
         el("th", { text: "Total calories" }), el("td", { text: calorieText(cals) + (p && p.show_minerals ? " · Sodium " + t.sodium + " mg" : "") }))
@@ -4619,10 +4735,15 @@ function printPlanSheet() {
         b.id !== "na" ? el("b", { text: "Balance: " }) : "",
         b.id !== "na" ? b.label + " (" + b.sub + ")" : "",
         miss.length ? " · No USDA calorie value for: " + miss.join(", ") + "." : "",
-        (() => { const wp = weightProjection(); if (wp.id === "na") return "";
+        (() => { const wp = weightProjection();
+          if (wp.id === "hidden") return b.id === "na" ? "" : [el("br"), el("b", { class: "ppWl", text: WEIGHT_LOSS_CAUTION_KIDNEY })];
+          if (wp.id === "na") return "";
+          if (wp.id === "partial") return [el("br"), el("b", { text: "1-month estimated weight change: " }), PARTIAL_DAY_NOTE,
+            el("br"), el("b", { class: "ppWl", text: WEIGHT_LOSS_DISCLAIMER })];
           return [el("br"), el("b", { text: "1-month estimated weight change: " }), wp.text + (miss.length ? " (leaves out the foods with no USDA calorie value above)" : ""),
-            el("br"), weightProjectionDisclaimer()]; })(),
-        el("br"), calorieBalanceNote()); })(),
+            el("br"), el("b", { class: "ppWl", text: WEIGHT_LOSS_DISCLAIMER })]; })(),
+        isKidneyProfile() ? "" : [el("br"), calorieBalanceNote()],
+        el("br"), el("span", { class: "ppSrc", text: WEIGHT_SOURCES })); })(),
     el("h2", { text: "Meals" }),
     el("table", { class: "ppMeals" },
       el("colgroup", {}, el("col", { style: { width: "20%" } }), el("col", { style: { width: "36%" } }), el("col", { style: { width: "32%" } }), el("col", { style: { width: "12%" } })),
@@ -4719,6 +4840,7 @@ function render() {
       state.celebrateBurst = false;
     }
     document.body.append(congratsCard());
+    if (!congratsTimer) scheduleCongratsDismiss();
   } else if (state.congrats && state.screen !== "play") {
     state.congrats = null;
   }
@@ -4794,7 +4916,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-window.__PP = { DRAFT: () => DRAFT, weightProjection, weightProjectionDisclaimer, calorieAllowance, estimatedCalorieAllowance, calorieBalance, kcalPerKgForProfile, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
+window.__PP = { dayLooksCompleteForProjection, DRAFT: () => DRAFT, weightProjection, weightProjectionDisclaimer, calorieAllowance, estimatedCalorieAllowance, calorieBalance, kcalPerKgForProfile, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
 
 function syncPlannerBadgesQuiet() {
   const ids = [];
@@ -4818,6 +4940,14 @@ function syncHeroCompact() {
   if (!syncHeroCompact.bound) {
     syncHeroCompact.bound = true;
     app.addEventListener("scroll", () => syncHeroCompact(), { passive: true });
+    // Congratulations card never blocks the food list: dismiss it once the user scrolls.
+    app.addEventListener("scroll", () => {
+      if (!state.congrats) return;
+      const c = document.getElementById("congratsCard");
+      if (!c) return;
+      if (congratsScrollBase == null) { congratsScrollBase = app.scrollTop; return; }
+      if (Math.abs(app.scrollTop - congratsScrollBase) > 24) dismissCongrats();
+    }, { passive: true });
     window.addEventListener("resize", () => syncHeroCompact(), { passive: true });
   }
   const hero = app.querySelector(".hero");

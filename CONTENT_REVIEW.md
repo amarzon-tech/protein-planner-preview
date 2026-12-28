@@ -3524,13 +3524,13 @@ Dr D asked (Dec 27 call) for: 5 estimated Desi dishes (tandoori chicken, chicken
 |---|---:|---:|
 | All foods | 256 | **350** |
 | Everyday US | 228 | **295** |
-| Vegetarian | 172 | **236** |
+| Vegetarian | 172 | **236** (Dec 27 count; now **226** after the Dec 28 vegetarian audit removed 10 meat/poultry/fish items, see below) |
 | Desi vegetarian | 132 | **145** |
 | Desi non-veg | 210 | **247** |
 
 New foods: **94** = **77 USDA records** + **17 estimated dishes**. All 256 earlier foods are kept; only display labels changed on the dal/legume/grain entries listed below (grams and nutrients unchanged, checked by script).
 
-Calories below are per serving, for review only. The app does not track calories, except that estimated dishes show "Estimated from USDA ingredients · ≈N kcal" on the card so the estimate is transparent. Potassium and phosphorus are not tracked or shown.
+Calories below are per serving, for review only. *(Updated Dec 28 2026: since the Day Plan & Results screen was added, the app shows calorie totals for the plate, a calorie allowance and deficit/surplus; estimated dishes also show "Estimated from USDA ingredients · ≈N kcal" on the card.)* Potassium and phosphorus are not tracked or shown.
 
 ### New USDA foods (77), verified against `/workspace/pp-db-work/fdc.sqlite`
 
@@ -3907,7 +3907,7 @@ New legume/grain entries added today also say cooked, dry/uncooked, or prepared 
 ### UI changes (no nutrient changes)
 
 - Brighter palette: violet, pink and orange background with sunny yellow highlights; orange-pink primary and + buttons; purple category/diet selection; gold protein badges. Text stays dark on white cards for contrast.
-- Plate congratulations card: appears when a meal reaches its protein share, when the daily goal is reached, or when "✓ Done with my plate" is tapped on the Plate tab. Message names the foods on the plate and the protein. Buttons: "See my plate", "Keep building", and ✕. Non-blocking (no overlay). Confetti burst unless the device asks for reduced motion; with reduced motion the card shows without animation.
+- Plate congratulations card: appears when a meal reaches its protein share, when the daily goal is reached, or when "✓ Done with my plate" is tapped on the Plate tab. Message names the foods on the plate and the protein. Buttons: "See my day plan", "Keep building", and ✕. *(Updated Dec 28 2026: taps on the card body now pass through to the buttons underneath, and the card dismisses on scroll, on a tab change, or after 7 seconds.)* Confetti burst unless the device asks for reduced motion; with reduced motion the card shows without animation.
 - Browsing: new "⭐ Popular picks" category with 16 everyday starter foods per diet; search also matches common names (dal, rajma, chana, dahi, keema, anda, tikka, tandoori). Serving text now wraps instead of being cut off with "…".
 - Estimate badge + "Estimated from USDA ingredients" line on estimated dishes (browse cards, top picks, Plate list).
 
@@ -4337,3 +4337,35 @@ Shown inside the “Calories: allowance & deficit / surplus” card, and repeate
 - Caveat for review: the 3,500 kcal/lb rule assumes a constant deficit and overestimates long-term change because energy needs fall as weight changes; the 30-day window limits this, but please decide whether the wording is acceptable.
 
 - [ ] 1-month weight-change projection (3,500 kcal/lb · 7,700 kcal/kg) and disclaimer wording accepted
+
+## Dec 28 2026 update: App Critic fixes and Dr D's decisions (DRAFT — NEEDS DR D SIGN-OFF)
+
+Dr D approved (Dec 28 2026) applying all 10 UX and bug fixes from the App Critic re-review of e4c9500, and made four medical decisions. All changes are on expand-food-database only; main is untouched and DRAFT = true stays on. Protein math and profile rates are unchanged.
+
+### Dr D's medical decisions (Dec 28 2026)
+
+1. **No 1-month weight-change projection for CKD or dialysis.** On CKD and dialysis profiles the 30-day weight projection is hidden in the Results calorie card, in Copy Plan Text, and in the 1-page Print/PDF. Those profiles still see total calories, the calorie allowance (KDOQI 2020 25–35 kcal/kg/day; default 30 kcal/kg/day) and the deficit/surplus, plus this prominent caution: “Weight-loss caution: In kidney disease, intentional weight loss or large calorie deficits can risk muscle loss and protein-energy wasting. Fluid balance affects scale weight. Review any weight-loss goal with your nephrologist or renal dietitian.”
+2. **Custom calorie allowance floor raised from 500 to 1,200 kcal/day.** Valid range is now 1,200–6,000 kcal/day. Values outside it are rejected with “Enter a daily calorie allowance between 1,200 and 6,000 kcal.” A previously saved custom value below 1,200 is ignored and the weight estimate is used.
+3. **No trim nudges for dialysis when over target.** When a dialysis plate is over or slightly over the protein target, the coaching acknowledges it positively (“Nice work meeting your protein goal. People on dialysis usually need plenty of protein.” / “People on dialysis usually need more protein, not less…”) and the 1-tap trim list is not shown. CKD keeps its gentle over-target coaching and trim options.
+4. **3,500 kcal/lb caveat and citations.** On non-CKD profiles the disclaimer under the projection now reads: “Weight-loss disclaimer: This is an educational rough estimate only. The static 3,500 kcal/lb (7,700 kcal/kg) rule of thumb tends to overestimate real weight change over time as metabolism adapts. Real weight change varies with metabolism, activity, hydration, and lean vs. fat mass. This is not medical advice — check with a clinician or dietitian before starting a weight-loss plan.” It is shown prominently (highlighted box) right under the projection in the Results card, and repeated in Copy Plan Text and Print/PDF. Sources are shown in the calorie card and under More → About & sources: KDOQI 2020 Clinical Practice Guideline for Nutrition in CKD (energy 25–35 kcal/kg/day); Wishnofsky M, Am J Clin Nutr, 1958 (3,500 kcal/lb rule); Hall KD et al., Lancet, 2011 (limits of the static rule). The general, older adult, athlete and custom defaults are labeled “educational default” in the app.
+
+### UX and bug fixes
+
+1. **Congratulations card:** taps on the card body pass through to the buttons underneath; only the card's own buttons take taps. It dismisses on scroll, on switching tabs, or after 7 seconds. (Note: after a meal is complete, the + buttons on the Build list are disabled until the next meal is chosen; this is the existing meal-complete behavior, not the card.)
+2. **Partial plates (non-CKD profiles):** the 30-day weight projection is shown only when at least 2 different meals have food and either at least 600 kcal or at least 50% of the protein target is on the plate. Otherwise the card, Copy Plan Text and Print/PDF say “Add the rest of your day's meals to see a 30-day weight estimate.” The weight-loss disclaimer is still shown.
+3. **Primary button contrast:** the orange-pink gradient (#f97316 → #ec4899) is now burnt orange → berry (#c2410c → #be185d), so white text is at least 4.5:1 across the button.
+4. **Prep notes:** “Peanuts, dry-roasted”, other dry-roasted nuts and seeds, and “cooked, dry heat” fish no longer get “Dry / uncooked: cook or prepare before eating”. Dry/uncooked ingredients (oats, quinoa, besan, chana dal, soya chunks) keep the note.
+5. **Saved days:** Delete now asks “Delete this saved day?” with Delete / Keep. Saving a plate identical to an already saved day is skipped with “This day is already saved as …”. The card notes “Saves up to 30 days on this device”, and when the 31st save drops the oldest day the message says so. Loading a saved day from a different diet list asks first, e.g. “This saved day uses Desi non-veg and will switch your current … diet list.”
+6. **Small labels:** “Top picks for this meal”, the selected diet and “All” counts, inactive tabs, the header target button, meal chip labels and “Food list” were darkened to at least 4.5:1; the Estimate badge is now 12 px.
+7. **Close the gap:** whole foods are suggested first. At most one protein powder or shake is offered, placed after the whole-food suggestions, and a powder sold as 2 scoops is suggested at 1 scoop.
+8. **Wording and units:** the Results title says “Your day so far” when under 70% of the protein target and “Keep building your day” when under target but at least 70%. Empty-meal notes use commas and “and” (“Lunch, Dinner, and Snack 1 are empty”). When kg is selected, kg is shown first in the Results summary line, Copy Plan Text and Print/PDF.
+9. **Search:** “roti” now matches only the whole word roti, so it no longer returns rotisserie chicken; “rotis…” still finds rotisserie. Grocery search names: baked beans → “baked beans”, hard tofu → “hard tofu”.
+10. **This file:** stale Dec 27 text corrected (Vegetarian count; “the app does not track calories”), and Dr D's Dec 28 decisions recorded above.
+
+Still open for Dr D (not changed): weight basis (actual vs ideal/adjusted), CKD with diabetes 0.6–0.8 g/kg, dry ingredients shown as foods, “Egg white, raw” as a top pick, the even meal split, the 3 granola bars without USDA kcal, and sweet lassi sugar not counted.
+
+- [ ] Dec 28 App Critic fixes accepted
+- [ ] CKD/dialysis: no weight projection; kidney weight-loss caution wording accepted
+- [ ] Custom calorie floor 1,200 kcal/day accepted
+- [ ] Dialysis over-target: no trim nudges, positive wording accepted
+- [ ] Weight-loss disclaimer with 3,500 kcal/lb caveat and citations accepted
