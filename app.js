@@ -2729,8 +2729,11 @@ function renderAddTab() {
         el("h2", { text: "You finished today's plan" }),
         el("p", { class: "muted", text: "Nice work. Share your plan, or shop for today's groceries." }),
         shareActionsRow(),
+        el("button", { class: "btn btnPrimary btnBlock", type: "button", id: "doneSeePlanBtn",
+          onclick: () => openResults(), text: "✓ Finish & See My Plan" }),
         el("button", { class: "btn btnGhost btnBlock", type: "button", id: "viewPlateBtn",
-          onclick: () => { state.tab = "plate"; render(); }, text: "See your plate" })
+          onclick: () => { state.tab = "plate"; render(); }, text: "See your plate" }),
+        savedDaysEntry("done")
       )
     );
   }
@@ -2817,7 +2820,8 @@ function renderAddTab() {
     setSwitch(),
     guide,
     groceryBar(),
-    browse
+    browse,
+    loadSavedDays().length ? savedDaysEntry("build") : null
   );
 }
 
@@ -2862,7 +2866,8 @@ function renderPlateTab() {
       list
     ),
     state.plan.length ? el("button", { class: "btn btnPrimary btnBlock plateDoneBtn", type: "button", id: "plateDoneBtn",
-      onclick: () => { showCongrats(dayComplete() ? "goal" : "done"); render(); }, text: "✓ Done with my plate" }) : null,
+      onclick: () => openResults(), text: dayComplete() ? "✓ Finish & See My Plan" : "📋 See My Day Plan" }) : null,
+    savedDaysEntry("plate"),
     state.plan.length ? el("div", { class: "card", id: "shareCardPlate" },
       el("div", { class: "suggestLabel", text: "Share & shop" }),
       shareActionsRow()
@@ -3167,7 +3172,7 @@ function congratsCard() {
       el("p", { class: "congratsMsg", text: info.msg }),
       el("div", { class: "congratsActions" },
         el("button", { class: "btn btnPrimary congratsBtn", type: "button", id: "congratsPlateBtn",
-          onclick: () => { state.congrats = null; state.tab = "plate"; render(); }, text: "See my plate" }),
+          onclick: () => openResults(), text: "See my day plan" }),
         el("button", { class: "btn btnGhost congratsBtn", type: "button", id: "congratsKeepBtn",
           onclick: () => dismissCongrats(), text: "Keep building" })
       )
@@ -3688,7 +3693,7 @@ function renderPlay() {
     ...[["add", "Build"], ["game", "🎮 Play"], ["plate", "Plate"], ["more", "More"]].map(([id, label]) =>
       el("button", {
         type: "button", role: "tab", id: `tab-${id}`,
-        class: (state.tab === id ? "on" : "") + (id === "game" ? " tabPlay" : ""),
+        class: (state.tab === id || (id === "plate" && state.tab === "results") ? "on" : "") + (id === "game" ? " tabPlay" : ""),
         "aria-selected": state.tab === id,
         onclick: () => { state.tab = id; render(); },
         text: label
@@ -3698,8 +3703,751 @@ function renderPlay() {
   const body = state.tab === "add" ? renderAddTab()
     : state.tab === "game" ? renderGameTab()
     : state.tab === "plate" ? renderPlateTab()
+    : state.tab === "results" ? renderResultsTab()
     : renderMoreTab();
   return [tabs, body];
+}
+
+
+/* ---------- 📋 Day Plan & Results hub (draft, Dec 28 2026) ----------
+   Replaces the quick-dismiss ending with a full results screen: day summary + coaching,
+   1-tap close-the-gap adds / trims, grocery & prep checklist, copy/share/print, saved days.
+   Every number comes from CONTENT (the app's own USDA-based database) and the user's plate.
+   Saved days and grocery check-offs live in localStorage on this device only. */
+
+const SAVED_DAYS_KEY = "protein-planner-saved-days-v1";
+const RESULTS_HAVE_KEY = "protein-planner-results-have";
+const GAP_UNDER_G = 3; // show add suggestions when more than 3 g remain
+const GAP_OVER_G = 5;  // show trim suggestions when more than 5 g over
+const MAX_SAVED_DAYS = 30;
+
+const resultsUI = { gapMeal: null, saveOpen: false, saveLabel: "", savedOpen: false, copyMsg: {}, confirmLoad: null, pendingSavedScroll: false };
+
+function r1(n) { return Math.round(n * 10) / 10; }
+function numG(n) { const r = r1(n); return Number.isInteger(r) ? String(r) : r.toFixed(1); }
+
+/** Calories for the plate, from each food's own USDA kcal. Estimates are flagged with ≈. */
+function calorieTotals(plan = state.plan) {
+  let kcal = 0, missing = 0, estimated = false, items = 0;
+  for (const item of plan) {
+    const f = foodById(item.id);
+    if (!f) continue;
+    items++;
+    if (f.estimate) estimated = true;
+    if (f.kcal == null) { missing++; continue; }
+    kcal += f.kcal * item.servings;
+  }
+  return { kcal: Math.round(kcal), missing, estimated, items };
+}
+function calorieText(c) {
+  if (!c.items) return "—";
+  if (c.missing === c.items) return "not listed";
+  return (c.estimated ? "≈" : "") + c.kcal.toLocaleString("en-US") + " kcal";
+}
+function calorieNote(c) {
+  const notes = [];
+  if (c.estimated) notes.push("≈ includes estimated dishes (computed from USDA ingredients).");
+  if (c.missing && c.missing < c.items) notes.push("Calories are not listed for " + c.missing + (c.missing === 1 ? " food" : " foods") + " on this plate, so the total leaves them out.");
+  return notes.join(" ");
+}
+
+function planHasEstimate(plan = state.plan) { return plan.some((x) => { const f = foodById(x.id); return f && f.estimate; }); }
+
+function dayStatusInfo() {
+  const t = dailyTarget();
+  const p = totals().protein;
+  if (!t) return { id: "none", label: "No target set", emoji: "🎯", diff: 0, pct: 0 };
+  const diff = r1(p - t);
+  const pct = Math.round((p / t) * 100);
+  if (diff > GAP_OVER_G) return { id: "over", label: "Over target", emoji: "📈", diff, pct };
+  if (diff > 0) return { id: "slightover", label: "Slightly over", emoji: "👍", diff, pct };
+  if (-diff > GAP_UNDER_G) return { id: "under", label: "Under target", emoji: "🥄", diff, pct };
+  return { id: "hit", label: "Target hit", emoji: "🎯", diff, pct };
+}
+
+function mealRows() {
+  const rows = [];
+  for (let i = 0; i < state.mealSlots; i++) {
+    rows.push({ i, label: mealLabel(i), protein: mealProtein(i), items: state.plan.filter((x) => (x.meal ?? 0) === i) });
+  }
+  return rows;
+}
+
+/** Friendly coaching callouts from the plate and the selected profile. Non-prescriptive. */
+function coachingCallouts() {
+  const out = [];
+  const t = dailyTarget();
+  const p = totals().protein;
+  const st = dayStatusInfo();
+  const pid = state.profileId;
+  const kidney = pid === "ckd" || pid === "dialysis";
+  if (t) {
+    if (st.id === "hit") {
+      out.push({ tone: "good", emoji: "🌟", title: "Right in your target zone",
+        text: numG(p) + "g of " + t + "g (" + st.pct + "%). " + (pid === "ckd" ? "Nicely planned within your daily target." : "Great planning!") });
+    } else if (st.id === "slightover") {
+      out.push({ tone: pid === "ckd" ? "warn" : "good", emoji: pid === "ckd" ? "🧭" : "👍", title: "Slightly over target",
+        text: numG(st.diff) + "g over your " + t + "g target. " + (pid === "ckd"
+          ? "For kidney health, staying close to your target matters. A small trim below can bring you right into range."
+          : "That's close to your goal.") });
+    } else if (st.id === "over") {
+      out.push({ tone: "warn", emoji: "🧭", title: numG(st.diff) + "g over your target",
+        text: pid === "ckd"
+          ? "For CKD, going well over the protein target is worth a look. The 1-tap trims below can bring your day back toward " + t + "g. Check with your care team about your goal."
+          : "You're above your " + t + "g target. Use a 1-tap trim below if you'd like to come closer." });
+    } else {
+      out.push({ tone: "info", emoji: "💪", title: numG(-st.diff) + "g to go",
+        text: "You're at " + st.pct + "% of your " + t + "g target. Pick a suggestion below to close the gap, or keep building your plate." });
+    }
+  }
+  // Meal balance
+  const rows = mealRows();
+  if (p > 0 && rows.length > 1) {
+    const top = rows.reduce((a, b) => (b.protein > a.protein ? b : a), rows[0]);
+    const share = top.protein / p;
+    const empty = rows.filter((r) => !r.items.length);
+    if (share > 0.5) {
+      out.push({ tone: "info", emoji: "⚖️", title: "Most protein is in " + top.label,
+        text: top.label + " has " + Math.round(share * 100) + "% of today's protein. Spreading protein across meals can make each meal more satisfying." });
+    }
+    if (empty.length) {
+      out.push({ tone: "info", emoji: "🍽️", title: empty.map((r) => r.label).join(" & ") + (empty.length === 1 ? " is" : " are") + " empty",
+        text: "Adding some protein to " + (empty.length === 1 ? "it" : "them") + " helps spread your protein through the day." });
+    }
+    if (share <= 0.5 && !empty.length) {
+      out.push({ tone: "good", emoji: "✅", title: "Nicely spread out",
+        text: "Your protein is spread across all " + rows.length + " eating times. Lovely balance!" });
+    }
+  }
+  if (kidney) {
+    out.push({ tone: "note", emoji: "🩺", title: "Your care team's goal comes first", text: KIDNEY_CARE_NOTE });
+  }
+  return out;
+}
+
+/* ----- Close the gap: adds (under) ----- */
+function lightestMealIndex() {
+  let best = 0, bestP = Infinity;
+  for (let i = 0; i < state.mealSlots; i++) {
+    const items = state.plan.filter((x) => (x.meal ?? 0) === i);
+    const score = items.length ? mealProtein(i) : -1; // empty meals first
+    if (score < bestP) { bestP = score; best = i; }
+  }
+  return best;
+}
+function gapMealIndex() {
+  const m = resultsUI.gapMeal;
+  if (m != null && m >= 0 && m < state.mealSlots) return m;
+  return lightestMealIndex();
+}
+function roleOfMeal(i) {
+  const label = mealLabel(i).toLowerCase();
+  if (label.startsWith("breakfast")) return "breakfast";
+  if (label.startsWith("lunch")) return "lunch";
+  if (label.startsWith("dinner")) return "dinner";
+  if (label.startsWith("snack")) return "snack";
+  return "dinner";
+}
+
+/** 3–5 foods from the active diet list whose own protein fits the remaining gap. */
+function gapAddSuggestions(n = 5) {
+  const t = dailyTarget();
+  if (!t) return [];
+  const gap = r1(t - totals().protein);
+  if (gap <= GAP_UNDER_G) return [];
+  const meal = gapMealIndex();
+  const role = roleOfMeal(meal);
+  const onPlate = new Set(state.plan.map((x) => x.id));
+  const pool = CONTENT.foods.filter((f) => (f.sets || ["us"]).includes(state.foodSet) && !isDryIngredient(f) && f.protein > 0);
+  const scored = [];
+  for (const f of pool) {
+    const fit = mealFitScore(f, role);
+    if (fit <= -90) continue;
+    let best = null;
+    for (const q of [1, 0.5]) {
+      const add = f.protein * q;
+      if (add < Math.min(2, gap * 0.25)) continue;
+      const after = r1(totals().protein + add - t); // >0 means overshoot
+      if (after > GAP_OVER_G) continue;
+      // distance from target after adding; small bonus for landing at/under target; meal fit; prefer foods not already on plate
+      const dist = Math.abs(after);
+      const score = -dist * 2 + (after <= 0 ? 1.5 : 0) + fit / 25 + relevanceScore(f, role) / 40 - (onPlate.has(f.id) ? 1 : 0) - (q === 0.5 ? 0.6 : 0)
+        - ((f.restaurant || f.cat === "restaurant") ? 3 : 0) + profileScore(f) / 30;
+      if (!best || score > best.score) best = { f, servings: q, add: r1(add), after: r1(totals().protein + add), score };
+    }
+    if (best) scored.push(best);
+  }
+  scored.sort((a, b) => b.score - a.score);
+  // diversify: at most 2 per browse group
+  const out = [], groups = {};
+  for (const s of scored) {
+    const g = browseGroup(s.f);
+    if ((groups[g] || 0) >= 2) continue;
+    groups[g] = (groups[g] || 0) + 1;
+    out.push(s);
+    if (out.length >= n) break;
+  }
+  return out;
+}
+
+function gapAddFood(id, servings, meal) {
+  const f = foodById(id);
+  if (!f) return;
+  const achBefore = plannerSnapshot();
+  const existing = state.plan.find((x) => x.id === id && (x.meal ?? 0) === meal);
+  if (existing) existing.servings = r1(existing.servings + servings);
+  else state.plan.push({ id, servings, meal });
+  save();
+  flash("Added " + (servings === 1 ? "" : servings + "× ") + f.name.replace(/\s*\(.*?\)\s*/g, " ").trim() + " to " + mealLabel(meal) + ".");
+  checkPlannerAchievements(achBefore);
+  state.congrats = null; // stay on the results screen; it updates live
+  render();
+}
+
+/* ----- Close the gap: trims (over) ----- */
+function gapTrimSuggestions(n = 4) {
+  const t = dailyTarget();
+  if (!t) return [];
+  const p = totals().protein;
+  if (r1(p - t) <= GAP_OVER_G) return [];
+  const opts = [];
+  state.plan.forEach((item, idx) => {
+    const f = foodById(item.id);
+    if (!f || f.protein <= 0) return;
+    const steps = item.servings > 0.5 ? [0.5, 1] : [item.servings];
+    for (const step of steps) {
+      if (step > item.servings) continue;
+      const cut = r1(f.protein * step);
+      if (cut <= 0) continue;
+      const after = r1(p - cut);
+      const removesAll = step >= item.servings;
+      const label = removesAll
+        ? (item.servings === 1 || item.servings === 0.5 ? "Remove " : "Remove ") + f.name
+        : "Trim " + (step === 1 ? "1 serving" : step + " serving") + " of " + f.name;
+      // prefer landing inside the zone [target-3, target+5]; then closest to target; prefer smaller trims
+      const inZone = after >= t - GAP_UNDER_G && after <= t + GAP_OVER_G;
+      const score = (inZone ? 100 : 0) - Math.abs(after - t) * 2 - (after < t - GAP_UNDER_G ? 20 : 0) - (removesAll && item.servings > 1 ? 1 : 0);
+      opts.push({ idx, f, step, cut, after, label, meal: item.meal ?? 0, score, removesAll });
+    }
+  });
+  opts.sort((a, b) => b.score - a.score);
+  const out = [], seen = new Set();
+  for (const o of opts) {
+    if (seen.has(o.idx)) continue;
+    seen.add(o.idx);
+    out.push(o);
+    if (out.length >= n) break;
+  }
+  return out;
+}
+
+function gapTrim(idx, step) {
+  const item = state.plan[idx];
+  if (!item) return;
+  const f = foodById(item.id);
+  item.servings = r1(item.servings - step);
+  if (item.servings <= 0) state.plan.splice(idx, 1);
+  save();
+  flash("Trimmed " + (f ? f.name.replace(/\s*\(.*?\)\s*/g, " ").trim() : "item") + ".");
+  state.congrats = null;
+  render();
+}
+
+/* ----- Grocery & prep checklist ----- */
+const RESULT_GROUPS = [
+  { id: "proteins", emoji: "🍗", label: "Proteins" },
+  { id: "dairy", emoji: "🥚", label: "Dairy & Eggs" },
+  { id: "dals", emoji: "🫘", label: "Dals, Beans & Grains" },
+  { id: "nuts", emoji: "🥜", label: "Nuts, Seeds & Extras" },
+  { id: "prepared", emoji: "🍲", label: "Prepared / Other" },
+];
+function resultGroupOf(f) {
+  if (f.estimate || f.restaurant || f.cat === "restaurant" || !isGroceryItem(f)) return "prepared";
+  const g = browseGroup(f);
+  if (g === "meat" || g === "fish") return "proteins";
+  if (g === "dairy") return "dairy";
+  if (g === "beans" || g === "grains") return "dals";
+  if (g === "nuts") return "nuts";
+  if (g === "shakes") return "nuts";
+  return "prepared";
+}
+function prepNoteFor(f) {
+  const blob = (f.name + " " + f.serving).toLowerCase();
+  if (isDryIngredient(f) || /\bdry\b|uncooked/.test(blob)) return "Dry / uncooked: cook or prepare before eating";
+  if (/\bcooked\b|\bprepared\b|\bboiled\b/.test(blob)) return "Cooked / prepared amount";
+  if (f.estimate) return "Prepared dish (estimate)";
+  return "";
+}
+function resultsGroceryItems(plan = state.plan) {
+  const map = new Map();
+  for (const item of plan) {
+    const f = foodById(item.id);
+    if (!f) continue;
+    const prev = map.get(f.id);
+    if (prev) prev.servings = r1(prev.servings + item.servings);
+    else map.set(f.id, { key: f.id, f, name: f.name, servings: item.servings, group: resultGroupOf(f), prep: prepNoteFor(f) });
+  }
+  return [...map.values()];
+}
+function loadResultsHave() {
+  try { const a = JSON.parse(localStorage.getItem(RESULTS_HAVE_KEY) || "[]"); return new Set(Array.isArray(a) ? a : []); } catch (_) { return new Set(); }
+}
+function saveResultsHave(set) { try { localStorage.setItem(RESULTS_HAVE_KEY, JSON.stringify([...set])); } catch (_) {} }
+
+function buildResultsGroceryText() {
+  const items = resultsGroceryItems();
+  const have = loadResultsHave();
+  const left = items.filter((it) => !have.has(it.key));
+  if (!items.length) return "Grocery & prep list: nothing on today's plate yet.";
+  if (!left.length) return "Grocery & prep list: everything on today's plate is already at home. ✅";
+  const lines = ["🛒 Grocery & prep list (Protein Planner" + (DRAFT ? ", DRAFT" : "") + "):"];
+  for (const g of RESULT_GROUPS) {
+    const rows = left.filter((it) => it.group === g.id);
+    if (!rows.length) continue;
+    lines.push("");
+    lines.push(g.emoji + " " + g.label);
+    for (const it of rows) lines.push("☐ " + it.name + " — " + servingText(it.servings) + " (" + it.f.serving + ")" + (it.prep ? " · " + it.prep : ""));
+  }
+  if (have.size) lines.push("", "(Items already at home are left off.)");
+  return lines.join("\n");
+}
+
+/* ----- Plan text for copy / share ----- */
+function buildResultsPlanText() {
+  const p = profile();
+  const t = totals();
+  const target = dailyTarget();
+  const cals = calorieTotals();
+  const st = dayStatusInfo();
+  const lines = [];
+  lines.push("🍽️ My Protein Planner Day Plan" + (DRAFT ? " (DRAFT)" : ""));
+  lines.push(new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" }));
+  lines.push("Profile: " + (p ? p.label : "—") + " · Diet list: " + ((CONTENT.foodSets[state.foodSet] || {}).label || state.foodSet));
+  if (state.weightKg) lines.push("Weight: " + Math.round(kgToLb(state.weightKg)) + " lb (" + r1(state.weightKg) + " kg)");
+  lines.push("Daily protein target: " + (target != null ? target + "g" : "—"));
+  lines.push("Total protein: " + numG(t.protein) + "g" + (target ? " (" + st.pct + "% of target) · " + st.label : ""));
+  lines.push("Total calories: " + calorieText(cals));
+  if (p && p.show_minerals) lines.push("Sodium: " + t.sodium + " mg");
+  lines.push("");
+  for (const row of mealRows()) {
+    lines.push(row.label + " — " + numG(row.protein) + "g protein");
+    if (!row.items.length) { lines.push("  (nothing added)"); continue; }
+    for (const item of row.items) {
+      const f = foodById(item.id);
+      if (!f) continue;
+      lines.push("  • " + f.name + " — " + item.servings + "× " + f.serving + " · " + numG(f.protein * item.servings) + "g protein");
+    }
+  }
+  lines.push("");
+  lines.push(buildResultsGroceryText());
+  if (planHasEstimate()) { lines.push(""); lines.push("Estimate: dishes marked (estimate) are computed from USDA ingredients."); }
+  lines.push("");
+  lines.push(shortDisclaimer() + (DRAFT ? " Values pending review." : ""));
+  return lines.join("\n");
+}
+
+function setCopyMsg(key, msg) {
+  resultsUI.copyMsg[key] = msg;
+  render();
+  clearTimeout(setCopyMsg["_t" + key]);
+  setCopyMsg["_t" + key] = setTimeout(() => { resultsUI.copyMsg[key] = ""; render(); }, 2200);
+}
+async function copyWithFeedback(text, key) {
+  const ok = await copyText(text, "Copied!");
+  setCopyMsg(key, ok ? "Copied!" : "Copy failed");
+}
+async function shareResultsPlan() {
+  const text = buildResultsPlanText();
+  if (canNativeShare()) {
+    try { await navigator.share({ title: "My Protein Planner Day Plan", text }); return; }
+    catch (err) { if (err && err.name === "AbortError") return; }
+  }
+  await copyWithFeedback(text, "share");
+}
+function printResultsPlan() {
+  try { window.print(); } catch (_) { flash("Printing isn't available here. Try Copy Plan Text."); }
+}
+
+/* ----- Saved days (localStorage only) ----- */
+function loadSavedDays() {
+  try { const a = JSON.parse(localStorage.getItem(SAVED_DAYS_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (_) { return []; }
+}
+function storeSavedDays(list) { try { localStorage.setItem(SAVED_DAYS_KEY, JSON.stringify(list.slice(0, MAX_SAVED_DAYS))); return true; } catch (_) { return false; } }
+function defaultSavedLabel() {
+  const n = loadSavedDays().length + 1;
+  const set = (CONTENT.foodSets[state.foodSet] || {}).short || "";
+  return "Day " + n + (set ? " · " + set : "");
+}
+function saveThisDay(label) {
+  if (!state.plan.length) return;
+  const list = loadSavedDays();
+  const cals = calorieTotals();
+  list.unshift({
+    id: "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    label: (label || "").trim().slice(0, 60) || defaultSavedLabel(),
+    savedAt: new Date().toISOString(),
+    profileId: state.profileId, foodSet: state.foodSet, mealSlots: state.mealSlots,
+    target: dailyTarget(), protein: totals().protein,
+    kcal: cals.kcal, kcalMissing: cals.missing, kcalEstimated: cals.estimated,
+    plan: state.plan.map((x) => ({ id: x.id, servings: x.servings, meal: x.meal ?? 0 })),
+  });
+  const ok = storeSavedDays(list);
+  resultsUI.saveOpen = false; resultsUI.saveLabel = "";
+  flash(ok ? "Day saved on this device." : "Couldn't save on this device.");
+  render();
+}
+function deleteSavedDay(id) {
+  storeSavedDays(loadSavedDays().filter((d) => d.id !== id));
+  flash("Saved day deleted.");
+  render();
+}
+function loadSavedDay(id, force) {
+  const d = loadSavedDays().find((x) => x.id === id);
+  if (!d) return;
+  if (state.plan.length && !force) { resultsUI.confirmLoad = id; resultsUI.savedOpen = true; render(); return; }
+  resultsUI.confirmLoad = null;
+  state.plan = (d.plan || []).filter((x) => foodById(x.id)).map((x) => ({ id: x.id, servings: x.servings, meal: Math.min(x.meal ?? 0, 5) }));
+  if (d.mealSlots) state.mealSlots = Math.min(6, Math.max(2, d.mealSlots));
+  if (["us", "veg", "desi", "desinv"].includes(d.foodSet)) state.foodSet = d.foodSet;
+  if (state.activeMeal >= state.mealSlots) state.activeMeal = 0;
+  state.congrats = null;
+  resultsUI.savedOpen = false;
+  resultsUI.gapMeal = null;
+  save();
+  if (state.screen === "play") state.tab = "results";
+  flash("Loaded “" + d.label + "”.");
+  render();
+}
+function savedDayDate(iso) {
+  try { return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" }); } catch (_) { return ""; }
+}
+
+function openResults() {
+  state.congrats = null;
+  state.sheet = null;
+  state.tab = "results";
+  resultsUI.gapMeal = null;
+  render();
+  const app = document.getElementById("app");
+  if (app) app.scrollTop = 0;
+}
+
+/* ----- Rendering ----- */
+function resultsGauge(st, target, protein) {
+  const pct = target ? Math.min(100, (protein / target) * 100) : 0;
+  const r = 52, c = 2 * Math.PI * r;
+  const dash = (pct / 100) * c;
+  return el("div", { class: "resGauge status-" + st.id, "aria-hidden": "true" },
+    el("svg", { viewBox: "0 0 120 120", width: "128", height: "128" },
+      el("circle", { cx: "60", cy: "60", r: String(r), class: "resGaugeTrack" }),
+      el("circle", { cx: "60", cy: "60", r: String(r), class: "resGaugeFill",
+        style: { strokeDasharray: dash + " " + c, transform: "rotate(-90deg)", transformOrigin: "50% 50%" } })
+    ),
+    el("div", { class: "resGaugeCenter" },
+      el("div", { class: "resGaugeEmoji", text: st.emoji }),
+      el("div", { class: "resGaugePct", id: "resultsPct", text: target ? st.pct + "%" : "—" })
+    )
+  );
+}
+
+function resultsSummaryCard() {
+  const t = dailyTarget();
+  const tot = totals();
+  const st = dayStatusInfo();
+  const cals = calorieTotals();
+  const p = profile();
+  const note = calorieNote(cals);
+  const diffText = !t ? "" : st.diff > 0 ? numG(st.diff) + "g over" : st.diff < 0 ? numG(-st.diff) + "g to go" : "Exactly on target";
+  return el("section", { class: "card resHero status-" + st.id, id: "resultsSummary" },
+    el("div", { class: "resHeroTop" },
+      el("div", { class: "resKicker", text: "Your Day Plan & Results" }),
+      el("h2", { class: "resTitle", id: "resultsTitle", text: st.id === "hit" ? "Wonderful! You hit your target 🎉" : st.id === "slightover" ? "Nicely done, almost exactly on target!" : st.id === "over" ? "Your day plan is ready" : "Your day plan is ready 💪" })
+    ),
+    el("div", { class: "resHeroRow" },
+      resultsGauge(st, t, tot.protein),
+      el("div", { class: "resHeroStats" },
+        el("div", { class: "resStatusPill status-" + st.id, id: "resultsStatus", text: st.emoji + " " + st.label }),
+        el("div", { class: "resBig", id: "resultsProtein" }, el("b", { text: numG(tot.protein) + "g" }), t ? el("span", { text: " of " + t + "g protein" }) : null),
+        diffText ? el("div", { class: "resDiff", id: "resultsDiff", text: diffText }) : null,
+        el("div", { class: "resCals", id: "resultsCalories" }, "🔥 Calories: ", el("b", { text: calorieText(cals) })),
+        p && p.show_minerals ? el("div", { class: "resCals", id: "resultsSodium", text: "Sodium: " + tot.sodium + " mg" }) : null
+      )
+    ),
+    note ? el("p", { class: "tiny muted resCalNote", id: "resultsCalNote", text: note }) : null,
+    el("div", { class: "resMeta", text: (p ? p.label : "") + " · " + ((CONTENT.foodSets[state.foodSet] || {}).label || "") + (state.weightKg ? " · " + Math.round(kgToLb(state.weightKg)) + " lb" : "") })
+  );
+}
+
+function resultsMealsCard() {
+  const t = dailyTarget();
+  const p = totals().protein;
+  const per = perMealTarget();
+  const rows = mealRows();
+  return el("section", { class: "card", id: "resultsMeals" },
+    el("h3", { class: "resH", text: "Meal by meal" }),
+    per ? el("p", { class: "tiny muted", text: "Even split guide: about " + numG(per) + "g per eating time (" + state.mealSlots + " total)." }) : null,
+    el("div", { class: "resMealList" }, ...rows.map((row) => {
+      const share = p > 0 ? Math.round((row.protein / p) * 100) : 0;
+      const width = per ? Math.min(100, (row.protein / per) * 100) : 0;
+      return el("div", { class: "resMeal" + (!row.items.length ? " empty" : ""), dataset: { meal: String(row.i) } },
+        el("div", { class: "resMealHead" },
+          el("b", { text: row.label }),
+          el("span", { class: "resMealNums", text: numG(row.protein) + "g" + (per ? " / " + numG(per) + "g" : "") + (p > 0 ? " · " + share + "% of day" : "") })
+        ),
+        el("div", { class: "resBar", "aria-hidden": "true" }, el("span", { style: { width: width + "%" }, class: share > 50 ? "heavy" : "" })),
+        row.items.length
+          ? el("ul", { class: "resMealFoods" }, ...row.items.map((item) => {
+              const f = foodById(item.id);
+              if (!f) return null;
+              return el("li", {}, f.emoji + " " + f.name + " · " + item.servings + "× " + f.serving + " · " + numG(f.protein * item.servings) + "g");
+            }))
+          : el("p", { class: "tiny muted", text: "Nothing added yet" })
+      );
+    })),
+    t ? null : null
+  );
+}
+
+function resultsCoachingCard() {
+  const calls = coachingCallouts();
+  return el("section", { class: "card", id: "resultsCoaching" },
+    el("h3", { class: "resH", text: "Coach's notes" }),
+    ...calls.map((c) => el("div", { class: "coachCall tone-" + c.tone },
+      el("span", { class: "coachEmoji", "aria-hidden": "true", text: c.emoji }),
+      el("div", {}, el("div", { class: "coachTitle", text: c.title }), el("p", { class: "coachText", text: c.text }))
+    )),
+    el("p", { class: "disclaimer", text: shortDisclaimer() + " Suggestions are ideas for learning, not a prescription." })
+  );
+}
+
+function resultsGapCard() {
+  const t = dailyTarget();
+  if (!t) return null;
+  const st = dayStatusInfo();
+  if (st.id === "under") {
+    const sugg = gapAddSuggestions(5);
+    const meal = gapMealIndex();
+    const gap = r1(t - totals().protein);
+    const picker = el("div", { class: "gapMealPick", id: "gapMealPick", role: "group", "aria-label": "Add suggestions to meal" },
+      el("span", { class: "tiny muted", text: "Add to:" }),
+      ...[...Array(state.mealSlots).keys()].map((i) => el("button", { type: "button", class: "gapMealBtn" + (i === meal ? " on" : ""),
+        id: "gapMeal-" + i, "aria-pressed": i === meal ? "true" : "false",
+        onclick: () => { resultsUI.gapMeal = i; render(); }, text: mealLabel(i) }))
+    );
+    return el("section", { class: "card resGap", id: "resultsGap" },
+      el("h3", { class: "resH", text: "✨ Close the gap · " + numG(gap) + "g to go" }),
+      picker,
+      sugg.length ? el("div", { class: "gapList" }, ...sugg.map((s) => el("div", { class: "gapItem", dataset: { id: s.f.id } },
+        el("span", { class: "emoji", "aria-hidden": "true", text: s.f.emoji }),
+        el("div", { class: "gapBody" },
+          el("div", { class: "name" }, (s.servings === 1 ? "" : s.servings + "× ") + s.f.name, estBadge(s.f)),
+          el("div", { class: "tiny muted", text: "+" + numG(s.add) + "g protein · " + s.servings + "× " + s.f.serving + " · day would be " + numG(s.after) + "g" })
+        ),
+        el("button", { class: "btn btnPrimary gapBtn", type: "button", id: "gapAdd-" + s.f.id,
+          "aria-label": "Add " + s.f.name + " to " + mealLabel(meal),
+          onclick: () => gapAddFood(s.f.id, s.servings, meal), text: "+ Add" })
+      ))) : el("p", { class: "muted", text: "No single food on your diet list fits this gap neatly. Try adding a smaller portion from the Build tab." })
+    );
+  }
+  if (st.id === "over" || (st.id === "slightover" && st.diff > GAP_OVER_G)) {
+    const trims = gapTrimSuggestions(4);
+    return el("section", { class: "card resGap", id: "resultsGap" },
+      el("h3", { class: "resH", text: "✂️ Ease back toward " + t + "g · " + numG(st.diff) + "g over" }),
+      el("div", { class: "gapList" }, ...trims.map((o) => el("div", { class: "gapItem", dataset: { idx: String(o.idx) } },
+        el("span", { class: "emoji", "aria-hidden": "true", text: o.f.emoji }),
+        el("div", { class: "gapBody" },
+          el("div", { class: "name", text: o.label }),
+          el("div", { class: "tiny muted", text: mealLabel(o.meal) + " · −" + numG(o.cut) + "g protein · day would be " + numG(o.after) + "g" })
+        ),
+        el("button", { class: "btn btnGhost gapBtn", type: "button", id: "gapTrim-" + o.idx,
+          onclick: () => gapTrim(o.idx, o.step), text: o.removesAll ? "Remove" : "Trim" })
+      )))
+    );
+  }
+  return el("section", { class: "card resGap resGapDone", id: "resultsGap" },
+    el("h3", { class: "resH", text: "✅ You're in your target zone" }),
+    el("p", { class: "muted", text: "No changes needed. Your day is " + numG(totals().protein) + "g of " + t + "g." })
+  );
+}
+
+function resultsGroceryCard() {
+  const items = resultsGroceryItems();
+  const have = loadResultsHave();
+  const leftN = items.filter((it) => !have.has(it.key)).length;
+  const body = [];
+  for (const g of RESULT_GROUPS) {
+    const rows = items.filter((it) => it.group === g.id);
+    if (!rows.length) continue;
+    body.push(el("div", { class: "grocGroup", dataset: { group: g.id } },
+      el("div", { class: "grocGroupHead", text: g.emoji + " " + g.label }),
+      ...rows.map((it) => {
+        const checked = have.has(it.key);
+        const cb = el("input", { type: "checkbox", id: "have-" + it.key, checked: checked,
+          onchange: (e) => { const s = loadResultsHave(); if (e.target.checked) s.add(it.key); else s.delete(it.key); saveResultsHave(s); render(); } });
+        return el("label", { class: "grocItem" + (checked ? " have" : ""), for: "have-" + it.key },
+          cb,
+          el("span", { class: "grocText" },
+            el("span", { class: "grocName" }, it.name, estBadge(it.f)),
+            el("span", { class: "tiny muted grocAmt", text: servingText(it.servings) + " · " + it.f.serving }),
+            it.prep ? el("span", { class: "grocPrep" + (/Dry/.test(it.prep) ? " dry" : ""), text: it.prep }) : null
+          )
+        );
+      })
+    ));
+  }
+  return el("section", { class: "card", id: "resultsGrocery" },
+    el("h3", { class: "resH", text: "🛒 Grocery & prep list" }),
+    el("p", { class: "tiny muted", text: items.length ? "Tick what you already have at home. " + leftN + " of " + items.length + " still to get." : "Add foods to your plate to build a list." }),
+    ...body,
+    items.length ? el("button", { class: "btn btnGhost btnBlock", type: "button", id: "copyGroceryBtn",
+      onclick: () => copyWithFeedback(buildResultsGroceryText(), "grocery"),
+      text: resultsUI.copyMsg.grocery || "Copy Grocery List" }) : null
+  );
+}
+
+function resultsShareCard() {
+  return el("section", { class: "card", id: "resultsShare" },
+    el("h3", { class: "resH", text: "📤 Share your plan" }),
+    el("p", { class: "tiny muted", text: "Send a clean summary to yourself, family, or your doctor or dietitian. Nothing is uploaded by the app." }),
+    el("div", { class: "resShareGrid" },
+      el("button", { class: "btn btnPrimary", type: "button", id: "resultsCopyBtn",
+        onclick: () => copyWithFeedback(buildResultsPlanText(), "copy"), text: resultsUI.copyMsg.copy || "📋 Copy Plan Text" }),
+      el("button", { class: "btn btnGhost", type: "button", id: "resultsShareBtn",
+        onclick: () => shareResultsPlan(), text: resultsUI.copyMsg.share || "📤 Share Plan" }),
+      el("button", { class: "btn btnGhost", type: "button", id: "resultsPrintBtn",
+        onclick: () => printResultsPlan(), text: "🖨️ Print / Save PDF (for Doctor or Dietitian)" })
+    )
+  );
+}
+
+function savedDaysList() {
+  const list = loadSavedDays();
+  if (!list.length) return el("p", { class: "muted", id: "savedDaysEmpty", text: "No saved days yet. Build a day you like, then tap “Save This Day”." });
+  return el("div", { class: "savedList", id: "savedDaysList" }, ...list.map((d) => {
+    const set = CONTENT.foodSets[d.foodSet] || {};
+    const cals = d.kcalMissing && d.kcalMissing >= (d.plan || []).length ? "calories not listed" : (d.kcalEstimated ? "≈" : "") + Number(d.kcal || 0).toLocaleString("en-US") + " kcal";
+    const confirming = resultsUI.confirmLoad === d.id;
+    return el("div", { class: "savedItem", dataset: { id: d.id } },
+      el("div", { class: "savedBody" },
+        el("div", { class: "savedLabel", text: d.label }),
+        el("div", { class: "tiny muted", text: numG(d.protein || 0) + "g protein" + (d.target ? " of " + d.target + "g" : "") + " · " + cals + " · " + savedDayDate(d.savedAt) }),
+        el("span", { class: "savedBadge", text: (set.emoji || "") + " " + (set.label || d.foodSet) })
+      ),
+      confirming
+        ? el("div", { class: "savedActions" },
+            el("span", { class: "tiny", text: "Replace today's plate?" }),
+            el("button", { class: "btn btnPrimary savedBtn", type: "button", id: "confirmLoad-" + d.id, onclick: () => loadSavedDay(d.id, true), text: "Replace" }),
+            el("button", { class: "btn btnGhost savedBtn", type: "button", onclick: () => { resultsUI.confirmLoad = null; render(); }, text: "Cancel" }))
+        : el("div", { class: "savedActions" },
+            el("button", { class: "btn btnPrimary savedBtn", type: "button", id: "loadDay-" + d.id, onclick: () => loadSavedDay(d.id, false), text: "Load Day" }),
+            el("button", { class: "btn btnGhost savedBtn danger", type: "button", id: "deleteDay-" + d.id, "aria-label": "Delete " + d.label, onclick: () => deleteSavedDay(d.id), text: "Delete" }))
+    );
+  }));
+}
+
+function resultsSavedCard() {
+  const input = el("input", { type: "text", id: "saveDayLabel", class: "saveDayInput", maxlength: "60",
+    placeholder: defaultSavedLabel(), value: resultsUI.saveLabel, "aria-label": "Name for this saved day",
+    oninput: (e) => { resultsUI.saveLabel = e.target.value; } });
+  return el("section", { class: "card", id: "resultsSaved" },
+    el("h3", { class: "resH", text: "⭐ Saved days · weekly rotation" }),
+    state.plan.length ? (resultsUI.saveOpen
+      ? el("div", { class: "saveDayForm", id: "saveDayForm" },
+          input,
+          el("button", { class: "btn btnPrimary", type: "button", id: "confirmSaveDayBtn", onclick: () => saveThisDay(resultsUI.saveLabel || defaultSavedLabel()), text: "Save" }),
+          el("button", { class: "btn btnGhost", type: "button", onclick: () => { resultsUI.saveOpen = false; render(); }, text: "Cancel" }))
+      : el("button", { class: "btn btnPrimary btnBlock", type: "button", id: "saveDayBtn",
+          onclick: () => { resultsUI.saveOpen = true; resultsUI.saveLabel = defaultSavedLabel(); render(); const i = document.getElementById("saveDayLabel"); if (i) { i.focus(); i.select(); } },
+          text: "💾 Save This Day" })) : null,
+    el("p", { class: "tiny muted", text: "Saved on this device only — never uploaded." }),
+    el("button", { class: "linkish", type: "button", id: "toggleSavedBtn", "aria-expanded": resultsUI.savedOpen ? "true" : "false",
+      onclick: () => { resultsUI.savedOpen = !resultsUI.savedOpen; render(); },
+      text: (resultsUI.savedOpen ? "Hide" : "Show") + " saved days (" + loadSavedDays().length + ")" }),
+    resultsUI.savedOpen ? savedDaysList() : null
+  );
+}
+
+/** Compact Saved Days entry for the Plate tab and Build tab so people can return to their rotation. */
+function savedDaysEntry(where) {
+  const n = loadSavedDays().length;
+  return el("button", { class: "savedEntry", type: "button", id: "savedDaysEntry-" + where,
+    onclick: () => { resultsUI.savedOpen = true; resultsUI.pendingSavedScroll = true; if (state.plan.length) openResults(); else { state.tab = "results"; state.congrats = null; render(); } } },
+    el("span", { "aria-hidden": "true", text: "⭐" }),
+    el("span", { class: "savedEntryText" }, el("b", { text: "Saved Days" }), el("span", { text: n ? n + (n === 1 ? " saved day" : " saved days") + " · your weekly rotation" : "Save favorite days for a weekly rotation" })),
+    el("span", { "aria-hidden": "true", text: "›" })
+  );
+}
+
+function renderResultsTab() {
+  if (!state.plan.length) {
+    return el("div", { class: "resultsView", id: "resultsView" },
+      el("section", { class: "card" },
+        el("h2", { text: "Your Day Plan & Results" }),
+        el("p", { class: "muted", text: "Your plate is empty. Add some foods on the Build tab, then come back to see your day plan." }),
+        el("button", { class: "btn btnPrimary btnBlock", type: "button", onclick: () => { state.tab = "add"; render(); }, text: "Go to Build" })
+      ),
+      el("section", { class: "card", id: "resultsSaved" },
+        el("h3", { class: "resH", text: "⭐ Saved days · weekly rotation" }),
+        el("p", { class: "tiny muted", text: "Saved on this device only — never uploaded." }),
+        savedDaysList())
+    );
+  }
+  return el("div", { class: "resultsView", id: "resultsView" },
+    resultsSummaryCard(),
+    resultsCoachingCard(),
+    resultsGapCard(),
+    resultsMealsCard(),
+    resultsGroceryCard(),
+    resultsShareCard(),
+    resultsSavedCard(),
+    el("div", { class: "resFooterActions" },
+      el("button", { class: "btn btnGhost", type: "button", id: "resultsBackPlateBtn", onclick: () => { state.tab = "plate"; render(); }, text: "← Back to plate" }),
+      el("button", { class: "btn btnGhost", type: "button", id: "resultsKeepBtn", onclick: () => { state.tab = "add"; render(); }, text: "Keep building" })
+    ),
+    el("p", { class: "disclaimer", text: shortDisclaimer() })
+  );
+}
+
+/** Print-only one-page summary (hidden on screen). */
+function printPlanSheet() {
+  const p = profile();
+  const t = totals();
+  const target = dailyTarget();
+  const cals = calorieTotals();
+  const st = dayStatusInfo();
+  const note = calorieNote(cals);
+  const groc = resultsGroceryItems();
+  return el("div", { id: "printPlan", class: "printPlan" },
+    el("div", { class: "ppHead" },
+      el("h1", { text: "Protein Planner — Day Plan" + (DRAFT ? " (DRAFT)" : "") }),
+      el("div", { text: new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" }) })
+    ),
+    el("table", { class: "ppInfo" }, el("tbody", {},
+      el("tr", {}, el("th", { text: "Profile" }), el("td", { text: p ? p.label : "—" }),
+        el("th", { text: "Diet list" }), el("td", { text: (CONTENT.foodSets[state.foodSet] || {}).label || state.foodSet })),
+      el("tr", {}, el("th", { text: "Weight" }), el("td", { text: state.weightKg ? Math.round(kgToLb(state.weightKg)) + " lb (" + r1(state.weightKg) + " kg)" : "—" }),
+        el("th", { text: "Daily protein target" }), el("td", { text: target != null ? target + " g" + (state.targetMode === "custom" ? " (entered goal)" : "") : "—" })),
+      el("tr", {}, el("th", { text: "Total protein" }), el("td", { text: numG(t.protein) + " g" + (target ? " (" + st.pct + "% of target, " + st.label.toLowerCase() + ")" : "") }),
+        el("th", { text: "Total calories" }), el("td", { text: calorieText(cals) + (p && p.show_minerals ? " · Sodium " + t.sodium + " mg" : "") }))
+    )),
+    note ? el("p", { class: "ppNote", text: note }) : null,
+    el("h2", { text: "Meals" }),
+    el("table", { class: "ppMeals" },
+      el("colgroup", {}, el("col", { style: { width: "20%" } }), el("col", { style: { width: "36%" } }), el("col", { style: { width: "32%" } }), el("col", { style: { width: "12%" } })),
+      el("thead", {}, el("tr", {}, el("th", { text: "Meal" }), el("th", { text: "Food" }), el("th", { text: "Amount" }), el("th", { text: "Protein" }))),
+      el("tbody", {}, ...mealRows().flatMap((row) => row.items.length
+        ? row.items.map((item, k) => { const f = foodById(item.id); return el("tr", {},
+            el("td", { text: k === 0 ? row.label + " (" + numG(row.protein) + " g)" : "" }),
+            el("td", {}, f ? f.name : item.id, f && f.estimate && !/estimate/i.test(f.name) ? " [Estimate]" : ""),
+            el("td", { text: f ? item.servings + " × " + f.serving : "" }),
+            el("td", { text: f ? numG(f.protein * item.servings) + " g" : "" })); })
+        : [el("tr", {}, el("td", { text: row.label }), el("td", { text: "(nothing added)" }), el("td", {}), el("td", { text: "0 g" }))]))
+    ),
+    groc.length ? el("h2", { text: "Grocery & prep list" }) : null,
+    groc.length ? el("ul", { class: "ppGroc" }, ...groc.map((it) => el("li", { text: it.name + " — " + servingText(it.servings) + " (" + it.f.serving + ")" + (it.prep ? " · " + it.prep : "") }))) : null,
+    planHasEstimate() ? el("p", { class: "ppNote", text: "Estimate: dishes marked [Estimate] are computed from USDA ingredients, not measured recipes." }) : null,
+    el("p", { class: "ppDisc", text: shortDisclaimer() + (DRAFT ? " DRAFT: values pending physician review." : "") + " " + KIDNEY_CARE_NOTE })
+  );
 }
 
 let lastRenderKey = null;
@@ -3795,6 +4543,14 @@ function render() {
   else if (state.sheet === "shop") app.append(renderShopSheet());
   else if (state.sheet === "quick") { const q = renderQuickShopSheet(); if (q) app.append(q); }
 
+  document.querySelectorAll("#printPlan").forEach((n) => n.remove());
+  if (state.screen === "play" && state.tab === "results" && state.plan.length) document.body.append(printPlanSheet());
+  if (resultsUI.pendingSavedScroll) {
+    resultsUI.pendingSavedScroll = false;
+    const sc = document.getElementById("resultsSaved");
+    if (sc) { app.scrollTop = Math.max(0, sc.offsetTop - 8); }
+  }
+
   app.scrollTop = sameView ? prevScroll : 0;
   if (state.screen === "play" && state.tab === "game") revealGameNext();
   const nextPills = document.getElementById("catPills");
@@ -3846,7 +4602,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-window.__PP = { DRAFT: () => DRAFT, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
+window.__PP = { DRAFT: () => DRAFT, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
 
 function syncPlannerBadgesQuiet() {
   const ids = [];
