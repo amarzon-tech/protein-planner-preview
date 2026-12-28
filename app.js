@@ -679,6 +679,15 @@ const SEARCH_SYNONYMS = {
   "roti": "chapati chapathi phulka", "besan-chilla": "chilla cheela", "egg-bhurji": "bhurji anda", "egg-curry": "anda",
   "lamb-keema": "keema kheema mince", "chicken-keema": "keema kheema mince", "chicken-tikka": "tikka",
   "tandoori-chicken": "tandoori", "greek-yogurt": "dahi", "cottage": "cottage cheese",
+  // Dec 28 2026 calorie-food expansion
+  "hamburger-bun": "burger bun buns", "hot-dog-bun": "buns", "dinner-roll": "rolls", "kaiser-roll": "hard roll", "hoagie-roll": "sub roll submarine sandwich roll",
+  "cereal-os": "cheerios o cereal", "cereal-os-honey-nut": "honey nut cheerios", "cereal-rice-crisp": "rice krispies crispy", "cream-of-wheat": "farina sooji rava", "granola-cereal": "granola",
+  "french-fries": "fries chips", "salad-greens": "salad", "bell-pepper-green": "capsicum shimla mirch", "okra-cooked": "bhindi", "eggplant-cooked": "brinjal baingan",
+  "vegetable-oil": "cooking oil", "ghee": "clarified butter", "half-and-half": "coffee cream", "ranch-dressing": "salad dressing", "sugar-white": "sugar", "jam": "jelly",
+  "cola": "soda soft drink coke pepsi", "sweet-tea": "iced tea", "tea-milk": "chai", "masala-chai": "chai tea", "sports-drink": "gatorade",
+  "buttery-crackers": "ritz", "milk-chocolate": "chocolate candy", "doughnut": "donut", "pav": "pav bread roll ladi pav", "medu-vada": "vada", "papad": "papadum", "vegetable-curry": "sabzi sabji",
+  "millet-cooked": "bajra", "barfi": "burfi", "rice-pudding": "kheer", "dhokla": "khaman dhokra", "sev": "gathiya", "bajra-rotla": "bajra roti rotlo", "jowar-bhakri": "jowar roti",
+  "sooji-halwa": "sheera halwa", "rasgulla": "rosogolla rasgola", "sabudana-khichdi": "sago", "vegetable-khichdi": "khichdi",
 };
 // Short complete food words that are prefixes of unrelated words: match the whole word only.
 const EXACT_SEARCH_WORDS = new Set(["roti"]);
@@ -738,6 +747,9 @@ function markAdded(id) {
   markAdded._t = setTimeout(() => { state.lastAdded = null; render(); }, 900);
 }
 
+// Dec 28 2026: Dr D approved this wording with the calorie-food expansion.
+const ESTIMATED_VALUES_DISCLAIMER = "Estimated nutrition values: Where a food had no matching USDA record, its calorie, protein, and sodium values were estimated to the best of our ability from typical recipes and USDA ingredient data. Your actual food may be prepared differently (for example, with more or less oil, ghee, sugar, or salt), so the values you eat may differ from these estimates. This app is for general education and is not a substitute for advice from your doctor or dietitian.";
+
 function shortDisclaimer() {
   return "Education only — not medical advice. Follow your clinician or dietitian.";
 }
@@ -745,6 +757,133 @@ function shortDisclaimer() {
 /** Grocery-facing short name for shopping links and the grocery list. Does not change nutrient values.
  *  Every catalog food has an explicit clean grocery name; the fallback only tidies unknown ids. */
 const SHOP_NAMES = {
+  // Dec 28 2026 calorie-food expansion
+  "hamburger-bun": "hamburger buns",
+  "hot-dog-bun": "hot dog buns",
+  "dinner-roll": "dinner rolls",
+  "kaiser-roll": "kaiser rolls",
+  "hoagie-roll": "hoagie rolls",
+  "croissant": "croissants",
+  "biscuit": "biscuits",
+  "cornbread": "cornbread",
+  "garlic-bread": "garlic bread",
+  "muffin": "muffins",
+  "corn-flakes": "corn flakes cereal",
+  "cereal-os": "Os cereal",
+  "cereal-os-honey-nut": "honey nut Os cereal",
+  "bran-flakes": "bran flakes cereal",
+  "shredded-wheat": "shredded wheat cereal",
+  "cereal-rice-crisp": "rice crisp cereal",
+  "granola-cereal": "granola cereal",
+  "grits": "grits",
+  "cream-of-wheat": "cream of wheat",
+  "sweet-potato-baked": "sweet potatoes",
+  "corn-cooked": "corn",
+  "carrots-cooked": "carrots",
+  "potato-baked": "potatoes",
+  "mashed-potatoes": "potatoes",
+  "french-fries": "french fries",
+  "hash-browns": "hash browns",
+  "beets-cooked": "beets",
+  "salad-greens": "mixed salad greens",
+  "lettuce": "lettuce",
+  "tomato": "tomatoes",
+  "cucumber": "cucumbers",
+  "onion": "onions",
+  "cabbage": "cabbage",
+  "cauliflower-cooked": "cauliflower",
+  "green-beans-cooked": "green beans",
+  "bell-pepper-green": "green bell peppers",
+  "celery": "celery",
+  "eggplant-cooked": "eggplant",
+  "okra-cooked": "okra",
+  "coleslaw": "coleslaw",
+  "orange": "oranges",
+  "grapes": "grapes",
+  "strawberries": "strawberries",
+  "blueberries": "blueberries",
+  "mango": "mangoes",
+  "watermelon": "watermelon",
+  "cantaloupe": "cantaloupe",
+  "pear": "pears",
+  "peach": "peaches",
+  "pineapple": "pineapple",
+  "raisins": "raisins",
+  "guava": "guavas",
+  "vegetable-oil": "vegetable oil",
+  "olive-oil": "olive oil",
+  "canola-oil": "canola oil",
+  "ghee": "ghee",
+  "butter": "butter",
+  "margarine": "margarine",
+  "mayonnaise": "mayonnaise",
+  "cream-cheese": "cream cheese",
+  "sour-cream": "sour cream",
+  "ranch-dressing": "ranch dressing",
+  "half-and-half": "half and half",
+  "sugar-white": "sugar",
+  "sugar-brown": "brown sugar",
+  "honey": "honey",
+  "jam": "jam",
+  "pancake-syrup": "pancake syrup",
+  "ketchup": "ketchup",
+  "orange-juice": "orange juice",
+  "apple-juice": "apple juice",
+  "cola": "cola",
+  "sweet-tea": "sweet tea",
+  "lemonade": "lemonade",
+  "sports-drink": "sports drink",
+  "tea-milk": "tea",
+  "coffee-black": "coffee",
+  "chocolate-milk-whole": "whole chocolate milk",
+  "potato-chips": "potato chips",
+  "tortilla-chips": "tortilla chips",
+  "saltines": "saltine crackers",
+  "buttery-crackers": "buttery crackers",
+  "cookie-choc-chip": "chocolate chip cookies",
+  "cookies-assorted": "cookies",
+  "ice-cream-vanilla": "vanilla ice cream",
+  "milk-chocolate": "milk chocolate",
+  "popcorn": "popcorn",
+  "pretzels": "pretzels",
+  "doughnut": "doughnuts",
+  "chocolate-cake": "chocolate cake",
+  "apple-pie": "apple pie",
+  "cinnamon-roll": "cinnamon rolls",
+  "pav": "pav",
+  "medu-vada": "medu vada",
+  "papad": "papad",
+  "vegetable-curry": "mixed vegetables",
+  "millet-cooked": "millet",
+  "barfi": "barfi",
+  "ladoo": "ladoo",
+  "firni": "firni",
+  "rice-pudding": "rice pudding",
+  "masala-chai": "tea and milk",
+  "dhokla": "dhokla",
+  "thepla": "thepla",
+  "khakhra": "khakhra",
+  "handvo": "handvo",
+  "khandvi": "khandvi",
+  "fafda": "fafda",
+  "sev": "sev",
+  "poha": "poha",
+  "sabudana-khichdi": "sabudana",
+  "vegetable-khichdi": "rice and moong dal",
+  "bhakri": "bhakri",
+  "bajra-rotla": "bajra flour",
+  "jowar-bhakri": "jowar flour",
+  "aloo-paratha": "aloo paratha",
+  "pav-bhaji": "pav bhaji",
+  "vada-pav": "vada pav",
+  "kachori": "kachori",
+  "uttapam": "uttapam",
+  "gulab-jamun": "gulab jamun",
+  "jalebi": "jalebi",
+  "sooji-halwa": "sooji",
+  "kheer": "kheer",
+  "shrikhand": "shrikhand",
+  "rasgulla": "rasgulla",
   "chicken-breast": "chicken breast",
   "chicken-thigh": "chicken thighs",
   "turkey-breast": "turkey breast",
@@ -1128,6 +1267,7 @@ function buildPlanText({ includeShop = true } = {}) {
   const lines = [];
   lines.push("Protein Planner" + (DRAFT ? " (DRAFT)" : ""));
   lines.push("Education only — not medical advice. Follow your clinician or dietitian. Values may still be under review.");
+  lines.push(ESTIMATED_VALUES_DISCLAIMER);
   lines.push("");
   lines.push(`Profile: ${p ? p.label : "—"}`);
   if (state.weightKg) {
@@ -2929,7 +3069,10 @@ function renderMoreTab() {
       el("div", { class: "sourceItem", id: "calorieSourcesAbout" },
         el("div", { class: "howHead", text: "Calorie allowance & weight-change estimate" }),
         el("p", { class: "howSmall", text: "For CKD and dialysis, the calorie allowance uses 30 kcal/kg/day, the midpoint of the KDOQI 2020 range of 25–35 kcal/kg/day. For general adult, older adult, athlete (35 kcal/kg/day) and custom goals, the allowance is an educational default, not a guideline value. You can enter your own allowance from your doctor or dietitian." }),
-        el("p", { class: "howSmall", text: "The 30-day weight-change estimate (not shown for CKD or dialysis) uses the 3,500 kcal per lb (7,700 kcal per kg) rule of thumb (Wishnofsky M, American Journal of Clinical Nutrition, 1958). This static rule tends to overestimate real weight change over time as metabolism adapts (Hall KD et al., Quantification of the effect of energy imbalance on bodyweight, Lancet, 2011)." }))
+        el("p", { class: "howSmall", text: "The 30-day weight-change estimate (not shown for CKD or dialysis) uses the 3,500 kcal per lb (7,700 kcal per kg) rule of thumb (Wishnofsky M, American Journal of Clinical Nutrition, 1958). This static rule tends to overestimate real weight change over time as metabolism adapts (Hall KD et al., Quantification of the effect of energy imbalance on bodyweight, Lancet, 2011)." })),
+      el("div", { class: "sourceItem", id: "estimatedValuesDisclaimer" },
+        el("div", { class: "howHead", text: "Estimated nutrition values" }),
+        el("p", { class: "howSmall", text: ESTIMATED_VALUES_DISCLAIMER.replace(/^Estimated nutrition values: /, "") }))
     )
   );
 }
@@ -4090,6 +4233,7 @@ function buildResultsPlanText() {
   if (planHasEstimate()) { lines.push(""); lines.push("Estimate: dishes marked (estimate) are computed from USDA ingredients."); }
   lines.push("");
   lines.push(shortDisclaimer() + (DRAFT ? " Values pending review." : ""));
+  lines.push(ESTIMATED_VALUES_DISCLAIMER);
   return lines.join("\n");
 }
 
@@ -4759,7 +4903,8 @@ function printPlanSheet() {
     groc.length ? el("h2", { text: "Grocery & prep list" }) : null,
     groc.length ? el("ul", { class: "ppGroc" }, ...groc.map((it) => el("li", { text: it.name + " — " + servingText(it.servings) + " (" + it.f.serving + ")" + (it.prep ? " · " + it.prep : "") }))) : null,
     planHasEstimate() ? el("p", { class: "ppNote", text: "Estimate: dishes marked [Estimate] are computed from USDA ingredients, not measured recipes." }) : null,
-    el("p", { class: "ppDisc", text: shortDisclaimer() + (DRAFT ? " DRAFT: values pending physician review." : "") + " " + KIDNEY_CARE_NOTE })
+    el("p", { class: "ppDisc", text: shortDisclaimer() + (DRAFT ? " DRAFT: values pending physician review." : "") + " " + KIDNEY_CARE_NOTE }),
+    el("p", { class: "ppDisc", id: "printEstimatedValuesDisclaimer", text: ESTIMATED_VALUES_DISCLAIMER })
   );
 }
 

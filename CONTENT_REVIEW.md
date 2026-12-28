@@ -4369,3 +4369,205 @@ Still open for Dr D (not changed): weight basis (actual vs ideal/adjusted), CKD 
 - [ ] Custom calorie floor 1,200 kcal/day accepted
 - [ ] Dialysis over-target: no trim nudges, positive wording accepted
 - [ ] Weight-loss disclaimer with 3,500 kcal/lb caveat and citations accepted
+
+## Dec 28 2026 update: calorie-food expansion (approved list + rasgulla estimate) (DRAFT — NEEDS DR D SIGN-OFF)
+
+Dr D reviewed the proposed calorie-food list (`PROPOSED-CALORIE-FOODS.md`, 125 items) and its draft disclaimer on Dec 28 2026 and replied "looks good". On the same day he asked that foods with no USDA record be estimated: "If you don't have a USDA, make a rough estimate." Rasgulla, which the list left without numbers, is therefore added as a rough ESTIMATE built from USDA ingredients. All changes are on `expand-food-database` only; `main` is untouched and `DRAFT = true` stays on. Protein math and profile rates are unchanged. The app still does not track potassium or phosphorus; no K/phosphorus fields were added.
+
+### Totals
+
+| List | Before (344796c) | Now |
+|---|---:|---:|
+| All foods | 350 | **476** |
+| Everyday US | 295 | **389** |
+| Vegetarian | 226 | **352** |
+| Desi vegetarian | 145 | **233** |
+| Desi non-veg | 247 | **335** |
+| Estimated dishes (labeled Estimate) | 17 | **42** |
+
+Added: **126** foods = **101** from USDA records (SR Legacy / FNDDS 2021-2023) + **24** recipe-based ESTIMATES from the approved list + **1** rasgulla ESTIMATE. Skipped as duplicates of foods already in the app: **none**. Each approved row was checked against the existing 350 foods by name and by FDC ID; bagel, breads, roti, rice, pasta, boiled potato, peas, samosa, pakora and sweet lassi were already excluded from the approved list itself. "Rice pudding (closest USDA record to kheer)" and "Kheer (rice pudding, Indian) (estimate)" are both on the approved list and are both added, as two separate entries.
+
+Values: every approved item shows exactly the kcal, protein, sodium and gram values from the approved list. `tools/build_content.py` still computes each value from USDA (record × grams, or the sum of USDA components) and stops if it differs from the approved value by more than rounding. Sodium on the new items is the approved whole-mg value (existing foods keep their sodium rounded to 5 mg).
+
+Diet lists (editorial, please confirm): Desi staples, dishes and sweets follow the existing Desi placement (Desi vegetarian, Vegetarian, Desi non-veg), except rice pudding, which is on all four lists. Everyday items that are common in both cuisines (vegetables, fruit, oils, ghee, butter, sugar, honey, juices, cola, coffee, tea, chocolate, ice cream, popcorn, chips, baked potato, etc.) are on all four lists so they can be logged for calories on any diet. US-style items (buns, rolls, breakfast cereals, fries, crackers, cookies, doughnuts, cake, pie, dressings, mayonnaise, sweet tea, etc.) are on Everyday US and Vegetarian only, like the existing bagel. No new item contains meat, fish or egg.
+
+Labeling: every estimated item has "(estimate)" in its name, `estimate: true` in `content.js`, the "Estimate" badge and "Estimated from USDA ingredients" note on its card, and the [Estimate] mark in Print, the same as the Dec 27 estimated dishes.
+
+### Disclaimer added (approved wording)
+
+> **Estimated nutrition values.** Where a food had no matching USDA record, its calorie, protein, and sodium values were estimated to the best of our ability from typical recipes and USDA ingredient data. Your actual food may be prepared differently (for example, with more or less oil, ghee, sugar, or salt), so the values you eat may differ from these estimates. This app is for general education and is not a substitute for advice from your doctor or dietitian.
+
+Shown in More → About & sources ("Estimated nutrition values"), and included in Copy Plan Text, the older plan copy/share text, and the Print/PDF plan.
+
+### USDA foods added (101)
+
+| # | ID | Food | Serving | g | kcal | Protein g | Sodium mg | Source | Sets |
+|---:|---|---|---|---:|---:|---:|---:|---|---|
+| 1 | hamburger-bun | 🍔 Hamburger bun, white | 1 bun (52 g) | 52 | 139 | 4.9 | 234 | 2707657 (FNDDS): Roll, white, hamburger bun | us, veg |
+| 2 | hot-dog-bun | 🌭 Hot dog bun, white | 1 bun (45 g) | 45 | 120 | 4.2 | 202 | 2707656 (FNDDS): Roll, white, hot dog bun | us, veg |
+| 3 | dinner-roll | 🍞 Dinner roll, white, soft | 1 medium roll (43 g) | 43 | 120 | 4.2 | 212 | 2707654 (FNDDS): Roll, white, soft | us, veg |
+| 4 | kaiser-roll | 🍞 Kaiser / hard roll, white | 1 medium roll (56 g) | 56 | 164 | 5.5 | 305 | 2707655 (FNDDS): Roll, white, hard | us, veg |
+| 5 | hoagie-roll | 🥖 Hoagie / sub roll, white | 1 medium (8") roll (106 g) | 106 | 296 | 10.4 | 524 | 2707663 (FNDDS): Roll, white, hoagie, submarine | us, veg |
+| 6 | croissant | 🥐 Croissant, butter | 1 medium croissant (57 g) | 57 | 231 | 4.7 | 171 | 2707678 (FNDDS): Croissant | us, veg |
+| 7 | biscuit | 🍞 Biscuit | 1 biscuit (45 g) | 45 | 166 | 3.2 | 441 | 2707801 (FNDDS): Biscuit, NFS | us, veg |
+| 8 | cornbread | 🍞 Cornbread, from mix | 1 piece (60 g) | 60 | 198 | 4.0 | 359 | 2707810 (FNDDS): Cornbread, prepared from mix | us, veg |
+| 9 | garlic-bread | 🥖 Garlic bread | 1 medium slice (79 g) | 79 | 276 | 6.6 | 490 | 2707626 (FNDDS): Garlic bread, NFS | us, veg |
+| 10 | muffin | 🧁 Muffin (plain/bakery style) | 1 medium muffin (130 g) | 130 | 488 | 5.8 | 437 | 2707829 (FNDDS): Muffin, NFS | us, veg |
+| 11 | corn-flakes | 🥣 Corn flakes | 1 cup (30 g) | 30 | 110 | 1.9 | 211 | 2708453 (FNDDS): Cereal, corn flakes, plain | us, veg |
+| 12 | cereal-os | 🥣 O's cereal, plain (Cheerios-type) | 1 cup (30 g) | 30 | 112 | 3.7 | 152 | 2708448 (FNDDS): Cereal, O's, plain | us, veg |
+| 13 | cereal-os-honey-nut | 🥣 Honey nut O's cereal | 1 cup (40 g) | 40 | 154 | 3.4 | 232 | 2708464 (FNDDS): Cereal, O's, honey nut | us, veg |
+| 14 | bran-flakes | 🥣 Bran flakes | 1 cup (50 g) | 50 | 180 | 4.8 | 292 | 2708456 (FNDDS): Cereal, bran flakes, plain | us, veg |
+| 15 | shredded-wheat | 🥣 Shredded wheat | 1 cup (45 g) | 45 | 161 | 5.3 | 1 | 2708479 (FNDDS): Cereal, shredded wheat, plain | us, veg |
+| 16 | cereal-rice-crisp | 🥣 Rice Krispies-type cereal, plain | 1 cup (25 g) | 25 | 90 | 1.7 | 126 | 2708455 (FNDDS): Cereal, rice crispy, plain | us, veg |
+| 17 | granola-cereal | 🥣 Granola cereal | ½ cup (USDA 1 cup = 110 g) (55 g) | 55 | 231 | 5.4 | 89 | 2708461 (FNDDS): Cereal, granola | us, veg |
+| 18 | grits | 🥣 Grits, cooked | 1 cup cooked (240 g) | 240 | 170 | 2.9 | 194 | 2708363 (FNDDS): Grits, NFS | us, veg |
+| 19 | cream-of-wheat | 🥣 Cream of wheat / farina, cooked | 1 cup cooked (240 g) | 240 | 122 | 3.5 | 173 | 2708434 (FNDDS): Cream of wheat, regular or quick, made with water, no added fat | us, veg, desi, desinv |
+| 20 | sweet-potato-baked | 🍠 Sweet potato, baked, no added fat | 1 medium (150 g) | 150 | 123 | 2.5 | 231 | 2709699 (FNDDS): Sweet potato, baked, no added fat | us, veg, desi, desinv |
+| 21 | corn-cooked | 🌽 Corn, cooked, no added fat | 1 ear (105 g) | 105 | 90 | 3.4 | 138 | 2709910 (FNDDS): Corn, fresh, cooked, no added fat | us, veg, desi, desinv |
+| 22 | carrots-cooked | 🥕 Carrots, cooked, no added fat | ½ cup (78 g) | 78 | 39 | 0.8 | 165 | 2709664 (FNDDS): Carrots, fresh, cooked, no added fat | us, veg, desi, desinv |
+| 23 | potato-baked | 🥔 Potato, baked | 1 medium (285 g) | 285 | 265 | 5.6 | 516 | 2709383 (FNDDS): Potato, baked, NFS | us, veg, desi, desinv |
+| 24 | mashed-potatoes | 🥔 Mashed potatoes, made with milk | ½ cup (125 g) | 125 | 142 | 2.7 | 262 | 2709496 (FNDDS): Potato, mashed, from fresh, made with milk | us, veg, desi, desinv |
+| 25 | french-fries | 🍟 French fries | medium serving (USDA 110 g) | 110 | 218 | 2.1 | 155 | 2709458 (FNDDS): Potato, french fries, from fresh, fried | us, veg |
+| 26 | hash-browns | 🥔 Hash browns | 1 patty (55 g) | 55 | 119 | 1.4 | 219 | 2709477 (FNDDS): Potato, hash brown, NFS | us, veg |
+| 27 | beets-cooked | 🟣 Beets, cooked, no added fat | ½ cup (85 g) | 85 | 38 | 1.4 | 172 | 2709872 (FNDDS): Beets, fresh, cooked, no added fat | us, veg, desi, desinv |
+| 28 | salad-greens | 🥗 Mixed salad greens | 2 cups (70 g) | 70 | 15 | 0.9 | 29 | 2709792 (FNDDS): Mixed salad greens, raw | us, veg, desi, desinv |
+| 29 | lettuce | 🥬 Lettuce, raw | 1 cup (35 g) | 35 | 7 | 0.3 | 8 | 2709789 (FNDDS): Lettuce, raw | us, veg, desi, desinv |
+| 30 | tomato | 🍅 Tomato, raw | 1 medium (125 g) | 125 | 25 | 1.0 | 5 | 2709719 (FNDDS): Tomatoes, raw | us, veg, desi, desinv |
+| 31 | cucumber | 🥒 Cucumber, raw | ½ cup sliced (60 g) | 60 | 10 | 0.4 | 1 | 2709784 (FNDDS): Cucumber, raw | us, veg, desi, desinv |
+| 32 | onion | 🧅 Onion, raw | ¼ cup chopped (40 g) | 40 | 15 | 0.3 | 0 | 2709795 (FNDDS): Onions, raw | us, veg, desi, desinv |
+| 33 | cabbage | 🥬 Cabbage, raw | 1 cup shredded (90 g) | 90 | 28 | 0.9 | 14 | 2709773 (FNDDS): Cabbage, green, raw | us, veg, desi, desinv |
+| 34 | cauliflower-cooked | 🥦 Cauliflower, cooked, no added fat | 1 cup (155 g) | 155 | 40 | 3.1 | 236 | 2709897 (FNDDS): Cauliflower, fresh, cooked, no added fat | us, veg, desi, desinv |
+| 35 | green-beans-cooked | 🫛 Green beans, cooked, no added fat | 1 cup (140 g) | 140 | 59 | 2.9 | 169 | 2709852 (FNDDS): Green beans, fresh, cooked, no added fat | us, veg, desi, desinv |
+| 36 | bell-pepper-green | 🫑 Green bell pepper, raw | ½ cup chopped (75 g) | 75 | 17 | 0.5 | 0 | 2709800 (FNDDS): Peppers, sweet, green, raw | us, veg, desi, desinv |
+| 37 | celery | 🥬 Celery, raw | 1 stalk (40 g) | 40 | 7 | 0.2 | 39 | 2709778 (FNDDS): Celery, raw | us, veg, desi, desinv |
+| 38 | eggplant-cooked | 🍆 Eggplant, cooked, no added fat | 1 cup (95 g) | 95 | 26 | 1.0 | 121 | 2709929 (FNDDS): Eggplant, cooked, no added fat | us, veg, desi, desinv |
+| 39 | okra-cooked | 🌿 Okra, cooked, no added fat | ½ cup (80 g) | 80 | 28 | 1.7 | 106 | 2709944 (FNDDS): Okra, fresh, cooked, no added fat | us, veg, desi, desinv |
+| 40 | coleslaw | 🥗 Coleslaw | ½ cup (110 g) | 110 | 50 | 0.9 | 296 | 2709816 (FNDDS): Cabbage salad, NFS | us, veg |
+| 41 | orange | 🍊 Orange | 1 medium (154 g) | 154 | 77 | 1.4 | 6 | 2709171 (FNDDS): Orange, raw | us, veg, desi, desinv |
+| 42 | grapes | 🍇 Grapes | 1 cup (150 g) | 150 | 124 | 1.4 | 8 | 2709237 (FNDDS): Grapes, raw | us, veg, desi, desinv |
+| 43 | strawberries | 🍓 Strawberries | 1 cup (150 g) | 150 | 54 | 1.0 | 0 | 2709283 (FNDDS): Strawberries, raw | us, veg, desi, desinv |
+| 44 | blueberries | 🫐 Blueberries | 1 cup (150 g) | 150 | 96 | 1.0 | 0 | 2709275 (FNDDS): Blueberries, raw | us, veg, desi, desinv |
+| 45 | mango | 🥭 Mango | 1 cup sliced (165 g) | 165 | 99 | 1.4 | 2 | 2709242 (FNDDS): Mango, raw | us, veg, desi, desinv |
+| 46 | watermelon | 🍉 Watermelon | 1 cup diced (155 g) | 155 | 46 | 0.9 | 2 | 2709270 (FNDDS): Watermelon, raw | us, veg, desi, desinv |
+| 47 | cantaloupe | 🍈 Cantaloupe | 1 cup cubed (155 g) | 155 | 59 | 1.3 | 46 | 2709226 (FNDDS): Cantaloupe, raw | us, veg, desi, desinv |
+| 48 | pear | 🍐 Pear | 1 medium (180 g) | 180 | 106 | 0.7 | 5 | 2709254 (FNDDS): Pear, raw | us, veg, desi, desinv |
+| 49 | peach | 🍑 Peach | 1 medium (150 g) | 150 | 69 | 1.4 | 20 | 2709249 (FNDDS): Peach, raw | us, veg, desi, desinv |
+| 50 | pineapple | 🍍 Pineapple, raw | 1 cup chunks (165 g) | 165 | 99 | 0.8 | 0 | 2709260 (FNDDS): Pineapple, raw | us, veg, desi, desinv |
+| 51 | raisins | 🍇 Raisins | small box (1.5 oz) (43 g) | 43 | 129 | 1.4 | 11 | 2709212 (FNDDS): Raisins | us, veg, desi, desinv |
+| 52 | guava | 🍈 Guava | 1 fruit (55 g) | 55 | 37 | 1.4 | 1 | 2709238 (FNDDS): Guava, raw | us, veg, desi, desinv |
+| 53 | vegetable-oil | 🫗 Vegetable oil | 1 tbsp (14 g) | 14 | 126 | 0.0 | 0 | 2710180 (FNDDS): Vegetable oil, NFS | us, veg, desi, desinv |
+| 54 | olive-oil | 🫒 Olive oil | 1 tbsp (14 g) | 14 | 126 | 0.0 | 0 | 2710186 (FNDDS): Olive oil | us, veg, desi, desinv |
+| 55 | canola-oil | 🫗 Canola oil | 1 tbsp (14 g) | 14 | 126 | 0.0 | 0 | 2710188 (FNDDS): Canola oil | us, veg, desi, desinv |
+| 56 | ghee | 🧈 Ghee | 1 tbsp (14 g) | 14 | 123 | 0.0 | 0 | 2710168 (FNDDS): Ghee, clarified butter | us, veg, desi, desinv |
+| 57 | butter | 🧈 Butter | 1 tbsp (14 g) | 14 | 104 | 0.1 | 73 | 2710154 (FNDDS): Butter, NFS | us, veg, desi, desinv |
+| 58 | margarine | 🧈 Margarine, stick | 1 tbsp (14 g) | 14 | 100 | 0.0 | 105 | 2710159 (FNDDS): Margarine, stick | us, veg, desi, desinv |
+| 59 | mayonnaise | 🥚 Mayonnaise, regular | 1 tbsp (13.8 g) | 13.8 | 94 | 0.1 | 88 | 2710204 (FNDDS): Mayonnaise, regular | us, veg |
+| 60 | cream-cheese | 🧀 Cream cheese | 2 tbsp (30 g) | 30 | 103 | 1.7 | 110 | 2705760 (FNDDS): Cream cheese, regular, plain | us, veg |
+| 61 | sour-cream | 🥛 Sour cream | 2 tbsp (30 g) | 30 | 59 | 0.9 | 15 | 2705614 (FNDDS): Sour cream, regular | us, veg |
+| 62 | ranch-dressing | 🥗 Ranch / salad dressing | 2 tbsp (30 g) | 30 | 129 | 0.4 | 243 | 2710212 (FNDDS): Ranch dressing | us, veg |
+| 63 | half-and-half | 🥛 Half and half (coffee) | 2 tbsp (30 g) | 30 | 39 | 0.9 | 18 | 2705594 (FNDDS): Cream, half and half | us, veg, desi, desinv |
+| 64 | sugar-white | 🍬 Sugar, white granulated | 1 tsp (4.2 g) | 4.2 | 17 | 0.0 | 0 | 2710258 (FNDDS): Sugar, white, granulated or lump | us, veg, desi, desinv |
+| 65 | sugar-brown | 🍬 Sugar, brown | 1 tsp (4.6 g) | 4.6 | 17 | 0.0 | 1 | 2710260 (FNDDS): Sugar, brown | us, veg, desi, desinv |
+| 66 | honey | 🍯 Honey | 1 tbsp (20 g) | 20 | 61 | 0.1 | 1 | 2710281 (FNDDS): Honey | us, veg, desi, desinv |
+| 67 | jam | 🍓 Jam or jelly | 1 tbsp (20 g) | 20 | 52 | 0.0 | 5 | 2710299 (FNDDS): Jam or jelly, NFS | us, veg, desi, desinv |
+| 68 | pancake-syrup | 🥞 Pancake syrup | 2 tbsp (40 g) | 40 | 106 | 0.0 | 24 | 2710273 (FNDDS): Pancake syrup | us, veg |
+| 69 | ketchup | 🍅 Ketchup | 1 tbsp (17 g) | 17 | 19 | 0.2 | 158 | 2709733 (FNDDS): Ketchup | us, veg |
+| 70 | orange-juice | 🧃 Orange juice, 100% | 1 cup (8 fl oz) (248 g) | 248 | 117 | 1.9 | 5 | 2709186 (FNDDS): Orange juice, 100%, NFS | us, veg, desi, desinv |
+| 71 | apple-juice | 🧃 Apple juice, 100% | 1 cup (8 fl oz) (248 g) | 248 | 119 | 0.2 | 12 | 2709320 (FNDDS): Apple juice, 100% | us, veg, desi, desinv |
+| 72 | cola | 🥤 Cola / regular soda | 1 can (12 fl oz) (372 g) | 372 | 156 | 0.0 | 11 | 2710541 (FNDDS): Soft drink, cola | us, veg, desi, desinv |
+| 73 | sweet-tea | 🧋 Sweet tea (iced tea sweetened with sugar) | 12 fl oz (372 g) | 372 | 119 | 0.0 | 11 | 2710515 (FNDDS): Tea, iced, brewed, black, pre-sweetened with sugar | us, veg |
+| 74 | lemonade | 🍋 Lemonade | 1 cup (8 fl oz) (248 g) | 248 | 114 | 0.0 | 15 | 2710570 (FNDDS): Lemonade, fruit juice drink | us, veg, desi, desinv |
+| 75 | sports-drink | 🥤 Sports drink | 1 bottle (20 fl oz) (620 g) | 620 | 161 | 0.0 | 242 | 2710771 (FNDDS): Sports drink, NFS | us, veg, desi, desinv |
+| 76 | tea-milk | 🍵 Tea with milk, hot (unsweetened) | 1 cup (240 g) | 240 | 122 | 3.8 | 48 | 2710506 (FNDDS): Tea, hot, with milk | us, veg, desi, desinv |
+| 77 | coffee-black | ☕ Coffee, brewed, black | 1 cup (8 fl oz) (240 g) | 240 | 2 | 0.3 | 5 | 2710375 (FNDDS): Coffee, brewed | us, veg, desi, desinv |
+| 78 | chocolate-milk-whole | 🥛 Chocolate milk, whole | 1 cup (248 g) | 248 | 206 | 7.9 | 149 | 2705467 (FNDDS): Chocolate milk, whole | us, veg, desi, desinv |
+| 79 | potato-chips | 🥔 Potato chips, plain | 1 small bag (1 oz) (28 g) | 28 | 149 | 1.8 | 148 | 2709422 (FNDDS): Potato chips, plain | us, veg, desi, desinv |
+| 80 | tortilla-chips | 🌽 Tortilla chips, plain | 1 oz (USDA 30 g) | 30 | 142 | 2.1 | 98 | 2708202 (FNDDS): Tortilla chips, plain | us, veg |
+| 81 | saltines | 🍘 Saltine crackers | 6 crackers (18 g) | 18 | 75 | 1.7 | 169 | 2708167 (FNDDS): Crackers, saltine | us, veg |
+| 82 | buttery-crackers | 🍘 Buttery round crackers (Ritz-type) | 6 crackers (18 g) | 18 | 92 | 1.2 | 131 | 2708146 (FNDDS): Crackers, butter, plain | us, veg |
+| 83 | cookie-choc-chip | 🍪 Cookie, chocolate chip | 2 medium cookies (60 g) | 60 | 303 | 3.5 | 157 | 2707910 (FNDDS): Cookie, chocolate chip, made from home recipe or purchased at a bakery | us, veg |
+| 84 | cookies-assorted | 🍪 Cookies, assorted (NFS) | 2 medium cookies (60 g) | 60 | 295 | 3.1 | 187 | 2707899 (FNDDS): Cookie, NFS | us, veg |
+| 85 | ice-cream-vanilla | 🍨 Ice cream, vanilla | ½ cup (67.5 g) | 67.5 | 140 | 2.4 | 54 | 2705630 (FNDDS): Ice cream, vanilla | us, veg, desi, desinv |
+| 86 | milk-chocolate | 🍫 Milk chocolate candy | 1 regular bar (1.6 oz) (45 g) | 45 | 241 | 3.4 | 36 | 2710328 (FNDDS): Chocolate candy | us, veg, desi, desinv |
+| 87 | popcorn | 🍿 Popcorn | 3 cups popped (42 g) | 42 | 218 | 3.8 | 321 | 2708216 (FNDDS): Popcorn, NFS | us, veg, desi, desinv |
+| 88 | pretzels | 🥨 Pretzels, hard, salted | 1 oz (28 g) | 28 | 108 | 2.8 | 314 | 2708249 (FNDDS): Pretzels, hard, plain, salted | us, veg |
+| 89 | doughnut | 🍩 Doughnut | 1 doughnut (75 g) | 75 | 320 | 4.1 | 284 | 2708062 (FNDDS): Doughnut, NFS | us, veg |
+| 90 | chocolate-cake | 🍰 Chocolate cake with chocolate icing | 1 slice (115 g) | 115 | 397 | 3.8 | 339 | 2707866 (FNDDS): Cake or cupcake, chocolate with chocolate icing, bakery | us, veg |
+| 91 | apple-pie | 🥧 Apple pie | 1 slice (150 g) | 150 | 444 | 4.1 | 326 | 2707995 (FNDDS): Pie, apple | us, veg |
+| 92 | cinnamon-roll | 🍥 Cinnamon roll, frosted | 1 medium (90 g) | 90 | 407 | 4.0 | 274 | 2707668 (FNDDS): Roll, sweet, cinnamon bun, frosted | us, veg |
+| 93 | pav | 🍞 Pav (Indian bread roll) | 1 pav (43 g) | 43 | 133 | 4.7 | 201 | 172793 (SR Legacy): Rolls, dinner, plain, commercially prepared (includes brown-and-serve) | desi, veg, desinv |
+| 94 | medu-vada | 🍩 Medu vada | 2 vadas (60 g) | 60 | 160 | 7.6 | 189 | 2709130 (FNDDS): Vada | desi, veg, desinv |
+| 95 | papad | 🫓 Papad, grilled or broiled | 1 papad (9 g) | 9 | 33 | 2.3 | 157 | 2707429 (FNDDS): Papad, grilled or broiled | desi, veg, desinv |
+| 96 | vegetable-curry | 🍛 Vegetable curry (mixed sabzi-style) | 1 cup (240 g) | 240 | 206 | 3.8 | 931 | 2710067 (FNDDS): Vegetable curry | desi, veg, desinv |
+| 97 | millet-cooked | 🥣 Cooked millet (bajra) | 1 cup cooked (170 g) | 170 | 201 | 6.0 | 286 | 2708377 (FNDDS): Millet | desi, veg, desinv |
+| 98 | barfi | 🍬 Barfi / burfi | 1 piece (45 g) | 45 | 128 | 2.4 | 32 | 2705700 (FNDDS): Barfi or Burfi, Indian dessert | desi, veg, desinv |
+| 99 | ladoo | 🍬 Ladoo | 1 piece (60 g) | 60 | 247 | 4.2 | 84 | 2710351 (FNDDS): Ladoo, round ball | desi, veg, desinv |
+| 100 | firni | 🍮 Firni (Indian milk pudding) | ½ cup (130 g) | 130 | 187 | 4.7 | 39 | 2705686 (FNDDS): Firni, Indian pudding | desi, veg, desinv |
+| 101 | rice-pudding | 🍮 Rice pudding (closest USDA record to kheer) | ½ cup (130 g) | 130 | 140 | 4.2 | 126 | 2705685 (FNDDS): Pudding, rice | us, veg, desi, desinv |
+
+### ESTIMATED foods added (25), listed separately for sign-off
+
+| # | ID | Food | Serving | g | Est. kcal | Est. protein g | Est. sodium mg | Sets |
+|---:|---|---|---|---:|---:|---:|---:|---|
+| 1 | masala-chai | ☕ Masala chai with milk and sugar (estimate) | 1 cup (240 ml, 248 g) | 248 | 107 | 3.8 | 55 | us, veg, desi, desinv |
+| 2 | dhokla | 🟨 Dhokla (khaman) (estimate) | 2 pieces (77 g) | 77 | 153 | 6.2 | 449 | desi, veg, desinv |
+| 3 | thepla | 🫓 Thepla (estimate) | 1 thepla (41 g) | 41 | 102 | 2.9 | 132 | desi, veg, desinv |
+| 4 | khakhra | 🫓 Khakhra (estimate) | 2 khakhra (25 g) | 25 | 62 | 2.0 | 97 | desi, veg, desinv |
+| 5 | handvo | 🥧 Handvo (estimate) | 1 piece (about 1/6 of batch) (93 g) | 93 | 158 | 4.5 | 325 | desi, veg, desinv |
+| 6 | khandvi | 🟨 Khandvi (estimate) | 6 rolls (89 g) | 89 | 139 | 6.7 | 339 | desi, veg, desinv |
+| 7 | fafda | 🥨 Fafda (estimate) | 3–4 strips (34 g) | 34 | 174 | 5.6 | 210 | desi, veg, desinv |
+| 8 | sev | 🥨 Sev / gathiya (estimate) | 30 g (small handful) | 30 | 152 | 4.9 | 184 | desi, veg, desinv |
+| 9 | poha | 🍚 Poha (estimate) | 1 cup (132 g) | 132 | 288 | 5.6 | 393 | desi, veg, desinv |
+| 10 | sabudana-khichdi | 🍚 Sabudana khichdi (estimate) | 1 cup (176 g) | 176 | 374 | 4.4 | 392 | desi, veg, desinv |
+| 11 | vegetable-khichdi | 🍚 Vegetable khichdi (estimate) | 1 cup (279 g) | 279 | 257 | 8.7 | 404 | desi, veg, desinv |
+| 12 | bhakri | 🫓 Bhakri, whole wheat (estimate) | 1 bhakri (50 g) | 50 | 113 | 4.0 | 146 | desi, veg, desinv |
+| 13 | bajra-rotla | 🫓 Bajra rotla / bajra roti (estimate) | 1 rotla (54 g) | 54 | 115 | 3.2 | 130 | desi, veg, desinv |
+| 14 | jowar-bhakri | 🫓 Jowar bhakri / jowar roti (estimate) | 1 bhakri (54 g) | 54 | 108 | 2.5 | 130 | desi, veg, desinv |
+| 15 | aloo-paratha | 🫓 Aloo paratha (estimate) | 1 paratha (76 g) | 76 | 155 | 3.8 | 196 | desi, veg, desinv |
+| 16 | pav-bhaji | 🍛 Pav bhaji (estimate) | 1 cup bhaji + 2 pav (238 g) | 238 | 307 | 6.7 | 774 | desi, veg, desinv |
+| 17 | vada-pav | 🍔 Vada pav (estimate) | 1 vada pav (118 g) | 118 | 323 | 8.9 | 407 | desi, veg, desinv |
+| 18 | kachori | 🥟 Kachori (estimate) | 1 kachori (36 g) | 36 | 178 | 3.9 | 196 | desi, veg, desinv |
+| 19 | uttapam | 🥞 Uttapam (estimate) | 1 uttapam (94 g) | 94 | 156 | 3.9 | 199 | desi, veg, desinv |
+| 20 | gulab-jamun | 🟤 Gulab jamun (estimate) | 2 pieces (45 g) | 45 | 233 | 4.7 | 62 | desi, veg, desinv |
+| 21 | jalebi | 🥨 Jalebi (estimate) | 2 pieces (about 50 g) | 50 | 204 | 2.0 | 2 | desi, veg, desinv |
+| 22 | sooji-halwa | 🍮 Sooji halwa / sheera (estimate) | ½ cup (132 g) | 132 | 277 | 3.2 | 1 | desi, veg, desinv |
+| 23 | kheer | 🍚 Kheer (rice pudding, Indian) (estimate) | ½ cup (100 g) | 100 | 175 | 5.1 | 55 | desi, veg, desinv |
+| 24 | shrikhand | 🍮 Shrikhand (estimate) | ½ cup (125 g) | 125 | 158 | 3.5 | 46 | desi, veg, desinv |
+| 25 | rasgulla | ⚪ Rasgulla (estimate) | 2 pieces (about 80 g with syrup) | 80 | 238 | 6.3 | 85 | desi, veg, desinv |
+
+Recipe basis and assumptions for each estimate:
+
+- **Masala chai with milk and sugar (estimate)** (`masala-chai`): ESTIMATE. Basis: 120 g brewed black tea (about ½ cup) [FNDDS 2710488] + ½ cup whole milk [SR Legacy 171265] + 2 tsp sugar [SR Legacy 169655]; serving = 1 of batch. Assumes roughly half milk, half tea, 2 tsp sugar; milk and sugar vary widely.
+- **Dhokla (khaman) (estimate)** (`dhokla`): ESTIMATE. Basis: 100 g besan [SR Legacy 174288] + 50 g whole-milk yogurt [SR Legacy 171284] + 15 g oil (batter + tempering) [SR Legacy 172370] + 10 g sugar [SR Legacy 169655] + 3 g salt [SR Legacy 173468] + 2 g baking soda / fruit salt [SR Legacy 175040] + 5 g lemon juice [SR Legacy 167747] + 3 g sesame seeds [SR Legacy 170150] + 1 g mustard seeds [SR Legacy 170929]; serving = 0.25 of batch. Assumes the batch makes 8 pieces and batter water adds about 120 g (no nutrients). No USDA record for prepared dhokla (only branded dry mixes, not allowed).
+- **Thepla (estimate)** (`thepla`): ESTIMATE. Basis: 120 g whole-wheat flour [SR Legacy 168893] + 30 g yogurt [SR Legacy 171284] + 20 g oil [SR Legacy 172370] + 2 g salt [SR Legacy 173468] + 2 g fenugreek seeds [SR Legacy 171324] + 1 g turmeric [SR Legacy 172231]; serving = 0.167 of batch. Assumes 6 theplas per batch; water about 70 g.
+- **Khakhra (estimate)** (`khakhra`): ESTIMATE. Basis: 60 g whole-wheat flour [SR Legacy 168893] + 5 g oil [SR Legacy 172370] + 1 g salt [SR Legacy 173468]; serving = 0.25 of batch. Assumes 8 khakhra per batch; water about 35 g.
+- **Handvo (estimate)** (`handvo`): ESTIMATE. Basis: 100 g rice [SR Legacy 168877] + 30 g toor dal [SR Legacy 172436] + 20 g moong [SR Legacy 174256] + 20 g urad [SR Legacy 174259] + 150 g bottle gourd (calabash) [SR Legacy 169353] + 50 g yogurt [SR Legacy 171284] + 30 g oil [SR Legacy 172370] + 4 g salt [SR Legacy 173468] + 5 g sesame [SR Legacy 170150]; serving = 0.167 of batch. Vegetable and dal mix varies; water about 150 g.
+- **Khandvi (estimate)** (`khandvi`): ESTIMATE. Basis: 50 g besan [SR Legacy 174288] + 200 g buttermilk [SR Legacy 167697] + 10 g oil (tempering) [SR Legacy 172370] + 3 g sesame [SR Legacy 170150] + 1 g mustard seeds [SR Legacy 170929] + 2 g salt [SR Legacy 173468] + 0.5 g turmeric [SR Legacy 172231]; serving = 0.333 of batch. Assumes batch makes about 18 rolls.
+- **Fafda (estimate)** (`fafda`): ESTIMATE. Basis: 100 g besan [SR Legacy 174288] + 30 g oil absorbed in frying (assumed) [SR Legacy 171410] + 5 g oil in dough [SR Legacy 172370] + 2 g salt [SR Legacy 173468]; serving = 0.25 of batch. Frying oil absorption assumed at about 30% of besan weight; real absorption varies.
+- **Sev / gathiya (estimate)** (`sev`): ESTIMATE. Basis: 100 g besan [SR Legacy 174288] + 35 g oil absorbed in frying (assumed) [SR Legacy 171410] + 2 g salt [SR Legacy 173468]; serving = 0.219 of batch. Oil absorption assumed; serving is 30 g of the 137 g batch.
+- **Poha (estimate)** (`poha`): ESTIMATE. Basis: 80 g flattened rice, proxied by raw white rice [SR Legacy 168877] + 40 g onion [SR Legacy 170000] + 50 g boiled potato [SR Legacy 170440] + 15 g peanuts [SR Legacy 172430] + 15 g oil [SR Legacy 172370] + 2 g salt [SR Legacy 173468] + 1 g mustard seeds [SR Legacy 170929] + 0.5 g turmeric [SR Legacy 172231]; serving = 0.5 of batch. USDA has no flattened-rice (poha) record in SR/FNDDS; raw white rice used as proxy. Branded 'Thick Poha' exists but branded records are not allowed.
+- **Sabudana khichdi (estimate)** (`sabudana-khichdi`): ESTIMATE. Basis: 100 g dry tapioca pearls (sabudana) [SR Legacy 169717] + 30 g peanuts [SR Legacy 172430] + 50 g boiled potato [SR Legacy 170440] + 20 g oil [SR Legacy 172370] + 2 g salt [SR Legacy 173468]; serving = 0.5 of batch. Peanut and oil amounts vary.
+- **Vegetable khichdi (estimate)** (`vegetable-khichdi`): ESTIMATE. Basis: 60 g rice [SR Legacy 168877] + 30 g moong [SR Legacy 174256] + 15 g lentils [SR Legacy 172420] + 30 g carrot [SR Legacy 170393] + 30 g green peas [SR Legacy 170419] + 30 g onion [SR Legacy 170000] + 10 g ghee [FNDDS 2710168] + 2 g salt [SR Legacy 173468] + 0.5 g turmeric [SR Legacy 172231]; serving = 0.5 of batch. Water about 350 g; serving assumes half the cooked batch.
+- **Bhakri, whole wheat (estimate)** (`bhakri`): ESTIMATE. Basis: 120 g whole-wheat flour [SR Legacy 168893] + 5 g oil [SR Legacy 172370] + 1.5 g salt [SR Legacy 173468]; serving = 0.25 of batch. Assumes 4 bhakri per batch; water about 75 g. For bajra/jowar bhakri see those rows.
+- **Bajra rotla / bajra roti (estimate)** (`bajra-rotla`): ESTIMATE. Basis: 90 g millet (bajra) flour [SR Legacy 172023] + 1 g salt [SR Legacy 173468]; serving = 0.333 of batch. Assumes 3 rotla per batch; water about 70 g. Traditionally no oil.
+- **Jowar bhakri / jowar roti (estimate)** (`jowar-bhakri`): ESTIMATE. Basis: 90 g whole-grain sorghum (jowar) flour [SR Legacy 168943] + 1 g salt [SR Legacy 173468]; serving = 0.333 of batch. Assumes 3 per batch; water about 70 g.
+- **Aloo paratha (estimate)** (`aloo-paratha`): ESTIMATE. Basis: 100 g whole-wheat flour [SR Legacy 168893] + 120 g boiled potato [SR Legacy 170440] + 20 g ghee [FNDDS 2710168] + 2 g salt [SR Legacy 173468]; serving = 0.25 of batch. Assumes 4 parathas; ghee amount varies a lot.
+- **Pav bhaji (estimate)** (`pav-bhaji`): ESTIMATE. Basis: 300 g boiled potato [SR Legacy 170440] + 50 g peas [SR Legacy 170419] + 80 g onion [SR Legacy 170000] + 100 g tomato [SR Legacy 170457] + 50 g capsicum [SR Legacy 170427] + 40 g butter [SR Legacy 173410] + 4 g salt [SR Legacy 173468] + 3 g pav bhaji masala, proxied by chili powder [SR Legacy 171319] + 2 pav (2 × 43 g dinner roll) [SR Legacy 172793]; serving = 0.333 of batch. Assumes batch serves 3. Pav = USDA dinner roll (SR 172793). High K (578 mg)
+- **Vada pav (estimate)** (`vada-pav`): ESTIMATE. Basis: 1 pav (43 g dinner roll) [SR Legacy 172793] + 50 g boiled potato [SR Legacy 170440] + 15 g besan batter [SR Legacy 174288] + 10 g oil absorbed in frying (assumed) [SR Legacy 171410] + 0.5 g salt [SR Legacy 173468]; serving = 1 of batch. Chutneys not included.
+- **Kachori (estimate)** (`kachori`): ESTIMATE. Basis: 60 g all-purpose flour [SR Legacy 168894] + 15 g oil in dough [SR Legacy 172370] + 40 g moong dal filling [SR Legacy 174256] + 25 g oil absorbed in frying (assumed) [SR Legacy 171410] + 2 g salt [SR Legacy 173468]; serving = 0.25 of batch. Assumes 4 kachori per batch.
+- **Uttapam (estimate)** (`uttapam`): ESTIMATE. Basis: 100 g rice [SR Legacy 168877] + 30 g urad dal [SR Legacy 174259] + 40 g onion [SR Legacy 170000] + 40 g tomato [SR Legacy 170457] + 15 g oil [SR Legacy 172370] + 2 g salt [SR Legacy 173468]; serving = 0.25 of batch. Assumes 4 uttapam; batter water about 150 g.
+- **Gulab jamun (estimate)** (`gulab-jamun`): ESTIMATE. Basis: 100 g whole milk powder [SR Legacy 170876] + 20 g all-purpose flour [SR Legacy 168894] + 10 g ghee [FNDDS 2710168] + 40 g oil absorbed in frying (assumed) [SR Legacy 171410] + 100 g sugar absorbed from syrup (assumed; half of a 200 g sugar syrup) [SR Legacy 169655] + 0.5 g cardamom [SR Legacy 170919]; serving = 0.167 of batch. Assumes 12 pieces; assumes about half the syrup sugar is absorbed (100 g of the 200 g). Syrup absorption is the biggest uncertainty.
+- **Jalebi (estimate)** (`jalebi`): ESTIMATE. Basis: 100 g all-purpose flour [SR Legacy 168894] + 20 g yogurt [SR Legacy 171284] + 30 g oil absorbed in frying (assumed) [SR Legacy 171410] + 130 g sugar absorbed from syrup (assumed) [SR Legacy 169655]; serving = 0.179 of batch. Syrup and oil absorption assumed.
+- **Sooji halwa / sheera (estimate)** (`sooji-halwa`): ESTIMATE. Basis: 100 g semolina (sooji) [SR Legacy 169715] + 50 g ghee [FNDDS 2710168] + 80 g sugar [SR Legacy 169655]; serving = 0.25 of batch. Water about 300 g; assumes batch serves 4.
+- **Kheer (rice pudding, Indian) (estimate)** (`kheer`): ESTIMATE. Basis: 500 g whole milk [SR Legacy 171265] + 40 g rice [SR Legacy 168877] + 50 g sugar [SR Legacy 169655] + 10 g cashews [SR Legacy 170162]; serving = 0.25 of batch. Alternative to the USDA rice-pudding proxy row; serving weight assumes about 200 g lost as steam from the batch.
+- **Shrikhand (estimate)** (`shrikhand`): ESTIMATE. Basis: 400 g whole-milk yogurt, strained (whey loss not modeled) [SR Legacy 171284] + 100 g sugar [SR Legacy 169655] + 0.5 g cardamom [SR Legacy 170919]; serving = 0.25 of batch. Straining removes water only; nutrients assumed retained.
+- **Rasgulla (estimate)** (`rasgulla`), new rough estimate: chenna from 200 g whole milk (1/5 of 1,000 g milk; all milk nutrients assumed retained) [SR 171265] + 30 g sugar absorbed from syrup (assumed; 1/5 of 150 g) [SR 169655]; total 230 g; estimated 6.3 g protein, 238 kcal. Assumptions: 1,000 g whole milk is curdled and drained to about 180 g chenna (about 18% yield); all of the milk's protein, calories and sodium are assumed to stay in the chenna (whey losses not modeled, the same simplification used for the approved shrikhand estimate), so protein and sodium may be overestimated; about 150 g sugar is assumed to be absorbed from the syrup; the batch is assumed to make 10 rasgullas; 2 pieces are assumed to weigh about 80 g with syrup. Serving = 2 pieces = 1/5 of the batch: 200 g whole milk + 30 g sugar. Sodium is rounded to 5 mg like the other app values (computed 86.3 mg).
+
+### Checks
+
+See the build report: existing check suite plus new checks for food count, estimate labels, the estimated-values disclaimer, and missing/NaN kcal values.
+
+- [ ] Dec 28 calorie-food additions (101 USDA + 24 estimates) accepted
+- [ ] Rasgulla rough estimate and its assumptions accepted
+- [ ] Estimated-values disclaimer wording accepted
+- [ ] Diet-list placement of the new foods accepted
