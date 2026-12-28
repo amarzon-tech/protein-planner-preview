@@ -4323,3 +4323,17 @@ Formula: **daily calorie allowance = body weight (kg) × kcal/kg/day for the pro
 - [ ] Vegetarian audit removals accepted
 - [ ] USDA calorie values accepted
 - [ ] Calorie allowance defaults (kcal/kg/day) and deficit/surplus wording accepted
+
+### 1-month estimated weight change (Results screen, added Dec 28 2026)
+
+Shown inside the “Calories: allowance & deficit / surplus” card, and repeated in Copy Plan Text and the 1-page Print/PDF.
+
+- **Formula:** monthly energy balance = (day's total calories − daily calorie allowance) × 30 days. Estimated weight change = |monthly energy balance| ÷ **3,500 kcal per lb**, and ÷ **7,700 kcal per kg** (the common “3,500 kcal ≈ 1 lb” rule of thumb). Shown to 1 decimal place, in the user's selected weight unit first, e.g. “≈4.3 lb (≈2.0 kg) loss over 30 days” (lb selected) or “≈2.0 kg (≈4.3 lb) loss over 30 days” (kg selected).
+- Below the allowance → “loss”; above the allowance → “gain”. Within ±50 kcal/day of the allowance (same band as “On target”) → “Roughly weight-neutral over 30 days”.
+- Updates live when foods are added or trimmed (Close the Gap) and when a custom calorie allowance is entered or reset.
+- If any of the 3 granola bars with no USDA calorie value are on the plate, the estimate notes that those foods are left out of the calorie total.
+- **Disclaimer (all profiles):** “Rough educational estimate (3,500 kcal/lb · 7,700 kcal/kg over 30 days). Actual weight change varies with metabolism, activity, hydration, and lean vs. fat mass — not medical advice.”
+- **Extra sentence for CKD / dialysis profiles:** “In kidney disease, fluid balance can shift scale weight, so review any intentional weight-loss goal with your nephrologist or renal dietitian.”
+- Caveat for review: the 3,500 kcal/lb rule assumes a constant deficit and overestimates long-term change because energy needs fall as weight changes; the 30-day window limits this, but please decide whether the wording is acceptable.
+
+- [ ] 1-month weight-change projection (3,500 kcal/lb · 7,700 kcal/kg) and disclaimer wording accepted

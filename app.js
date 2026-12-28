@@ -4204,6 +4204,33 @@ function calorieBalanceNote() {
   if (kidney) return "KDOQI 2020 recommends 25–35 kcal/kg/day for adults with kidney disease. Check with your nephrologist or renal dietitian before running a large calorie deficit, to avoid muscle loss.";
   return "If weight loss is your goal, a steady deficit of about 300–500 kcal a day is typical for gradual weight loss. Check with your doctor or dietitian about what's right for you.";
 }
+/* ---------- ⚖️ 1-month estimated weight change (draft, Dec 28 2026) — NEEDS DR D VERIFICATION ----------
+   Monthly energy balance = (day's total calories − daily calorie allowance) × 30 days.
+   Weight change ≈ |monthly balance| ÷ 3,500 kcal per lb, and ÷ 7,700 kcal per kg (the common
+   "3,500 kcal ≈ 1 lb" rule of thumb; 7,700 kcal ≈ 1 kg). Below allowance → loss; above → gain.
+   Within ±50 kcal/day of the allowance (the same band as "On target") → roughly weight-neutral. */
+const KCAL_PER_LB = 3500, KCAL_PER_KG_BODY = 7700, WEIGHT_PROJ_DAYS = 30;
+const WEIGHT_DISCLAIMER = "Rough educational estimate (3,500 kcal/lb · 7,700 kcal/kg over 30 days). Actual weight change varies with metabolism, activity, hydration, and lean vs. fat mass — not medical advice.";
+const WEIGHT_DISCLAIMER_KIDNEY = " In kidney disease, fluid balance can shift scale weight, so review any intentional weight-loss goal with your nephrologist or renal dietitian.";
+function weightProjectionDisclaimer() {
+  const kidney = state.profileId === "ckd" || state.profileId === "dialysis";
+  return WEIGHT_DISCLAIMER + (kidney ? WEIGHT_DISCLAIMER_KIDNEY : "");
+}
+function weightProjection() {
+  const b = calorieBalance();
+  if (b.id === "na") return { id: "na", text: "" };
+  if (b.id === "on") return { id: "on", text: "Roughly weight-neutral over 30 days" };
+  const monthlyKcal = (b.cals.kcal - b.allow) * WEIGHT_PROJ_DAYS; // negative = deficit
+  const lb = (Math.abs(monthlyKcal) / KCAL_PER_LB).toFixed(1);
+  const kg = (Math.abs(monthlyKcal) / KCAL_PER_KG_BODY).toFixed(1);
+  const approx = "≈";
+  const amounts = state.weightUnit === "kg"
+    ? approx + kg + " kg (" + approx + lb + " lb)"
+    : approx + lb + " lb (" + approx + kg + " kg)";
+  const dir = monthlyKcal < 0 ? "loss" : "gain";
+  return { id: dir, lb, kg, monthlyKcal, text: amounts + " " + dir + " over 30 days" };
+}
+
 function missingKcalNames() {
   const names = [];
   for (const item of state.plan) {
@@ -4256,6 +4283,12 @@ function resultsCalorieCard() {
     allowanceSourceText() ? el("p", { class: "tiny muted", id: "calAllowSource", text: allowanceSourceText() }) : null,
     bal,
     ...notes.map((n) => el("p", { class: "tiny muted", text: n })),
+    (() => { const wp = weightProjection(); if (wp.id === "na") return null;
+      return el("div", { class: "weightProj wp-" + wp.id, id: "weightProjection" },
+        el("div", { class: "wpTitle", text: "⚖️ 1-month estimated weight change" }),
+        el("div", { class: "wpValue", id: "weightProjectionValue", text: wp.text }),
+        missingNames.length ? el("p", { class: "tiny muted", text: "This estimate uses the calorie total above, which leaves out: " + missingNames.join(", ") + "." }) : null,
+        el("p", { class: "disclaimer wpDisc", id: "weightProjectionDisclaimer", text: weightProjectionDisclaimer() })); })(),
     el("div", { class: "calAllowEdit" },
       editOpen ? el("div", { class: "calAllowForm", id: "calAllowForm" },
         el("label", { class: "tiny", for: "calAllowInput", text: "Custom allowance (kcal/day)" }),
@@ -4287,6 +4320,11 @@ function calorieBalanceLines() {
   if (b.id !== "na") lines.push("Calorie balance: " + b.label + (b.id === "on" ? " (" + b.sub + ")" : " (" + b.sub + ")"));
   const missingNames = missingKcalNames();
   if (missingNames.length) lines.push("No USDA calorie value for: " + missingNames.join(", ") + ".");
+  const wp = weightProjection();
+  if (wp.id !== "na") {
+    lines.push("1-month estimated weight change: " + wp.text + (missingNames.length ? " (leaves out the foods with no USDA calorie value listed above)" : ""));
+    lines.push(weightProjectionDisclaimer());
+  }
   lines.push(calorieBalanceNote());
   return lines;
 }
@@ -4581,6 +4619,9 @@ function printPlanSheet() {
         b.id !== "na" ? el("b", { text: "Balance: " }) : "",
         b.id !== "na" ? b.label + " (" + b.sub + ")" : "",
         miss.length ? " · No USDA calorie value for: " + miss.join(", ") + "." : "",
+        (() => { const wp = weightProjection(); if (wp.id === "na") return "";
+          return [el("br"), el("b", { text: "1-month estimated weight change: " }), wp.text + (miss.length ? " (leaves out the foods with no USDA calorie value above)" : ""),
+            el("br"), weightProjectionDisclaimer()]; })(),
         el("br"), calorieBalanceNote()); })(),
     el("h2", { text: "Meals" }),
     el("table", { class: "ppMeals" },
@@ -4753,7 +4794,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-window.__PP = { DRAFT: () => DRAFT, calorieAllowance, estimatedCalorieAllowance, calorieBalance, kcalPerKgForProfile, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
+window.__PP = { DRAFT: () => DRAFT, weightProjection, weightProjectionDisclaimer, calorieAllowance, estimatedCalorieAllowance, calorieBalance, kcalPerKgForProfile, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
 
 function syncPlannerBadgesQuiet() {
   const ids = [];
