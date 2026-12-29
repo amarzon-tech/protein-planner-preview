@@ -1527,6 +1527,26 @@ const SEARCH_SYNONYMS = {
   "sausage-turkey-pork": "sausage breakfast sausage patty link", "pork-sausage-reduced-fat": "sausage pork sausage link patty",
   "beef-sausage-smoked": "sausage beef sausage kielbasa smoked sausage link",
   "hot-dog-meatless": "sausage hot dog hotdog frank frankfurter wiener veggie dog vegetarian hot dog meatless",
+  // Dec 29 2026: Clif Bars, Clif Builder's and David bars (Dr D)
+  "bar-clif-chocolate-chip": "clif cliff clif bar cliff bar energy bar granola bar protein bar",
+  "bar-clif-crunchy-pb": "clif cliff clif bar cliff bar energy bar granola bar protein bar",
+  "bar-clif-choc-brownie": "clif cliff clif bar cliff bar energy bar granola bar protein bar",
+  "bar-clif-coconut-choc-chip": "clif cliff clif bar cliff bar energy bar granola bar protein bar",
+  "bar-clif-blueberry-crisp": "clif cliff clif bar cliff bar energy bar granola bar protein bar",
+  "bar-clif-peanut-toffee-buzz": "clif cliff clif bar cliff bar energy bar granola bar protein bar",
+  "bar-clif-cool-mint-choc": "clif cliff clif bar cliff bar energy bar granola bar protein bar",
+  "bar-clif-builders-mint": "clif cliff builders builder's clif builders protein bar",
+  "bar-clif-builders-chocolate": "clif cliff builders builder's clif builders protein bar",
+  "bar-clif-builders-choc-pb": "clif cliff builders builder's clif builders protein bar",
+  "bar-clif-builders-vanilla-almond": "clif cliff builders builder's clif builders protein bar",
+  "bar-david-choc-chip-cookie-dough": "david david bar david protein bar protein bar",
+  "bar-david-fudge-brownie": "david david bar david protein bar protein bar",
+  "bar-david-pb-choc-chunk": "david david bar david protein bar protein bar",
+  "bar-david-salted-pb": "david david bar david protein bar protein bar",
+  "bar-david-blueberry-pie": "david david bar david protein bar protein bar",
+  "bar-david-cake-batter": "david david bar david protein bar protein bar",
+  "bar-david-red-velvet": "david david bar david protein bar protein bar",
+  "bar-david-cinnamon-roll": "david david bar david protein bar protein bar"
 };
 // Short complete food words that are prefixes of unrelated words: match the whole word only.
 const EXACT_SEARCH_WORDS = new Set(["roti"]);
@@ -3613,6 +3633,16 @@ function estNote(f) {
   return el("div", { class: "estNote", text: "Estimated from USDA ingredients" + (f.kcal != null ? " · ≈" + f.kcal + " kcal" : "") });
 }
 
+/** Manufacturer-label foods not in USDA (Dec 29 2026, David bars): labeled like estimates, with a "Label" note. */
+function labelBadge(f) {
+  if (!f || !f.label) return null;
+  return el("span", { class: "estBadge labelBadge", title: f.label_note || "Values from the manufacturer label", text: "Label" });
+}
+function labelNote(f) {
+  if (!f || !f.label) return null;
+  return el("div", { class: "estNote labelNote", text: "From the manufacturer's label (not in USDA)" });
+}
+
 function foodCard(f, showM, mealDone) {
   const inPlan = plannedServings(f.id);
   const grocery = isGroceryItem(f);
@@ -3625,13 +3655,14 @@ function foodCard(f, showM, mealDone) {
   return el("div", { class: "foodItem" + (inPlan ? " added" : "") + (state.lastAdded === f.id ? " justAdded" : ""), dataset: { id: f.id, group: browseGroup(f) } },
     el("div", { class: "emoji", "aria-hidden": "true", text: f.emoji }),
     el("div", { class: "foodBody" },
-      el("div", { class: "name" }, f.name, customBadge(f), estBadge(f)),
+      el("div", { class: "name" }, f.name, customBadge(f), estBadge(f), labelBadge(f)),
       el("div", { class: "metaLine" },
         el("span", { class: "protBadge", text: fmtG(f.protein) }),
         el("span", { class: "serving", text: f.serving }),
         mealServingsOf(f.id, state.activeMeal) ? el("span", { class: "inMealCount", text: "×" + mealServingsOf(f.id, state.activeMeal) + " in meal" }) : null
       ),
       estNote(f),
+      labelNote(f),
       showM ? mineralChips(f.sodium, true) : null
     ),
     el("div", { class: "foodActions" },
@@ -3772,7 +3803,7 @@ function renderAddTab() {
               onclick: () => addFood(f.id),
             },
               el("span", { class: "emoji", text: f.emoji }),
-              el("span", { class: "sugBody" }, el("span", { class: "name" }, f.name, estBadge(f)), el("span", { class: "sugServing", text: f.serving })),
+              el("span", { class: "sugBody" }, el("span", { class: "name" }, f.name, estBadge(f), labelBadge(f)), el("span", { class: "sugServing", text: f.serving })),
               el("span", { class: "sugProt" }, el("b", { text: fmtG(f.protein) }), el("span", { text: "Add" }))
             ))
           ),
@@ -3857,10 +3888,11 @@ function renderPlateTab() {
         el("div", { class: "planItem", dataset: { id: f.id } },
           el("div", { class: "emoji", text: f.emoji }),
           el("div", {},
-            el("div", { class: "name" }, f.name, customBadge(f), estBadge(f)),
+            el("div", { class: "name" }, f.name, customBadge(f), estBadge(f), labelBadge(f)),
             el("div", { class: "meta", text: `${mealLabel(item.meal ?? 0)} · ${item.servings}× · ${Math.round(f.protein * item.servings * 10) / 10}g` }),
             el("div", { class: "meta servingPlate", text: f.serving }),
             estNote(f),
+            labelNote(f),
             showM && f.sodium != null ? mineralChips(Math.round(f.sodium * item.servings), true) : null
           ),
           el("div", {},

@@ -4696,3 +4696,65 @@ UX change only. No food data, protein math or targets changed. DRAFT stays on.
 
 - [ ] Undo message wording and timing (about 5 seconds) accepted
 - [ ] "In this meal" list, − and ✕ buttons, and "×N in meal" label accepted
+
+## Dec 29 2026 update: Clif Bars, Clif Builder's protein bars and David protein bars (DRAFT — NEEDS DR D SIGN-OFF)
+
+On Dec 29 2026 Dr D asked: "Add David and cliff protein bars and cliff bars". All changes are on `expand-food-database` only; `main` is untouched and `DRAFT = true` stays on. Protein math and profile rates are unchanged. No existing food changed.
+
+### Totals
+
+| List | Before (2a75b96) | Now |
+|---|---:|---:|
+| All foods | 487 | **505** |
+| Everyday US | 399 | **417** |
+| Vegetarian | 356 | **366** |
+| Desi vegetarian | 234 | **234** |
+| Desi non-veg | 337 | **337** |
+
+Added: **18** bars = 7 regular Clif Bar energy bars (USDA) + 3 Clif Builder's protein bars (USDA) + 8 David protein bars (manufacturer label, not in USDA).
+
+### Bars added
+
+| ID | Bar | Serving | kcal | Protein g | Sodium mg | Source | Sets |
+|---|---|---|---:|---:|---:|---|---|
+| bar-clif-chocolate-chip | Clif Bar energy bar, chocolate chip | 1 bar (68 g) | 250 | 10.0 | 130 | USDA Branded FDC 2666988 (available 2023-11-16): CHOCOLATE CHIP ENERGY BARS, CHOCOLATE CHIP | us, veg |
+| bar-clif-crunchy-pb | Clif Bar energy bar, crunchy peanut butter | 1 bar (68 g) | 260 | 11.0 | 230 | USDA Branded FDC 2670754 (2023-11-16): CRUNCHY PEANUT BUTTER ENERGY BARS, CRUNCHY PEANUT BUTTER | us, veg |
+| bar-clif-choc-brownie | Clif Bar energy bar, chocolate brownie | 1 bar (68 g) | 250 | 10.0 | 180 | USDA Branded FDC 2660006 (2023-10-26): CHOCOLATE BROWNIE ENERGY BARS, CHOCOLATE BROWNIE | us, veg |
+| bar-clif-coconut-choc-chip | Clif Bar energy bar, coconut chocolate chip | 1 bar (68 g) | 260 | 10.0 | 180 | USDA Branded FDC 2660092 (2023-10-26): COCONUT CHOCOLATE CHIP ENERGY BAR, COCONUT CHOCOLATE CHIP | us, veg |
+| bar-clif-blueberry-crisp | Clif Bar energy bar, blueberry almond crisp | 1 bar (68 g) | 250 | 11.0 | 180 | USDA Branded FDC 2660116 (2023-10-26): BLUEBERRY ALMOND CRISP ENERGY BARS, BLUEBERRY ALMOND CRISP | us, veg |
+| bar-clif-peanut-toffee-buzz | Clif Bar energy bar, peanut toffee buzz | 1 bar (68 g) | 250 | 10.0 | 190 | USDA Branded FDC 2627509 (2023-08-31): ENERGY BARS, PEANUT TOFFEE BUZZ | us, veg |
+| bar-clif-cool-mint-choc | Clif Bar energy bar, cool mint chocolate | 1 bar (68 g) | 250 | 10.0 | 140 | USDA Branded FDC 2660111 (2023-10-26): COOL MINT CHOCOLATE ENERGY BAR, COOL MINT CHOCOLATE | us, veg |
+| bar-clif-builders-chocolate | Clif Builder's protein bar, chocolate | 1 bar (68 g) | 280 | 20.0 | 210 | USDA Branded FDC 2666951 (2023-11-16): CHOCOLATE PROTEIN BARS, CHOCOLATE | us, veg |
+| bar-clif-builders-choc-pb | Clif Builder's protein bar, chocolate peanut butter | 1 bar (68 g) | 290 | 20.0 | 330 | USDA Branded FDC 2659938 (2023-10-26): CHOCOLATE PEANUT BUTTER PROTEIN BARS, CHOCOLATE PEANUT BUTTER | us, veg |
+| bar-clif-builders-vanilla-almond | Clif Builder's protein bar, vanilla almond | 1 bar (68 g) | 280 | 20.0 | 240 | USDA Branded FDC 2679558 (2023-11-16): VANILLA ALMOND PROTEIN BAR, VANILLA; ALMOND | us, veg |
+| bar-david-choc-chip-cookie-dough | David protein bar, chocolate chip cookie dough | 1 bar | 150 | 28 | 280 | Manufacturer label: https://davidprotein.com/products/chocolate-chip-cookie-dough (Nutrition Facts image https://davidprotein.com/cdn/shop/files/chocolate-chip-cookie-dough-nfp-v432303.png) | us |
+| bar-david-fudge-brownie | David protein bar, fudge brownie | 1 bar (62 g) | 150 | 28 | 170 | Manufacturer label: https://davidprotein.com/products/fudge-brownie (Nutrition Facts image https://davidprotein.com/cdn/shop/files/FBNutrition.png) | us |
+| bar-david-pb-choc-chunk | David protein bar, peanut butter chocolate chunk | 1 bar (62 g) | 150 | 28 | 200 | Manufacturer label: https://davidprotein.com/products/peanut-butter-chocolate-chunk (Nutrition Facts image https://davidprotein.com/cdn/shop/files/PBCCNutrition.png) | us |
+| bar-david-salted-pb | David protein bar, salted peanut butter | 1 bar (62 g) | 150 | 28 | 200 | Manufacturer label: https://davidprotein.com/products/salted-peanut-butter (Nutrition Facts image https://davidprotein.com/cdn/shop/files/SPBNutrition.png) | us |
+| bar-david-blueberry-pie | David protein bar, blueberry pie | 1 bar (62 g) | 150 | 28 | 110 | Manufacturer label: https://davidprotein.com/products/blueberry-pie (Nutrition Facts image https://davidprotein.com/cdn/shop/files/BBNutrition.png) | us |
+| bar-david-cake-batter | David protein bar, cake batter | 1 bar | 150 | 28 | 200 | Manufacturer label: https://davidprotein.com/products/cake-batter (Nutrition Facts image https://davidprotein.com/cdn/shop/files/cake-batter-nfp-v430203.png) | us |
+| bar-david-red-velvet | David protein bar, red velvet | 1 bar (62 g) | 150 | 28 | 110 | Manufacturer label: https://davidprotein.com/products/red-velvet (Nutrition Facts image https://davidprotein.com/cdn/shop/files/RVNutrition.png) | us |
+| bar-david-cinnamon-roll | David protein bar, cinnamon roll | 1 bar (62 g) | 150 | 28 | 125 | Manufacturer label: https://davidprotein.com/products/cinnamon-roll (Nutrition Facts image https://davidprotein.com/cdn/shop/files/CRNutrition.png) | us |
+
+USDA values are per 100 g × 68 g, rounded as for the other foods (protein 0.1 g, sodium nearest 5 mg, kcal nearest 1). David values are copied exactly as the label states them (label sodium values are already multiples of 5 mg, except cinnamon roll 125 mg, kept as labeled). David potassium from the label is stored in the reference field only; the app does not track potassium or phosphorus. Missing phosphorus did not exclude any bar.
+
+### Notes for review
+
+- **Newest USDA row per flavor.** The candidate rows 377103, 557810, 494676, 498037 and 377102 are 2019 rows; newer rows exist for each flavor and were used instead.
+- **Blueberry Crisp** is now listed by USDA as **Blueberry Almond Crisp** (newest rows). The older "Blueberry Crisp" rows (for example 494676, 2019) differ slightly (10.0 g protein per bar). The newest Blueberry Almond Crisp row is used.
+- **Clif Builder's:** the app already had "Clif Builder's Max protein bar, mint chocolate chip" (FDC 498022, 97 g, 30 g protein). USDA has no newer row with "Builder's" in the name. The current Builder's bar is the 68 g, 20 g plant-protein bar; USDA lists these as "PROTEIN BARS" from Clif Bar and Company. They were identified by the 68 g serving, 20 g protein and ingredient list, which matches the Builder's Chocolate Peanut Butter ingredient list published by Clif (clifbar.ca: 68 g, 20 g plant protein). Chocolate, Chocolate Peanut Butter and Vanilla Almond were added. Other current flavors in USDA (Chocolate Mint, Chocolate Chip Cookie Dough, Cinnamon Nut Swirl) were not added.
+- **David bars are not in USDA.** Values come from the Nutrition Facts shown on each davidprotein.com product page (accessed Dec 29 2026). For Chocolate Chip Cookie Dough and Cake Batter the page shows the Nutrition Facts as a table without the serving weight, so their serving reads "1 bar". The other six labels say 1 bar (62 g).
+  - One older table image on the Peanut Butter Chocolate Chunk page shows 20 g protein and 140 mg sodium; the Nutrition Facts panel image on the same page (used here) shows 28 g protein and 200 mg sodium, matching the "28g Protein" on the wrapper.
+  - Each David card shows a small **Label** badge and the note "From the manufacturer's label (not in USDA)", in the same style as the Estimate badge and note. Source type: manufacturer label. Card source line: "Values from the David label (davidprotein.com, accessed Dec 29 2026); not in USDA".
+- **David ingredients (diet lists):** every David flavor on the site lists **collagen** in its protein system, and most also list egg white (Chocolate Chip Cookie Dough and Cake Batter say "May contain: Egg"). Collagen is animal-derived, so, like the existing Built and Barebells bars (collagen), the David bars are on **Everyday US only**, not Vegetarian, Desi vegetarian or Desi non-veg. Blueberry Pie and Red Velvet also list carmine (for color). **Dr D: please confirm this placement.**
+- **Clif ingredients:** the USDA ingredient lists for the 7 Clif Bars and 3 Builder's bars contain no gelatin, collagen, egg or milk (soy protein; Builder's bars are plant-based). They are on Everyday US and Vegetarian, the same as the existing Clif Builder's mint bar. No bar already in the app from Clif is on a Desi list, so none were added to Desi lists.
+- **Search synonyms:** Clif Bars: clif, cliff, clif bar, cliff bar, energy bar, granola bar, protein bar. Builder's (including the existing mint): clif, cliff, builders, builder's, clif builders, protein bar. David: david, david bar, david protein bar, protein bar.
+
+### Sign-off
+
+- [ ] Clif Bar energy bars (7 flavors), servings and USDA values accepted
+- [ ] Blueberry Almond Crisp accepted as the current Blueberry Crisp
+- [ ] Clif Builder's protein bars (chocolate, chocolate peanut butter, vanilla almond) accepted as Builder's
+- [ ] David protein bars (8 flavors) and their manufacturer-label values accepted
+- [ ] David bars on Everyday US only (collagen) accepted, or placement changed
+- [ ] Clif Bars and Builder's on Everyday US and Vegetarian accepted
