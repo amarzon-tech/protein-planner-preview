@@ -4681,3 +4681,18 @@ New patient-entered custom food feature and on-device Nutrition Facts label scan
 - [ ] Custom food fields, validation ranges (protein 0–100 g, calories 0–2,000 kcal, sodium 0–5,000 mg, grams 1–2,000 g), and "Your food" / "(your food)" labels accepted
 - [ ] On-device label scanning review warning ("Check these numbers against the label before tapping Save. Nothing is saved automatically.") accepted
 - [ ] More → About & sources wording for custom foods and label scanning accepted
+
+## Easy food removal: Undo after adding, and "In this meal" on the Add screen (Dr D, Dec 28 2026: "Yes make it easy")
+
+UX change only. No food data, protein math or targets changed. DRAFT stays on.
+
+- **Undo after adding:** After a food is added (Browse list, top picks, Quick-add, the Play games, or a Results "close the gap" add), a small message appears at the bottom for about 5 seconds: "Added to Breakfast" with the food name and an **Undo** button. Undo reverses exactly that one addition: it removes the serving that was just added, or removes the food if it was new to that meal. Works for custom foods too. Undo is not saved; after about 5 seconds, or after a reload, the message goes away and the food stays.
+- **Meal status after Undo:** Meal chips update from the plan, so if Undo brings a meal back under its protein target, the chip stops saying "target reached". A meal the user marked done stays marked done (only "Reopen meal" changes that). A badge that was unlocked only because of that addition, and whose condition no longer holds (for example the daily-goal badge), is taken back; badges earned earlier are kept.
+- **"In this meal" list:** On the Add screen, under the progress card and meal buttons, a compact list shows the foods in the meal being built, with servings and protein. Each row has **−** (half a serving less) and **✕** (remove). It is hidden when the meal is empty, shows 3 foods and "+N more" when there are more, and follows the meal buttons when switching meals.
+- **Food cards:** A food already in the meal being built shows a small "×N in meal" label.
+- **Plate tab:** The Plate tab's −, + and Remove keep working as before.
+
+### Sign-off
+
+- [ ] Undo message wording and timing (about 5 seconds) accepted
+- [ ] "In this meal" list, − and ✕ buttons, and "×N in meal" label accepted

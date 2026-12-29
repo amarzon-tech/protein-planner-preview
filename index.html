@@ -877,6 +877,32 @@
     padding:.7rem 1.1rem; border-radius:999px; box-shadow:var(--shadowLg); animation:celebPop 1.8s ease forwards; white-space:nowrap; }
   @keyframes celebPop{ 0%{ transform:translate(-50%,-12px) scale(.6); opacity:0 } 15%{ transform:translate(-50%,0) scale(1.06); opacity:1 } 25%{ transform:translate(-50%,0) scale(1) } 80%{ opacity:1 } 100%{ transform:translate(-50%,-8px) scale(.96); opacity:0 } }
   @keyframes popIn{ from{ transform:scale(.6); opacity:0 } to{ transform:none; opacity:1 } }
+  /* Easy removal (Dec 28 2026): Undo snackbar after adding, and the "In this meal" strip on the Add screen. */
+  .undoToast{ position:fixed; left:50%; bottom:calc(.9rem + var(--sab)); transform:translateX(-50%); z-index:96;
+    display:flex; align-items:center; gap:.45rem; background:#0f172a; color:#fff; font-weight:700; font-size:.9rem;
+    padding:.35rem .4rem .35rem .95rem; border-radius:999px; box-shadow:var(--shadowLg); max-width:min(94vw, 30rem); animation:pop .25s ease; }
+  .undoToast{ border-radius:1.1rem; }
+  .undoToastText{ display:flex; flex-direction:column; min-width:0; line-height:1.2; padding:.1rem 0; }
+  .undoToastMeal{ font-size:.7rem; font-weight:800; opacity:.8; text-transform:uppercase; letter-spacing:.03em; }
+  .undoToastName{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:60vw; }
+  .undoToastBtn{ flex:none; border:0; background:#fbbf24; color:#0f172a; font:inherit; font-weight:900; border-radius:999px;
+    padding:.45rem .95rem; min-height:2.5rem; min-width:3.6rem; cursor:pointer; }
+  .undoToastBtn:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
+  .inMealCard{ padding:.65rem .8rem .55rem; }
+  .inMealHead{ display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; margin-bottom:.2rem; font-size:.92rem; }
+  .inMealTotal{ font-size:.78rem; font-weight:800; color:var(--tealDeep); white-space:nowrap; }
+  .inMealRow{ display:flex; align-items:center; gap:.45rem; padding:.3rem 0; border-top:1px solid var(--line); }
+  .inMealEmoji{ flex:none; font-size:1.15rem; width:1.5rem; text-align:center; }
+  .inMealInfo{ flex:1; min-width:0; }
+  .inMealName{ font-weight:800; font-size:.88rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .inMealMeta{ font-size:.74rem; color:#475569; font-weight:700; }
+  .inMealBtn{ flex:none; width:2.5rem; height:2.5rem; border-radius:.75rem; border:1px solid #cbd5e1; background:#fff;
+    font-size:1.15rem; font-weight:900; color:#0f172a; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+  .inMealRemove{ color:#b91c1c; border-color:#fecaca; background:#fff5f5; }
+  .inMealMore{ margin-top:.2rem; font-weight:800; }
+  .inMealHint{ margin:.25rem 0 0; font-size:.72rem; color:#475569; }
+  .inMealCount{ font-size:.68rem; font-weight:800; color:#0f766e; background:#ccfbf1; border-radius:999px; padding:.08rem .4rem; white-space:nowrap; }
+  @media (prefers-reduced-motion: reduce){ .undoToast{ animation:none; } }
   .badgeToast{ position:fixed; left:50%; top:calc(.35rem + var(--sat)); transform:translateX(-50%); z-index:95; background:#0f172a; color:#fff;
     font-weight:800; font-size:.84rem; padding:.6rem .95rem; border-radius:999px; box-shadow:var(--shadowLg); animation:pop .3s ease; max-width:92vw; text-align:center; }
   .celebrateStatic{ position:fixed; left:50%; top:calc(4.5rem + var(--sat)); transform:translateX(-50%); z-index:90; background:#fff; color:#0f172a;
@@ -1273,7 +1299,7 @@
     @page{ size:letter; margin:0.5in; }
     html, body{ height:auto !important; overflow:visible !important; background:#fff !important; }
     body{ background:#fff !important; }
-    .shell, .safeCover, .congratsCard, .confettiLayer, .badgeToast, .proteinPop{ display:none !important; }
+    .shell, .safeCover, .congratsCard, .confettiLayer, .badgeToast, .proteinPop, .undoToast{ display:none !important; }
     #printPlan{ display:block !important; position:static; color:#111; font:11pt/1.35 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     #printPlan h1{ font-size:16pt; margin:0; }
     #printPlan h2{ font-size:12pt; margin:.6rem 0 .25rem; border-bottom:1px solid #999; }

@@ -1012,6 +1012,152 @@ function flash(msg) {
   flash._t = setTimeout(() => { state.flash = ""; render(); }, 1600);
 }
 
+/* ---------- Easy removal (Dr D, Dec 28 2026: "Yes make it easy") ----------
+   After a food is added, a snackbar offers Undo for about 5 seconds. Undo reverses exactly that one addition
+   (the servings it added, or the item if it was new). Uses the plan's own servings; no protein math changes. */
+const UNDO_MS = 5000;
+let undoOffer = null; // { id, meal, amount, badgesBefore, plantsBefore, confirmedBefore, congratsBefore }
+let undoTimer = null;
+
+function offerUndo(id, meal, amount, achBefore) {
+  const f = foodById(id);
+  if (!f) return;
+  undoOffer = {
+    id, meal, amount,
+    badgesBefore: Object.assign({}, play.badges || {}),
+    plantsBefore: [...(play.plants || [])],
+    confirmedBefore: achBefore ? achBefore.meals.slice() : [],
+    congratsBefore: state.congrats,
+  };
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => { undoOffer = null; renderUndoToast(); }, UNDO_MS);
+}
+
+function dismissUndo() {
+  clearTimeout(undoTimer);
+  undoOffer = null;
+  renderUndoToast();
+}
+
+function undoFoodName(f) {
+  return String(f.name).replace(/\s*\(.*?\)\s*/g, " ").replace(/\s{2,}/g, " ").trim() || f.name;
+}
+
+function undoLastAdd() {
+  const u = undoOffer;
+  if (!u) return;
+  clearTimeout(undoTimer);
+  undoOffer = null;
+  const item = state.plan.find((x) => x.id === u.id && (x.meal ?? 0) === u.meal);
+  const f = foodById(u.id);
+  if (item) {
+    item.servings = Math.round((item.servings - u.amount) * 10) / 10;
+    if (item.servings <= 0.0001) state.plan = state.plan.filter((x) => x !== item);
+  }
+  // Badges unlocked only because of this addition, whose condition no longer holds, are taken back.
+  const badges = play.badges || {};
+  const plantsNow = new Set(u.plantsBefore);
+  for (const it of state.plan) {
+    const pf = foodById(it.id);
+    if (pf && pf.plant && (browseGroup(pf) === "beans" || browseGroup(pf) === "nuts")) plantsNow.add(pf.id);
+  }
+  play.plants = [...plantsNow];
+  if (badges.plant && !u.badgesBefore.plant && plantsNow.size < 3) delete badges.plant;
+  if (badges.goal && !u.badgesBefore.goal && !dayGoalReached()) delete badges.goal;
+  if (badges.plate && !u.badgesBefore.plate) {
+    let anyConfirmed = false;
+    for (let i = 0; i < state.mealSlots; i++) if (mealConfirmed(i)) anyConfirmed = true;
+    if (!anyConfirmed) delete badges.plate;
+  }
+  badgeToastQueue = badgeToastQueue.filter((id) => badges[id]);
+  savePlay();
+  // A celebration that this addition's side effects caused and that no longer applies is closed.
+  if (state.congrats && state.congrats !== u.congratsBefore) {
+    if (state.congrats.kind === "goal" && !dayComplete()) dismissCongrats();
+  }
+  if (state.lastAdded === u.id) state.lastAdded = null;
+  save();
+  flash(item ? "Undone: " + (f ? undoFoodName(f) : "food") + " removed from " + mealLabel(u.meal) + "." : "Nothing to undo.");
+  render();
+}
+
+function renderUndoToast() {
+  document.querySelectorAll("#undoToast").forEach((n) => n.remove());
+  if (!undoOffer || state.screen !== "play") return;
+  const f = foodById(undoOffer.id);
+  if (!f) return;
+  const bar = el("div", { class: "undoToast", id: "undoToast", role: "status", "aria-live": "polite" },
+    el("span", { class: "undoToastText" },
+      el("span", { class: "undoToastMeal", text: "Added to " + mealLabel(undoOffer.meal) }),
+      el("span", { class: "undoToastName", text: undoFoodName(f) }),
+    ),
+    el("button", { type: "button", class: "undoToastBtn", id: "undoAddBtn", "aria-label": "Undo adding " + undoFoodName(f) + " to " + mealLabel(undoOffer.meal),
+      onclick: undoLastAdd, text: "Undo" })
+  );
+  document.body.append(bar);
+  // Keep the snackbar clear of the congratulations card (both sit at the bottom of the screen).
+  const cc = document.getElementById("congratsCard");
+  if (cc) {
+    const cr = cc.getBoundingClientRect();
+    if (cr.height > 0) bar.style.bottom = Math.max(0, Math.round(window.innerHeight - cr.top + 10)) + "px";
+  }
+}
+
+/** Compact "In this meal" list on the Add screen: − (half serving) and ✕ (remove) without switching to Plate. */
+const IN_MEAL_LIMIT = 3;
+let inMealExpanded = false;
+let inMealExpandedFor = null;
+function mealServingsOf(id, meal) {
+  let n = 0;
+  for (const item of state.plan) if (item.id === id && (item.meal ?? 0) === meal) n += item.servings;
+  return Math.round(n * 10) / 10;
+}
+function inThisMealStrip() {
+  const meal = state.activeMeal;
+  if (inMealExpandedFor !== meal) { inMealExpanded = false; inMealExpandedFor = meal; }
+  const rows = [];
+  state.plan.forEach((item, idx) => {
+    if ((item.meal ?? 0) !== meal) return;
+    const f = foodById(item.id);
+    if (f) rows.push({ item, idx, f });
+  });
+  if (!rows.length) return null;
+  const shown = inMealExpanded ? rows : rows.slice(0, IN_MEAL_LIMIT);
+  const extra = rows.length - IN_MEAL_LIMIT;
+  let mealP = 0;
+  for (const r of rows) mealP += r.f.protein * r.item.servings;
+  mealP = Math.round(mealP * 10) / 10;
+  const list = el("div", { class: "inMealList", id: "inMealList" });
+  for (const { item, idx, f } of shown) {
+    const prot = Math.round(f.protein * item.servings * 10) / 10;
+    list.append(el("div", { class: "inMealRow", dataset: { idx: String(idx), id: f.id } },
+      el("span", { class: "inMealEmoji", "aria-hidden": "true", text: f.emoji }),
+      el("div", { class: "inMealInfo" },
+        el("div", { class: "inMealName" }, f.name, customBadge(f)),
+        el("div", { class: "inMealMeta", text: item.servings + "× · " + fmtG(prot) + " protein" })
+      ),
+      el("button", { type: "button", class: "inMealBtn inMealMinus", id: "inMealMinus-" + idx,
+        "aria-label": "Half a serving less " + f.name + " in " + mealLabel(meal),
+        onclick: () => changeServingsAt(idx, -0.5), text: "−" }),
+      el("button", { type: "button", class: "inMealBtn inMealRemove", id: "inMealRemove-" + idx,
+        "aria-label": "Remove " + f.name + " from " + mealLabel(meal),
+        onclick: () => changeServingsAt(idx, -item.servings), text: "✕" })
+    ));
+  }
+  return el("section", { class: "card inMealCard", id: "inMealStrip", "aria-label": "In this meal: " + mealLabel(meal) },
+    el("div", { class: "inMealHead" },
+      el("b", { text: "In this meal · " + mealLabel(meal) }),
+      el("span", { class: "inMealTotal", id: "inMealTotal", text: mealP + "g protein" })
+    ),
+    list,
+    extra > 0 ? el("button", { type: "button", class: "linkish inMealMore", id: "inMealMoreBtn",
+      "aria-expanded": inMealExpanded ? "true" : "false",
+      onclick: () => { inMealExpanded = !inMealExpanded; render(); },
+      text: inMealExpanded ? "Show less" : "+" + extra + " more" }) : null,
+    el("p", { class: "inMealHint", text: "Added by mistake? Tap − for half a serving less, or ✕ to remove." })
+  );
+}
+
 function addFood(id) {
   const achBefore = plannerSnapshot();
   const beforeGoal = dayGoalReached();
@@ -1028,6 +1174,7 @@ function addFood(id) {
   else if (!mealBefore && mealComplete(state.activeMeal)) flash("Protein target reached for " + mealLabel(state.activeMeal) + ". Add more, or tap Done with this meal.");
   else flash(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
   checkPlannerAchievements(achBefore);
+  offerUndo(id, state.activeMeal, 1, achBefore);
   render();
 }
 
@@ -1096,9 +1243,10 @@ function changeServingsAt(idx, delta) {
   render();
 }
 
-function clearPlan() { state.plan = []; state.congrats = null; resetMealConfirmations(); save(); render(); }
+function clearPlan() { dismissUndo(); state.plan = []; state.congrats = null; resetMealConfirmations(); save(); render(); }
 
 function clearAll() {
+  dismissUndo();
   localStorage.removeItem(STORE_KEY);
   Object.assign(state, {
     screen: "profile", tab: "add", profileId: null, weightKg: null, weightUnit: "lb",
@@ -3480,7 +3628,8 @@ function foodCard(f, showM, mealDone) {
       el("div", { class: "name" }, f.name, customBadge(f), estBadge(f)),
       el("div", { class: "metaLine" },
         el("span", { class: "protBadge", text: fmtG(f.protein) }),
-        el("span", { class: "serving", text: f.serving })
+        el("span", { class: "serving", text: f.serving }),
+        mealServingsOf(f.id, state.activeMeal) ? el("span", { class: "inMealCount", text: "×" + mealServingsOf(f.id, state.activeMeal) + " in meal" }) : null
       ),
       estNote(f),
       showM ? mineralChips(f.sodium, true) : null
@@ -3685,6 +3834,7 @@ function renderAddTab() {
 
   return el("div", {},
     progressHero(),
+    inThisMealStrip(),
     doneCard,
     setSwitch(),
     guide,
@@ -4203,6 +4353,7 @@ function gameAddToPlate(id) {
   checkPlannerAchievements(before);
   const f = foodById(id);
   flash("Added " + f.emoji + " " + f.name + " to " + mealLabel(state.activeMeal) + (mealBefore ? "" : ""));
+  offerUndo(id, state.activeMeal, 1, before);
   render();
 }
 
@@ -4812,6 +4963,7 @@ function gapAddFood(id, servings, meal) {
   flash("Added " + (servings === 1 ? "" : servings + "× ") + f.name.replace(/\s*\(.*?\)\s*/g, " ").trim() + " to " + mealLabel(meal) + ".");
   checkPlannerAchievements(achBefore);
   state.congrats = null; // stay on the results screen; it updates live
+  offerUndo(id, meal, servings, achBefore);
   render();
 }
 
@@ -5724,6 +5876,7 @@ function render() {
     document.body.append(t);
     setTimeout(() => t.remove(), 2800);
   }
+  renderUndoToast();
   syncHeroCompact();
   if (state.sheet === "share") app.append(renderShareSheet());
   else if (state.sheet === "shop") app.append(renderShopSheet());
@@ -5789,7 +5942,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-window.__PP = { customFoods: () => customFoods, saveCustomFood, deleteCustomFood, validateCustomFood, parseNutritionLabel, openCustomFoodForm, mealConfirmed, mealTargetReached, confirmMeal, reopenMeal, dayGoalReached, dayLooksCompleteForProjection, DRAFT: () => DRAFT, weightProjection, weightProjectionDisclaimer, calorieAllowance, estimatedCalorieAllowance, calorieBalance, kcalPerKgForProfile, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
+window.__PP = { undoLastAdd, inMealServings: mealServingsOf, customFoods: () => customFoods, saveCustomFood, deleteCustomFood, validateCustomFood, parseNutritionLabel, openCustomFoodForm, mealConfirmed, mealTargetReached, confirmMeal, reopenMeal, dayGoalReached, dayLooksCompleteForProjection, DRAFT: () => DRAFT, weightProjection, weightProjectionDisclaimer, calorieAllowance, estimatedCalorieAllowance, calorieBalance, kcalPerKgForProfile, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
 
 function syncPlannerBadgesQuiet() {
   const ids = [];
