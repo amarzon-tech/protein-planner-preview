@@ -1,6 +1,6 @@
 /* Protein Planner service worker: precache shell + offline OCR assets.
    Bump CACHE_VERSION whenever any cached file changes. */
-const CACHE_VERSION = "protein-planner-v0.3.30-bars-draft";
+const CACHE_VERSION = "protein-planner-v0.3.31-critic3-draft";
 const ASSETS = [
   "./",
   "./index.html",

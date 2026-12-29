@@ -9,7 +9,7 @@ const STORE_KEY = "protein-planner-v3";
    (VNRecognizeTextRequest) via a Capacitor plugin for faster on-device recognition. */
 const CUSTOM_FOODS_KEY = "protein-planner-custom-foods-v1";
 const CUSTOM_LIMITS = {
-  protein: { min: 0, max: 100 },
+  protein: { min: 0.1, max: 100 },
   kcal: { min: 0, max: 2000 },
   sodium: { min: 0, max: 5000 },
   grams: { min: 1, max: 2000 },
@@ -95,7 +95,9 @@ function validateCustomFood(data) {
   const prot = parseOptionalNum(data?.protein);
   if (prot.empty) errors.push("Enter protein in grams per serving.");
   else if (!Number.isFinite(prot.num) || prot.num < CUSTOM_LIMITS.protein.min || prot.num > CUSTOM_LIMITS.protein.max) {
-    errors.push("Protein must be between 0 and 100 g per serving.");
+    errors.push(prot.num === 0
+      ? "Protein must be between 0.1 and 100 g per serving (0 g foods aren't added to a protein planner)."
+      : "Protein must be between 0.1 and 100 g per serving.");
   }
 
   const kcal = parseOptionalNum(data?.kcal);
@@ -142,15 +144,44 @@ function saveCustomFood(data, editId = null) {
   return { ok: true, food, errors: [] };
 }
 
+let customDeleteConfirmId = null;
+
 function deleteCustomFood(id) {
   const idx = customFoods.findIndex((f) => f.id === id);
-  if (idx === -1) return false;
-  customFoods.splice(idx, 1);
+  if (idx === -1) return null;
+  const [food] = customFoods.splice(idx, 1);
   saveCustomFoods();
-  const before = state.plan.length;
-  state.plan = state.plan.filter((item) => item.id !== id);
-  if (state.plan.length !== before) save();
-  return true;
+  const removedPlanItems = [];
+  const nextPlan = [];
+  state.plan.forEach((item, pIdx) => {
+    if (item.id === id) removedPlanItems.push({ idx: pIdx, item: Object.assign({}, item) });
+    else nextPlan.push(item);
+  });
+  state.plan = nextPlan;
+  if (removedPlanItems.length) save();
+  if (customDeleteConfirmId === id) customDeleteConfirmId = null;
+  return { food, idx, removedPlanItems };
+}
+
+function confirmCustomFoodDelete(id, closeSheetAfter) {
+  const res = deleteCustomFood(id);
+  if (!res) return;
+  if (closeSheetAfter) state.sheet = null;
+  offerCustomDeleteUndo(res.food, res.idx, res.removedPlanItems);
+  flash("Deleted " + res.food.name + ".");
+  render();
+}
+
+function renderDeleteConfirmBox(f, closeSheetAfter) {
+  return el("div", { class: "cfDeleteConfirm", id: "cfDeleteConfirm", role: "alertdialog", "aria-label": "Confirm delete " + f.name },
+    el("p", { text: "Delete " + f.name + "?" }),
+    el("div", { class: "cfConfirmBtns" },
+      el("button", { class: "btn btnDanger", type: "button", id: "cfConfirmDeleteBtn",
+        onclick: () => confirmCustomFoodDelete(f.id, closeSheetAfter), text: "Delete" }),
+      el("button", { class: "btn btnGhost", type: "button", id: "cfKeepBtn",
+        onclick: () => { customDeleteConfirmId = null; render(); }, text: "Keep" })
+    )
+  );
 }
 
 /* ----- US Nutrition Facts OCR parser ----- */
@@ -547,7 +578,7 @@ function renderCustomFoodSheet() {
   };
 
   const scanInput = el("input", {
-    type: "file", id: "scanLabelInput", accept: "image/*", capture: "environment",
+    type: "file", id: "scanLabelInput", accept: "image/*",
     disabled: customForm.scanning,
     style: { position: "absolute", width: "1px", height: "1px", opacity: "0", pointerEvents: "none" },
     onchange: handleLabelScanInput,
@@ -583,7 +614,7 @@ function renderCustomFoodSheet() {
         field("cfName", "Food name", "name", { req: true, placeholder: "e.g. Greek yogurt bar" }),
         field("cfServing", "Serving description", "serving", { req: true, placeholder: "e.g. 1 bar (60g) or 1 cup" }),
         el("div", { class: "cfGrid" },
-          field("cfProtein", "Protein (g)", "protein", { type: "number", req: true, placeholder: "e.g. 15", step: 0.1, min: 0, max: 100, inputmode: "decimal" }),
+          field("cfProtein", "Protein (g)", "protein", { type: "number", req: true, placeholder: "e.g. 15", step: 0.1, min: 0.1, max: 100, inputmode: "decimal" }),
           field("cfKcal", "Calories (kcal, optional)", "kcal", { type: "number", placeholder: "e.g. 210", step: 1, min: 0, max: 2000, inputmode: "numeric" }),
           field("cfSodium", "Sodium (mg, optional)", "sodium", { type: "number", placeholder: "e.g. 160", step: 1, min: 0, max: 5000, inputmode: "numeric" }),
           field("cfGrams", "Serving weight (g, optional)", "grams", { type: "number", placeholder: "e.g. 60", step: 1, min: 1, max: 2000, inputmode: "decimal" })
@@ -592,15 +623,11 @@ function renderCustomFoodSheet() {
         el("div", { class: "cfActions" },
           el("button", { class: "btn btnPrimary btnBlock", type: "submit", id: "cfSaveBtn",
             disabled: customForm.scanning, text: isEdit ? "Save changes" : "Save food" }),
-          isEdit ? el("button", { class: "btn btnDanger btnBlock", type: "button", id: "cfDeleteBtn",
-            disabled: customForm.scanning,
-            onclick: () => {
-              const target = foodById(customForm.editId);
-              deleteCustomFood(customForm.editId);
-              state.sheet = null;
-              flash("Deleted " + (target ? target.name : "custom food") + ".");
-              render();
-            }, text: "Delete food" }) : null,
+          isEdit && customDeleteConfirmId === customForm.editId
+            ? (() => { const target = foodById(customForm.editId); return target ? renderDeleteConfirmBox(target, true) : null; })()
+            : (isEdit ? el("button", { class: "btn btnDanger btnBlock", type: "button", id: "cfDeleteBtn",
+                disabled: customForm.scanning,
+                onclick: () => { customDeleteConfirmId = customForm.editId; render(); }, text: "Delete food" }) : null),
           el("button", { class: "btn btnGhost btnBlock", type: "button", id: "cfCancelBtn",
             disabled: customForm.scanning, onclick: closeSheet, text: "Cancel" })
         )
@@ -615,17 +642,20 @@ function renderMoreCustomFoodsCard() {
     el("p", { class: "muted", text: "Add foods you eat often or scan a Nutrition Facts label. Saved on this device only." }),
     customFoods.length
       ? el("div", { class: "cfMoreList", id: "cfMoreList" }, ...customFoods.map((f) =>
-          el("div", { class: "cfMoreItem", dataset: { id: f.id } },
-            el("div", { class: "cfMoreMeta" },
-              el("div", { class: "cfMoreName" }, f.name, customBadge(f)),
-              el("div", { class: "cfMoreSub", text: f.serving + " · " + fmtG(f.protein) + " protein" + (f.kcal != null ? " · " + f.kcal + " kcal" : "") + (f.sodium != null ? " · " + f.sodium + " mg Na" : "") })
+          el("div", { class: "cfMoreWrap", dataset: { id: f.id } },
+            el("div", { class: "cfMoreItem", dataset: { id: f.id } },
+              el("div", { class: "cfMoreMeta" },
+                el("div", { class: "cfMoreName" }, f.name, customBadge(f), highSodiumBadge(f)),
+                el("div", { class: "cfMoreSub", text: f.serving + " · " + fmtG(f.protein) + " protein" + (f.kcal != null ? " · " + f.kcal + " kcal" : "") + (f.sodium != null ? " · " + f.sodium + " mg Na" : "") })
+              ),
+              el("div", { class: "cfMoreBtns" },
+                el("button", { class: "btn btnGhost", type: "button", id: "moreEdit-" + f.id,
+                  onclick: () => { customDeleteConfirmId = null; openCustomFoodForm({ editId: f.id }); }, text: "Edit" }),
+                el("button", { class: "btn btnDanger", type: "button", id: "moreDel-" + f.id,
+                  onclick: () => { customDeleteConfirmId = f.id; render(); }, text: "Delete" })
+              )
             ),
-            el("div", { class: "cfMoreBtns" },
-              el("button", { class: "btn btnGhost", type: "button", id: "moreEdit-" + f.id,
-                onclick: () => openCustomFoodForm({ editId: f.id }), text: "Edit" }),
-              el("button", { class: "btn btnDanger", type: "button", id: "moreDel-" + f.id,
-                onclick: () => { deleteCustomFood(f.id); flash("Deleted " + f.name + "."); render(); }, text: "Delete" })
-            )
+            customDeleteConfirmId === f.id ? renderDeleteConfirmBox(f, false) : null
           )
         ))
       : el("p", { class: "tiny muted", id: "cfMoreEmpty", text: "No custom foods saved yet." }),
@@ -913,11 +943,17 @@ function dayGoalReached() {
   return totals().protein >= t * 0.95;
 }
 
+/** True when every meal slot for today has been marked done by the user. */
+function allMealsConfirmed() {
+  if (!state.mealSlots || state.mealSlots <= 0) return false;
+  for (let i = 0; i < state.mealSlots; i++) if (!mealConfirmed(i)) return false;
+  return true;
+}
+
 /** The day is complete only when every meal has been confirmed by the user. */
 function dayComplete() {
   if (!dailyTarget()) return false;
-  for (let i = 0; i < state.mealSlots; i++) if (!mealConfirmed(i)) return false;
-  return state.mealSlots > 0;
+  return allMealsConfirmed();
 }
 
 function mealLeft(i) {
@@ -1023,11 +1059,30 @@ function offerUndo(id, meal, amount, achBefore) {
   const f = foodById(id);
   if (!f) return;
   undoOffer = {
-    id, meal, amount,
+    kind: "add", id, meal, amount,
     badgesBefore: Object.assign({}, play.badges || {}),
     plantsBefore: [...(play.plants || [])],
     confirmedBefore: achBefore ? achBefore.meals.slice() : [],
     congratsBefore: state.congrats,
+  };
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => { undoOffer = null; renderUndoToast(); }, UNDO_MS);
+}
+
+function offerRemoveUndo(id, meal, amount, idx, wasFullRemove) {
+  const f = foodById(id);
+  if (!f) return;
+  undoOffer = {
+    kind: "remove", id, meal, amount, idx, wasFullRemove: !!wasFullRemove, foodName: undoFoodName(f),
+  };
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => { undoOffer = null; renderUndoToast(); }, UNDO_MS);
+}
+
+function offerCustomDeleteUndo(food, idx, removedPlanItems) {
+  if (!food) return;
+  undoOffer = {
+    kind: "deleteCustom", id: food.id, food, idx, removedPlanItems: removedPlanItems || [], foodName: food.name,
   };
   clearTimeout(undoTimer);
   undoTimer = setTimeout(() => { undoOffer = null; renderUndoToast(); }, UNDO_MS);
@@ -1048,13 +1103,44 @@ function undoLastAdd() {
   if (!u) return;
   clearTimeout(undoTimer);
   undoOffer = null;
+  if (u.kind === "deleteCustom") {
+    if (!customFoods.some((x) => x.id === u.food.id)) {
+      const insertAt = Math.min(Math.max(0, u.idx ?? 0), customFoods.length);
+      customFoods.splice(insertAt, 0, u.food);
+      saveCustomFoods();
+    }
+    for (const entry of (u.removedPlanItems || [])) {
+      const existing = state.plan.find((x) => x.id === entry.item.id && (x.meal ?? 0) === (entry.item.meal ?? 0));
+      if (existing) existing.servings = Math.round((existing.servings + entry.item.servings) * 10) / 10;
+      else {
+        const at = Math.min(Math.max(0, entry.idx ?? state.plan.length), state.plan.length);
+        state.plan.splice(at, 0, Object.assign({}, entry.item));
+      }
+    }
+    save();
+    flash("Restored " + u.food.name + ".");
+    render();
+    return;
+  }
+  if (u.kind === "remove") {
+    const existing = state.plan.find((x) => x.id === u.id && (x.meal ?? 0) === u.meal);
+    if (existing) {
+      existing.servings = Math.round((existing.servings + u.amount) * 10) / 10;
+    } else {
+      const at = Math.min(Math.max(0, u.idx ?? state.plan.length), state.plan.length);
+      state.plan.splice(at, 0, { id: u.id, servings: u.amount, meal: u.meal });
+    }
+    save();
+    flash("Restored " + (u.foodName || "food") + " to " + mealLabel(u.meal) + ".");
+    render();
+    return;
+  }
   const item = state.plan.find((x) => x.id === u.id && (x.meal ?? 0) === u.meal);
   const f = foodById(u.id);
   if (item) {
     item.servings = Math.round((item.servings - u.amount) * 10) / 10;
     if (item.servings <= 0.0001) state.plan = state.plan.filter((x) => x !== item);
   }
-  // Badges unlocked only because of this addition, whose condition no longer holds, are taken back.
   const badges = play.badges || {};
   const plantsNow = new Set(u.plantsBefore);
   for (const it of state.plan) {
@@ -1069,9 +1155,6 @@ function undoLastAdd() {
     for (let i = 0; i < state.mealSlots; i++) if (mealConfirmed(i)) anyConfirmed = true;
     if (!anyConfirmed) delete badges.plate;
   }
-  badgeToastQueue = badgeToastQueue.filter((id) => badges[id]);
-  savePlay();
-  // A celebration that this addition's side effects caused and that no longer applies is closed.
   if (state.congrats && state.congrats !== u.congratsBefore) {
     if (state.congrats.kind === "goal" && !dayComplete()) dismissCongrats();
   }
@@ -1084,14 +1167,28 @@ function undoLastAdd() {
 function renderUndoToast() {
   document.querySelectorAll("#undoToast").forEach((n) => n.remove());
   if (!undoOffer || state.screen !== "play") return;
-  const f = foodById(undoOffer.id);
-  if (!f) return;
+  let kicker = "", label = "", aria = "Undo";
+  if (undoOffer.kind === "deleteCustom") {
+    kicker = "Deleted custom food";
+    label = undoOffer.foodName || "custom food";
+    aria = "Undo deleting " + label;
+  } else if (undoOffer.kind === "remove") {
+    kicker = (undoOffer.wasFullRemove ? "Removed from " : "Reduced in ") + mealLabel(undoOffer.meal);
+    label = undoOffer.foodName || "food";
+    aria = "Undo removing " + label + " from " + mealLabel(undoOffer.meal);
+  } else {
+    const f = foodById(undoOffer.id);
+    if (!f) return;
+    kicker = "Added to " + mealLabel(undoOffer.meal);
+    label = undoFoodName(f);
+    aria = "Undo adding " + label + " to " + mealLabel(undoOffer.meal);
+  }
   const bar = el("div", { class: "undoToast", id: "undoToast", role: "status", "aria-live": "polite" },
     el("span", { class: "undoToastText" },
-      el("span", { class: "undoToastMeal", text: "Added to " + mealLabel(undoOffer.meal) }),
-      el("span", { class: "undoToastName", text: undoFoodName(f) }),
+      el("span", { class: "undoToastMeal", text: kicker }),
+      el("span", { class: "undoToastName", text: label }),
     ),
-    el("button", { type: "button", class: "undoToastBtn", id: "undoAddBtn", "aria-label": "Undo adding " + undoFoodName(f) + " to " + mealLabel(undoOffer.meal),
+    el("button", { type: "button", class: "undoToastBtn", id: "undoAddBtn", "aria-label": aria,
       onclick: undoLastAdd, text: "Undo" })
   );
   document.body.append(bar);
@@ -1138,10 +1235,10 @@ function inThisMealStrip() {
       ),
       el("button", { type: "button", class: "inMealBtn inMealMinus", id: "inMealMinus-" + idx,
         "aria-label": "Half a serving less " + f.name + " in " + mealLabel(meal),
-        onclick: () => changeServingsAt(idx, -0.5), text: "−" }),
+        onclick: () => { const dec = Math.min(0.5, item.servings); const full = item.servings <= 0.5; offerRemoveUndo(f.id, item.meal ?? 0, dec, idx, full); changeServingsAt(idx, -0.5); }, text: "−" }),
       el("button", { type: "button", class: "inMealBtn inMealRemove", id: "inMealRemove-" + idx,
         "aria-label": "Remove " + f.name + " from " + mealLabel(meal),
-        onclick: () => changeServingsAt(idx, -item.servings), text: "✕" })
+        onclick: () => { offerRemoveUndo(f.id, item.meal ?? 0, item.servings, idx, true); changeServingsAt(idx, -item.servings); }, text: "✕" })
     ));
   }
   return el("section", { class: "card inMealCard", id: "inMealStrip", "aria-label": "In this meal: " + mealLabel(meal) },
@@ -2150,7 +2247,7 @@ function buildPlanText({ includeShop = true } = {}) {
       const f = foodById(item.id);
       if (!f) continue;
       const prot = Math.round(f.protein * item.servings * 10) / 10;
-      let row = `  • ${f.name}${customTextLabel(f)} — ${item.servings}× ${f.serving} · ${prot}g protein`;
+      let row = `  • ${f.name}${customTextLabel(f)}${highSodiumText(f)}${mayIncludeSaltText(f)} — ${item.servings}× ${f.serving} · ${prot}g protein`;
       if (showM) {
         if (f.sodium != null) row += ` · Na ${Math.round(f.sodium * item.servings)} mg`;
       }
@@ -3643,6 +3740,28 @@ function labelNote(f) {
   return el("div", { class: "estNote labelNote", text: "From the manufacturer's label (not in USDA)" });
 }
 
+/** High-sodium marker (Dr D, Dec 29 2026): calm badge for any food (including custom foods) >= 600 mg Na per serving. */
+const HIGH_SODIUM_MG = 600;
+function isHighSodium(f) {
+  return !!(f && f.sodium != null && Number(f.sodium) >= HIGH_SODIUM_MG);
+}
+function highSodiumBadge(f) {
+  if (!isHighSodium(f)) return null;
+  return el("span", { class: "highNaBadge", title: f.sodium + " mg sodium per serving (600 mg or more)", text: "High sodium" });
+}
+function highSodiumText(f) {
+  return isHighSodium(f) ? " [High sodium]" : "";
+}
+
+/** USDA "as prepared" salt note (Dr D, Dec 29 2026). */
+function mayIncludeSaltNote(f) {
+  if (!f || !f.may_include_salt) return null;
+  return el("div", { class: "saltNote", text: "USDA prepared value — may include salt" });
+}
+function mayIncludeSaltText(f) {
+  return f && f.may_include_salt ? " (may include salt)" : "";
+}
+
 function foodCard(f, showM, mealDone) {
   const inPlan = plannedServings(f.id);
   const grocery = isGroceryItem(f);
@@ -3655,7 +3774,7 @@ function foodCard(f, showM, mealDone) {
   return el("div", { class: "foodItem" + (inPlan ? " added" : "") + (state.lastAdded === f.id ? " justAdded" : ""), dataset: { id: f.id, group: browseGroup(f) } },
     el("div", { class: "emoji", "aria-hidden": "true", text: f.emoji }),
     el("div", { class: "foodBody" },
-      el("div", { class: "name" }, f.name, customBadge(f), estBadge(f), labelBadge(f)),
+      el("div", { class: "name" }, f.name, customBadge(f), estBadge(f), labelBadge(f), highSodiumBadge(f)),
       el("div", { class: "metaLine" },
         el("span", { class: "protBadge", text: fmtG(f.protein) }),
         el("span", { class: "serving", text: f.serving }),
@@ -3663,6 +3782,7 @@ function foodCard(f, showM, mealDone) {
       ),
       estNote(f),
       labelNote(f),
+      mayIncludeSaltNote(f),
       showM ? mineralChips(f.sodium, true) : null
     ),
     el("div", { class: "foodActions" },
@@ -3888,11 +4008,12 @@ function renderPlateTab() {
         el("div", { class: "planItem", dataset: { id: f.id } },
           el("div", { class: "emoji", text: f.emoji }),
           el("div", {},
-            el("div", { class: "name" }, f.name, customBadge(f), estBadge(f), labelBadge(f)),
+            el("div", { class: "name" }, f.name, customBadge(f), estBadge(f), labelBadge(f), highSodiumBadge(f)),
             el("div", { class: "meta", text: `${mealLabel(item.meal ?? 0)} · ${item.servings}× · ${Math.round(f.protein * item.servings * 10) / 10}g` }),
             el("div", { class: "meta servingPlate", text: f.serving }),
             estNote(f),
             labelNote(f),
+            mayIncludeSaltNote(f),
             showM && f.sodium != null ? mineralChips(Math.round(f.sodium * item.servings), true) : null
           ),
           el("div", {},
@@ -5133,7 +5254,7 @@ function buildResultsPlanText() {
     for (const item of row.items) {
       const f = foodById(item.id);
       if (!f) continue;
-      lines.push("  • " + f.name + customTextLabel(f) + " — " + item.servings + "× " + f.serving + " · " + numG(f.protein * item.servings) + "g protein");
+      lines.push("  • " + f.name + customTextLabel(f) + highSodiumText(f) + mayIncludeSaltText(f) + " — " + item.servings + "× " + f.serving + " · " + numG(f.protein * item.servings) + "g protein");
     }
   }
   lines.push("");
@@ -5303,10 +5424,12 @@ function allowanceSourceText() {
   return "Weight estimate: " + kg + " kg × " + kcalPerKgForProfile() + " kcal/kg/day" + (p ? " (" + p.label + ")" : "")
     + (kidney ? " · KDOQI 2020 range 25–35 kcal/kg/day" : " · educational default (see Sources)");
 }
+const CAL_PENDING_NOTE = "Finish and mark all meals done to see your calorie balance.";
 function calorieBalance() {
   const cals = calorieTotals();
   const allow = calorieAllowance();
   if (allow == null || !cals.items || cals.missing === cals.items) return { allow, cals, id: "na" };
+  if (!allMealsConfirmed()) return { allow, cals, id: "pending", label: CAL_PENDING_NOTE, sub: "" };
   const diff = allow - cals.kcal; // positive = deficit
   const approx = cals.estimated ? "≈" : "";
   if (diff > KCAL_ON_TARGET) return { allow, cals, diff, id: "deficit", label: approx + diff.toLocaleString("en-US") + " kcal deficit", sub: "below allowance" };
@@ -5327,16 +5450,17 @@ const KCAL_PER_LB = 3500, KCAL_PER_KG_BODY = 7700, WEIGHT_PROJ_DAYS = 30;
 const WEIGHT_LOSS_DISCLAIMER = "Weight-loss disclaimer: This is an educational rough estimate only. The static 3,500 kcal/lb (7,700 kcal/kg) rule of thumb tends to overestimate real weight change over time as metabolism adapts. Real weight change varies with metabolism, activity, hydration, and lean vs. fat mass. This is not medical advice — check with a clinician or dietitian before starting a weight-loss plan.";
 const WEIGHT_LOSS_CAUTION_KIDNEY = "Weight-loss caution: In kidney disease, intentional weight loss or large calorie deficits can risk muscle loss and protein-energy wasting. Fluid balance affects scale weight. Review any weight-loss goal with your nephrologist or renal dietitian.";
 const WEIGHT_SOURCES = "Sources: KDOQI 2020 Clinical Practice Guideline for Nutrition in CKD (energy 25–35 kcal/kg/day). 3,500 kcal/lb rule: Wishnofsky M, Am J Clin Nutr, 1958. Limits of the static rule: Hall KD et al., Lancet, 2011.";
-const PARTIAL_DAY_NOTE = "Add the rest of your day's meals to see a 30-day weight estimate.";
+const PARTIAL_DAY_NOTE = "Finish and mark all meals done to see a 30-day weight estimate.";
 function isKidneyProfile() { return state.profileId === "ckd" || state.profileId === "dialysis"; }
 /** Dr D, Dec 28 2026: no 1-month weight projection on CKD / dialysis profiles. */
 function weightProjectionHidden() { return isKidneyProfile(); }
 function weightProjectionDisclaimer() {
   return isKidneyProfile() ? WEIGHT_LOSS_CAUTION_KIDNEY : WEIGHT_LOSS_DISCLAIMER;
 }
-/** A day looks complete for the 30-day estimate: at least 2 different meals have food, and
-    either at least 600 kcal or at least 50% of the protein target is on the plate. */
+/** A day looks complete for the 30-day estimate: every meal is marked done (Dr D, Dec 29 2026),
+    at least 2 different meals have food, and either >= 600 kcal or >= 50% of protein target is on the plate. */
 function dayLooksCompleteForProjection() {
+  if (!allMealsConfirmed()) return false;
   const meals = new Set(state.plan.map((x) => x.meal ?? 0));
   if (meals.size < 2) return false;
   const cals = calorieTotals();
@@ -5348,7 +5472,7 @@ function weightProjection() {
   const b = calorieBalance();
   if (b.id === "na") return { id: "na", text: "" };
   if (weightProjectionHidden()) return { id: "hidden", text: "" };
-  if (!dayLooksCompleteForProjection()) return { id: "partial", text: PARTIAL_DAY_NOTE };
+  if (b.id === "pending" || !dayLooksCompleteForProjection()) return { id: "partial", text: PARTIAL_DAY_NOTE };
   if (b.id === "on") return { id: "on", text: "Roughly weight-neutral over 30 days" };
   const monthlyKcal = (b.cals.kcal - b.allow) * WEIGHT_PROJ_DAYS; // negative = deficit
   const lb = (Math.abs(monthlyKcal) / KCAL_PER_LB).toFixed(1);
@@ -5394,9 +5518,11 @@ function resultsCalorieCard() {
   ];
   const bal = b.id === "na"
     ? el("div", { class: "calBalance na", id: "calBalance", text: b.allow == null ? "Enter a calorie allowance to see your deficit or surplus." : "Calories are not listed for the foods on this plate." })
-    : el("div", { class: "calBalance bal-" + b.id, id: "calBalance" },
-        el("span", { class: "calBalLabel", text: b.label }),
-        el("span", { class: "calBalSub", text: b.sub }));
+    : b.id === "pending"
+      ? el("div", { class: "calBalance na", id: "calBalance", text: b.label })
+      : el("div", { class: "calBalance bal-" + b.id, id: "calBalance" },
+          el("span", { class: "calBalLabel", text: b.label }),
+          el("span", { class: "calBalSub", text: b.sub }));
   const notes = [];
   const cn = calorieNote(cals);
   if (cn) notes.push(cn);
@@ -5456,7 +5582,8 @@ function calorieBalanceLines() {
   const b = calorieBalance();
   const lines = [];
   lines.push("Daily calorie allowance: " + (b.allow != null ? b.allow.toLocaleString("en-US") + " kcal" : "not set") + (allowanceSourceText() ? " (" + allowanceSourceText() + ")" : ""));
-  if (b.id !== "na") lines.push("Calorie balance: " + b.label + (b.id === "on" ? " (" + b.sub + ")" : " (" + b.sub + ")"));
+  if (b.id === "pending") lines.push("Calorie balance: " + b.label);
+  else if (b.id !== "na") lines.push("Calorie balance: " + b.label + " (" + b.sub + ")");
   const missingNames = missingKcalNames();
   if (missingNames.length) lines.push("No USDA calorie value for: " + missingNames.join(", ") + ".");
   const wp = weightProjection();
@@ -5530,7 +5657,7 @@ function resultsMealsCard() {
           ? el("ul", { class: "resMealFoods" }, ...row.items.map((item) => {
               const f = foodById(item.id);
               if (!f) return null;
-              return el("li", {}, f.emoji + " " + f.name + customTextLabel(f) + " · " + item.servings + "× " + f.serving + " · " + numG(f.protein * item.servings) + "g");
+              return el("li", {}, f.emoji + " " + f.name + customTextLabel(f) + mayIncludeSaltText(f) + " · " + item.servings + "× " + f.serving + " · " + numG(f.protein * item.servings) + "g", highSodiumBadge(f));
             }))
           : el("p", { class: "tiny muted", text: "Nothing added yet" })
       );
@@ -5787,7 +5914,7 @@ function printPlanSheet() {
         (b.allow != null ? b.allow.toLocaleString("en-US") + " kcal" : "not set") + (allowanceSourceText() ? " (" + allowanceSourceText() + ")" : ""),
         b.id !== "na" ? " · " : "",
         b.id !== "na" ? el("b", { text: "Balance: " }) : "",
-        b.id !== "na" ? b.label + " (" + b.sub + ")" : "",
+        b.id === "pending" ? b.label : (b.id !== "na" ? b.label + " (" + b.sub + ")" : ""),
         miss.length ? " · No USDA calorie value for: " + miss.join(", ") + "." : "",
         (() => { const wp = weightProjection();
           if (wp.id === "hidden") return b.id === "na" ? "" : [el("br"), el("b", { class: "ppWl", text: WEIGHT_LOSS_CAUTION_KIDNEY })];
@@ -5805,7 +5932,7 @@ function printPlanSheet() {
       el("tbody", {}, ...mealRows().flatMap((row) => row.items.length
         ? row.items.map((item, k) => { const f = foodById(item.id); return el("tr", {},
             el("td", { text: k === 0 ? row.label + " (" + numG(row.protein) + " g)" : "" }),
-            el("td", {}, f ? f.name + customTextLabel(f) : item.id, f && f.estimate && !/estimate/i.test(f.name) ? " [Estimate]" : ""),
+            el("td", {}, f ? f.name + customTextLabel(f) + highSodiumText(f) + mayIncludeSaltText(f) : item.id, f && f.estimate && !/estimate/i.test(f.name) ? " [Estimate]" : ""),
             el("td", { text: f ? item.servings + " × " + f.serving : "" }),
             el("td", { text: f ? numG(f.protein * item.servings) + " g" : "" })); })
         : [el("tr", {}, el("td", { text: row.label }), el("td", { text: "(nothing added)" }), el("td", {}), el("td", { text: "0 g" }))]))
@@ -5906,6 +6033,11 @@ function render() {
     document.querySelectorAll(".badgeToast").forEach((n) => n.remove());
     const t = el("div", { class: "badgeToast", role: "status", id: "badgeToast", text: (names.length > 1 ? "Badges unlocked: " : "Badge unlocked: ") + names.join(", ") });
     document.body.append(t);
+    const db = document.getElementById("draftBanner");
+    if (db && !db.hidden) {
+      const dr = db.getBoundingClientRect();
+      if (dr.height > 0 && dr.bottom > 0) t.style.top = Math.round(dr.bottom + 8) + "px";
+    }
     setTimeout(() => t.remove(), 2800);
   }
   renderUndoToast();
@@ -5974,7 +6106,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-window.__PP = { undoLastAdd, inMealServings: mealServingsOf, customFoods: () => customFoods, saveCustomFood, deleteCustomFood, validateCustomFood, parseNutritionLabel, openCustomFoodForm, mealConfirmed, mealTargetReached, confirmMeal, reopenMeal, dayGoalReached, dayLooksCompleteForProjection, DRAFT: () => DRAFT, weightProjection, weightProjectionDisclaimer, calorieAllowance, estimatedCalorieAllowance, calorieBalance, kcalPerKgForProfile, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
+window.__PP = { allMealsConfirmed, isHighSodium, HIGH_SODIUM_MG, undoLastAdd, inMealServings: mealServingsOf, customFoods: () => customFoods, saveCustomFood, deleteCustomFood, validateCustomFood, parseNutritionLabel, openCustomFoodForm, mealConfirmed, mealTargetReached, confirmMeal, reopenMeal, dayGoalReached, dayLooksCompleteForProjection, DRAFT: () => DRAFT, weightProjection, weightProjectionDisclaimer, calorieAllowance, estimatedCalorieAllowance, calorieBalance, kcalPerKgForProfile, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
 
 function syncPlannerBadgesQuiet() {
   const ids = [];
