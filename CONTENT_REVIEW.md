@@ -4649,3 +4649,18 @@ Per 1 cup: 10 g tamarind [SR Legacy 167763, Tamarinds, raw] + 25 g cooked toor d
 - [ ] Upma: existing "Upma (USDA recipe)" accepted instead of a new estimate
 - [ ] Sausage / hot dog foods, servings and values accepted
 - [ ] Diet-list placement of these foods accepted (including chicken hot dog on Desi non-veg)
+
+## Meal completion: confirm instead of cap (Dr D, Dec 28 2026: "don't cap off each meal until user confirms")
+
+UX change only. No food data, protein math or targets changed. DRAFT stays on.
+
+- Reaching a meal's protein share (90% of the per-meal target, same rule as before) no longer locks the meal. Add buttons stay enabled, top picks keep showing, and the meal chip shows "target reached" instead of a checkmark.
+- Each meal shows a "Done with this meal ✓" button. It can be tapped before or after the target is reached. Only after that tap does the meal count as done: the chip shows ✓, the meal celebration and the "plate" badge follow, and "Next" moves to the next meal not yet marked done.
+- A meal marked done can be reopened with "Reopen meal" (tap the meal chip first if it is not the active meal). Foods can still be added to a meal marked done; they count, and the meal stays marked done.
+- The day counts as complete ("You finished today's plan" card) only when every meal is marked done. The card now appears above the food list instead of replacing it, so foods can still be added.
+- The daily protein goal (95% of the daily target) still drives the "goal" badge, the day-goal toast and the "✓ Finish & See My Plan" wording on the plate, as before.
+- Meals marked done are saved on the device with the plan. They are cleared by Clear, by Start over, and when a saved day is loaded. Removing a meal slot clears that slot's mark.
+
+### Sign-off
+
+- [ ] Meal confirm behavior and wording accepted

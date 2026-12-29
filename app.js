@@ -64,7 +64,16 @@ const state = {
   gameMode: "hub", // hub | daily | duel | guess
   dailyReveal: null,
   customKcalAllowance: null, // user-entered daily calorie allowance (kcal), saved on this device
+  mealConfirmed: [], // per meal: true once the user taps "Done with this meal" (Dr D, Dec 28 2026: don't cap a meal until the user confirms)
 };
+
+/** Confirmed flags, always an array of 6 booleans. */
+function confirmedFlags() {
+  if (!Array.isArray(state.mealConfirmed)) state.mealConfirmed = [];
+  while (state.mealConfirmed.length < 6) state.mealConfirmed.push(false);
+  return state.mealConfirmed;
+}
+function resetMealConfirmations() { state.mealConfirmed = [false, false, false, false, false, false]; }
 
 function load() {
   try {
@@ -93,6 +102,7 @@ function load() {
       screen: s.profileId && (s.weightKg || s.customTarget) && !weightBoundsError() ? "play" : "profile",
       doctorOn: typeof s.doctorOn === "boolean" ? s.doctorOn : (s.profileId === "custom" || s.targetMode === "custom"),
       customKcalAllowance: (typeof s.customKcalAllowance === "number" && isFinite(s.customKcalAllowance)) ? s.customKcalAllowance : null,
+      mealConfirmed: Array.isArray(s.mealConfirmed) ? [0, 1, 2, 3, 4, 5].map((i) => s.mealConfirmed[i] === true) : [],
       tab: "add",
     });
   } catch (_) { /* ignore */ }
@@ -120,6 +130,7 @@ function save() {
       mealSlots: state.mealSlots,
       activeMeal: state.activeMeal,
       plan: state.plan,
+      mealConfirmed: confirmedFlags().map((x) => x === true),
     }));
   } catch (_) { /* ignore */ }
 }
@@ -228,17 +239,51 @@ function mealProtein(i) {
 
 function mealTarget() { return perMealTarget(); }
 
+/** Protein target reached for a meal (same rule as before). Reaching it no longer locks the meal. */
 function mealComplete(i) {
   const per = mealTarget();
   if (!per) return false;
   return mealProtein(i) >= per * 0.9;
 }
+const mealTargetReached = mealComplete;
 
-function dayComplete() {
+/** A meal counts as done only after the user confirms it with "Done with this meal". */
+function mealConfirmed(i) {
+  return confirmedFlags()[i] === true;
+}
+
+function confirmMeal(i = state.activeMeal) {
+  if (i == null || i < 0 || i >= state.mealSlots) return;
+  if (mealConfirmed(i)) return;
+  const before = plannerSnapshot();
+  confirmedFlags()[i] = true;
+  save();
+  if (dayComplete()) flash(DAY_DONE[Math.floor(Math.random() * DAY_DONE.length)]);
+  else flash(MEAL_DONE[Math.floor(Math.random() * MEAL_DONE.length)]);
+  checkPlannerAchievements(before);
+  render();
+}
+
+function reopenMeal(i = state.activeMeal) {
+  if (i == null || i < 0 || i >= 6) return;
+  confirmedFlags()[i] = false;
+  state.activeMeal = i;
+  state.congrats = null;
+  save();
+  render();
+}
+
+/** Daily protein goal reached (95% of target). Day status, the goal badge and the Results button wording. */
+function dayGoalReached() {
   const t = dailyTarget();
   if (!t) return false;
-  if (totals().protein >= t * 0.95) return true;
-  for (let i = 0; i < state.mealSlots; i++) if (!mealComplete(i)) return false;
+  return totals().protein >= t * 0.95;
+}
+
+/** The day is complete only when every meal has been confirmed by the user. */
+function dayComplete() {
+  if (!dailyTarget()) return false;
+  for (let i = 0; i < state.mealSlots; i++) if (!mealConfirmed(i)) return false;
   return state.mealSlots > 0;
 }
 
@@ -249,8 +294,10 @@ function mealLeft(i) {
 }
 
 function suggestForMeal(n) {
-  const left = mealLeft(state.activeMeal);
-  if (left == null || left <= 0) return [];
+  let left = mealLeft(state.activeMeal);
+  if (left == null) return [];
+  // Target already reached: keep suggesting foods that fit this meal (there is no gap left to fill).
+  if (left <= 0) left = mealTarget() || 0;
   const role = activeMealRole();
   const q = state.query.trim().toLowerCase();
   const searchingFish = q.includes("fish") || q.includes("salmon") || q.includes("tilapia") || q.includes("tuna") || q.includes("cod") || q.includes("shrimp");
@@ -271,7 +318,7 @@ function suggestForMeal(n) {
 }
 
 function nextOpenMeal() {
-  for (let i = 0; i < state.mealSlots; i++) if (!mealComplete(i)) return i;
+  for (let i = 0; i < state.mealSlots; i++) if (!mealConfirmed(i)) return i;
   return null;
 }
 
@@ -334,11 +381,9 @@ function flash(msg) {
 
 function addFood(id) {
   const achBefore = plannerSnapshot();
-  if (dayComplete()) {
-    flash(DAY_DONE[Math.floor(Math.random() * DAY_DONE.length)]);
-    render();
-    return;
-  }
+  const beforeGoal = dayGoalReached();
+  // No cap: foods can be added after a meal's target is reached, after the daily goal, and to a confirmed meal
+  // (a confirmed meal stays confirmed; "Reopen meal" undoes the confirmation).
   const mealBefore = mealComplete(state.activeMeal);
   const existing = state.plan.find((x) => x.id === id && (x.meal ?? 0) === state.activeMeal);
   if (existing) existing.servings += 1;
@@ -346,8 +391,8 @@ function addFood(id) {
   markAdded(id);
   queueProteinPop(id);
   save();
-  if (dayComplete()) flash(DAY_DONE[Math.floor(Math.random() * DAY_DONE.length)]);
-  else if (!mealBefore && mealComplete(state.activeMeal)) flash(MEAL_DONE[Math.floor(Math.random() * MEAL_DONE.length)]);
+  if (!beforeGoal && dayGoalReached()) flash(DAY_DONE[Math.floor(Math.random() * DAY_DONE.length)]);
+  else if (!mealBefore && mealComplete(state.activeMeal)) flash("Protein target reached for " + mealLabel(state.activeMeal) + ". Add more, or tap Done with this meal.");
   else flash(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
   checkPlannerAchievements(achBefore);
   render();
@@ -418,7 +463,7 @@ function changeServingsAt(idx, delta) {
   render();
 }
 
-function clearPlan() { state.plan = []; state.congrats = null; save(); render(); }
+function clearPlan() { state.plan = []; state.congrats = null; resetMealConfirmations(); save(); render(); }
 
 function clearAll() {
   localStorage.removeItem(STORE_KEY);
@@ -427,7 +472,7 @@ function clearAll() {
     weightInput: "", targetMode: "suggested", customTarget: null, gPerKg: null,
     customInputMode: "g", customGPerKg: null, customGPerKgInput: "", editGoal: false,
     quizStep: "kidney", quizKidney: null, quizAge: null, quizActivity: null, quizDir: 0,
-    foodSet: "us", mealSlots: 3, activeMeal: 0, plan: [],
+    foodSet: "us", mealSlots: 3, activeMeal: 0, plan: [], mealConfirmed: [],
     filter: "for-you", query: "", flash: "", showCustom: false, showSrc: null,
     customKcalAllowance: null,
   });
@@ -1680,19 +1725,22 @@ function mealChips(editable) {
   const row = el("div", { class: "mealRow", id: "mealRow" });
   for (let i = 0; i < state.mealSlots; i++) {
     const got = mealProtein(i);
-    const done = mealComplete(i);
+    const done = mealConfirmed(i);
+    const reached = mealComplete(i);
+    const label = done ? "✓" : reached ? "target reached" : (per ? `${got}/${per}g` : `${got}g`);
     row.append(el("button", {
       type: "button",
-      class: "mealChip role-" + mealLabel(i).toLowerCase().split(" ")[0] + (state.activeMeal === i ? " on" : "") + (done ? " filled" : ""),
+      class: "mealChip role-" + mealLabel(i).toLowerCase().split(" ")[0] + (state.activeMeal === i ? " on" : "") + (done ? " filled" : "") + (!done && reached ? " reached" : ""),
       id: `meal-${i}`,
+      "aria-label": mealLabel(i) + (done ? ", done" : reached ? ", protein target reached, not yet marked done" : "") + (per ? `, ${got} of ${per} g` : ""),
       onclick: () => { state.activeMeal = i; state.tab = "add"; render(); },
-      html: `<b>${mealLabel(i)}</b><span>${done ? "✓" : (per ? `${got}/${per}g` : `${got}g`)}</span>`
+      html: `<b>${mealLabel(i)}</b><span>${label}</span>`
     }));
   }
   if (editable) {
     row.append(el("div", { class: "mealAdjust" },
       el("button", { type: "button", id: "mealsMinus", disabled: state.mealSlots <= 2,
-        onclick: () => { state.mealSlots = Math.max(2, state.mealSlots - 1); if (state.activeMeal >= state.mealSlots) state.activeMeal = state.mealSlots - 1; save(); render(); }, text: "−" }),
+        onclick: () => { state.mealSlots = Math.max(2, state.mealSlots - 1); confirmedFlags()[state.mealSlots] = false; if (state.activeMeal >= state.mealSlots) state.activeMeal = state.mealSlots - 1; save(); render(); }, text: "−" }),
       el("button", { type: "button", id: "mealsPlus", disabled: state.mealSlots >= 6,
         onclick: () => { state.mealSlots = Math.min(6, state.mealSlots + 1); save(); render(); }, text: "+" })
     ));
@@ -1709,18 +1757,20 @@ function progressHero() {
   const hit = done;
   const over = t && tot.protein > t * 1.1;
   const leftMeal = mealLeft(state.activeMeal);
-  const mealDone = mealComplete(state.activeMeal);
+  const mealDone = mealConfirmed(state.activeMeal);
+  const mealReached = mealComplete(state.activeMeal);
   let status;
   if (!t) status = "Set a target to start.";
   else if (done) status = DAY_DONE[0];
-  else if (mealDone) status = `${mealLabel(state.activeMeal)} done. Next meal?`;
+  else if (mealDone) status = `${mealLabel(state.activeMeal)} marked done.`;
+  else if (mealReached) status = `Protein target reached for ${mealLabel(state.activeMeal)}.`;
   else if (leftMeal != null) status = `${leftMeal}g left for ${mealLabel(state.activeMeal)}.`;
   else status = "Add foods to fill your plate.";
 
   return el("div", { class: "card hero" },
     el("div", { class: "heroLine", id: "heroLine", "aria-hidden": "true" },
       el("span", { class: "heroLineNum" }, el("b", { text: tot.protein + "g" }), t ? " / " + t + "g" : ""),
-      el("span", { class: "heroLineMeal", text: mealLabel(state.activeMeal) + (mealDone ? " ✓" : leftMeal != null && t ? " · " + leftMeal + "g left" : "") }),
+      el("span", { class: "heroLineMeal", text: mealLabel(state.activeMeal) + (mealDone ? " ✓" : mealReached ? " · target reached" : leftMeal != null && t ? " · " + leftMeal + "g left" : "") }),
       el("span", { class: "heroLineBar" }, el("span", { style: { width: Math.max(0, Math.min(100, pct)) + "%" }, class: hit ? "hit" : "" }))
     ),
     el("div", { class: "heroRow" },
@@ -2521,7 +2571,7 @@ function mealsAdjuster() {
     el("div", { class: "howHead", text: "Meals & snacks a day" }),
     el("div", { class: "row mealsStep" },
       el("button", { type: "button", class: "stepBtn", id: "mealsMinus", "aria-label": "Fewer meals", disabled: state.mealSlots <= 2,
-        onclick: () => { state.mealSlots = Math.max(2, state.mealSlots - 1); if (state.activeMeal >= state.mealSlots) state.activeMeal = state.mealSlots - 1; save(); render(); }, text: "−" }),
+        onclick: () => { state.mealSlots = Math.max(2, state.mealSlots - 1); confirmedFlags()[state.mealSlots] = false; if (state.activeMeal >= state.mealSlots) state.activeMeal = state.mealSlots - 1; save(); render(); }, text: "−" }),
       el("b", { id: "mealsCount", text: String(state.mealSlots) }),
       el("button", { type: "button", class: "stepBtn", id: "mealsPlus", "aria-label": "More meals", disabled: state.mealSlots >= 6,
         onclick: () => { state.mealSlots = Math.min(6, state.mealSlots + 1); save(); render(); }, text: "+" })
@@ -2786,7 +2836,7 @@ function foodCard(f, showM, mealDone) {
   const addBtn = el("button", {
     class: "addBtn" + (inPlan ? " inPlan" : ""), type: "button", id: "add-" + f.id,
     "aria-label": "Add " + f.name + " to " + mealLabel(state.activeMeal) + (inPlan ? " (already " + inPlan + " in today's plan)" : ""),
-    onclick: () => addFood(f.id), disabled: mealDone
+    onclick: () => addFood(f.id)
   }, "+");
   if (inPlan) addBtn.append(el("span", { class: "addCount", "aria-hidden": "true", text: "×" + inPlan }));
   return el("div", { class: "foodItem" + (inPlan ? " added" : "") + (state.lastAdded === f.id ? " justAdded" : ""), dataset: { id: f.id, group: browseGroup(f) } },
@@ -2881,14 +2931,14 @@ function groceryBar() {
 function renderAddTab() {
   const showM = profile()?.show_minerals;
   const done = dayComplete();
-  const mealDone = mealComplete(state.activeMeal);
+  const mealDone = mealConfirmed(state.activeMeal);
+  const mealReached = mealComplete(state.activeMeal);
   const left = mealLeft(state.activeMeal);
-  const suggestions = (!done && !mealDone) ? suggestForMeal(3) : [];
+  // Suggestions continue after the meal target is reached, and on a confirmed meal (adding there is allowed).
+  const suggestions = suggestForMeal(3);
 
-  if (done) {
-    return el("div", {},
-      progressHero(),
-      el("div", { class: "card celebrate", id: "doneCard" },
+  // Shown above the builder once every meal is confirmed; it no longer replaces the food list.
+  const doneCard = done ? el("div", { class: "card celebrate", id: "doneCard" },
         el("div", { class: "celebEmoji", text: "🎉" }),
         el("h2", { text: "You finished today's plan" }),
         el("p", { class: "muted", text: "Nice work. Share your plan, or shop for today's groceries." }),
@@ -2898,9 +2948,7 @@ function renderAddTab() {
         el("button", { class: "btn btnGhost btnBlock", type: "button", id: "viewPlateBtn",
           onclick: () => { state.tab = "plate"; render(); }, text: "See your plate" }),
         savedDaysEntry("done")
-      )
-    );
-  }
+  ) : null;
 
   const role = activeMealRole();
   const roleEmoji = { breakfast: "🌅", lunch: "☀️", dinner: "🌙", snack: "🍎" }[role] || "🍽️";
@@ -2908,23 +2956,25 @@ function renderAddTab() {
     el("div", { class: "row between" },
       el("div", { class: "mealHeading" },
         el("span", { class: "mealBadge", text: roleEmoji + " " + mealLabel(state.activeMeal) }),
-        left != null && !mealDone ? el("div", { class: "leftCue" }, el("b", { text: left + "g" }), " left for this meal") : null
+        left != null && !mealDone && !mealReached ? el("div", { class: "leftCue" }, el("b", { text: left + "g" }), " left for this meal") : null
       )
     ),
     mealDone
-      ? el("div", { class: "nextMealBlock" },
-          el("p", { class: "statusLine good", text: "This meal's protein share is filled." }),
-          el("button", {
-            class: "btn btnPrimary btnBlock", type: "button", id: "nextMealBtn",
-            onclick: () => {
-              const n = nextOpenMeal();
-              if (n == null) { render(); return; }
-              state.activeMeal = n; save(); render();
-            },
-            text: nextOpenMeal() == null ? "All meals done" : "Next: " + mealLabel(nextOpenMeal()) + " →"
-          })
+      ? el("div", { class: "nextMealBlock mealConfirmBlock", id: "mealConfirmedBlock" },
+          el("p", { class: "statusLine good", id: "mealConfirmedCue", text: mealLabel(state.activeMeal) + " is marked done ✓. You can still add foods here, or reopen it." }),
+          el("div", { class: "mealConfirmRow" },
+            el("button", { class: "btn btnGhost", type: "button", id: "reopenMealBtn",
+              onclick: () => reopenMeal(state.activeMeal), text: "Reopen meal" }),
+            nextOpenMeal() != null ? el("button", {
+              class: "btn btnPrimary", type: "button", id: "nextMealBtn",
+              onclick: () => { const n = nextOpenMeal(); if (n == null) { render(); return; } state.activeMeal = n; save(); render(); },
+              text: "Next: " + mealLabel(nextOpenMeal()) + " →"
+            }) : null
+          )
         )
       : el("div", {},
+          mealReached ? el("p", { class: "statusLine good mealReachedCue", id: "mealReachedCue",
+            text: "Protein target reached for " + mealLabel(state.activeMeal) + ". Keep adding if you like, and tap Done when this meal is finished." }) : null,
           el("div", { class: "suggestLabel", text: "Top picks for this meal" }),
           el("div", { class: "suggestRow", id: "suggestRow" },
             ...suggestions.map((f) => el("button", {
@@ -2940,7 +2990,9 @@ function renderAddTab() {
             class: "btn btnGhost btnBlock", type: "button", id: "fillMealBtn",
             onclick: () => { if (suggestions[0]) addFood(suggestions[0].id); },
             text: "Quick-add " + suggestions[0].emoji + " " + suggestions[0].name
-          }) : null
+          }) : null,
+          el("button", { class: "btn btnPrimary btnBlock mealDoneBtn" + (mealReached ? " ready" : ""), type: "button", id: "mealDoneBtn",
+            onclick: () => confirmMeal(state.activeMeal), text: "Done with this meal ✓" })
         )
   );
 
@@ -2975,12 +3027,13 @@ function renderAddTab() {
     search,
     categoryPills(),
     browseToolbar(foods.length),
-    mealDone ? el("p", { class: "muted tiny", text: "This meal is filled — switch meals above, or tap Next to keep adding." }) : null,
+    mealDone ? el("p", { class: "muted tiny", id: "confirmedAddNote", text: mealLabel(state.activeMeal) + " is marked done. Foods you add here still count, and it stays marked done." }) : null,
     list
   );
 
   return el("div", {},
     progressHero(),
+    doneCard,
     setSwitch(),
     guide,
     groceryBar(),
@@ -3030,7 +3083,7 @@ function renderPlateTab() {
       list
     ),
     state.plan.length ? el("button", { class: "btn btnPrimary btnBlock plateDoneBtn", type: "button", id: "plateDoneBtn",
-      onclick: () => openResults(), text: dayComplete() ? "✓ Finish & See My Plan" : "📋 See My Day Plan" }) : null,
+      onclick: () => openResults(), text: (dayComplete() || dayGoalReached()) ? "✓ Finish & See My Plan" : "📋 See My Day Plan" }) : null,
     savedDaysEntry("plate"),
     state.plan.length ? el("div", { class: "card", id: "shareCardPlate" },
       el("div", { class: "suggestLabel", text: "Share & shop" }),
@@ -3257,10 +3310,10 @@ function noteBadges(ids) {
 function checkPlannerAchievements(before) {
   const newly = [];
   let mealNow = false, dayNow = false;
-  for (let i = 0; i < state.mealSlots; i++) if (mealComplete(i) && !before.meals[i]) mealNow = true;
+  for (let i = 0; i < state.mealSlots; i++) if (mealConfirmed(i) && !before.meals[i]) mealNow = true;
   dayNow = dayComplete() && !before.day;
-  if (mealNow || before.meals.some(Boolean) || state.plan.length && [...Array(state.mealSlots).keys()].some((i) => mealComplete(i))) newly.push("plate");
-  if (dayComplete()) newly.push("goal");
+  if (mealNow || before.meals.some(Boolean) || [...Array(state.mealSlots).keys()].some((i) => mealConfirmed(i))) newly.push("plate");
+  if (dayGoalReached()) newly.push("goal");
   const plants = new Set(play.plants || []);
   for (const item of state.plan) {
     const f = foodById(item.id);
@@ -3275,8 +3328,8 @@ function checkPlannerAchievements(before) {
 }
 function plannerSnapshot() {
   const meals = [];
-  for (let i = 0; i < state.mealSlots; i++) meals.push(mealComplete(i));
-  return { meals, day: dayComplete() };
+  for (let i = 0; i < state.mealSlots; i++) meals.push(mealConfirmed(i));
+  return { meals, day: dayComplete(), goal: dayGoalReached() };
 }
 
 function celebrate(kind) {
@@ -3485,7 +3538,6 @@ function nextDailyRound() { state.dailyReveal = null; render(); }
 /** "+ Add to plate" from a game: adds to the active meal without leaving the game. */
 function gameAddToPlate(id) {
   const before = plannerSnapshot();
-  if (dayComplete()) { flash(DAY_DONE[0]); render(); return; }
   const mealBefore = mealComplete(state.activeMeal);
   const existing = state.plan.find((x) => x.id === id && (x.meal ?? 0) === state.activeMeal);
   if (existing) existing.servings += 1;
@@ -4332,6 +4384,7 @@ function loadSavedDay(id, force) {
   resultsUI.confirmLoad = null;
   state.plan = (d.plan || []).filter((x) => foodById(x.id)).map((x) => ({ id: x.id, servings: x.servings, meal: Math.min(x.meal ?? 0, 5) }));
   if (d.mealSlots) state.mealSlots = Math.min(6, Math.max(2, d.mealSlots));
+  resetMealConfirmations(); // a loaded saved day starts with no meals marked done
   if (["us", "veg", "desi", "desinv"].includes(d.foodSet)) state.foodSet = d.foodSet;
   if (state.activeMeal >= state.mealSlots) state.activeMeal = 0;
   state.congrats = null;
@@ -5076,12 +5129,12 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-window.__PP = { dayLooksCompleteForProjection, DRAFT: () => DRAFT, weightProjection, weightProjectionDisclaimer, calorieAllowance, estimatedCalorieAllowance, calorieBalance, kcalPerKgForProfile, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
+window.__PP = { mealConfirmed, mealTargetReached, confirmMeal, reopenMeal, dayGoalReached, dayLooksCompleteForProjection, DRAFT: () => DRAFT, weightProjection, weightProjectionDisclaimer, calorieAllowance, estimatedCalorieAllowance, calorieBalance, kcalPerKgForProfile, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
 
 function syncPlannerBadgesQuiet() {
   const ids = [];
-  for (let i = 0; i < state.mealSlots; i++) if (mealComplete(i)) { ids.push("plate"); break; }
-  if (dayComplete()) ids.push("goal");
+  for (let i = 0; i < state.mealSlots; i++) if (mealConfirmed(i)) { ids.push("plate"); break; }
+  if (dayGoalReached()) ids.push("goal");
   const plants = new Set(play.plants || []);
   for (const item of state.plan) {
     const f = foodById(item.id);
