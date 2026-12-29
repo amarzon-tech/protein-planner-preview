@@ -1,6 +1,6 @@
-/* Protein Planner service worker: precache shell for offline use.
+/* Protein Planner service worker: precache shell + offline OCR assets.
    Bump CACHE_VERSION whenever any cached file changes. */
-const CACHE_VERSION = "protein-planner-v0.3.27-meal-confirm-draft";
+const CACHE_VERSION = "protein-planner-v0.3.28-custom-foods-draft";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,7 +10,11 @@ const ASSETS = [
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/apple-touch-icon.png"
+  "./icons/apple-touch-icon.png",
+  "./ocr/tesseract.min.js",
+  "./ocr/worker.min.js",
+  "./ocr/tesseract-core-lstm.wasm.js",
+  "./ocr/eng.traineddata.gz"
 ];
 
 self.addEventListener("install", (event) => {
@@ -33,7 +37,7 @@ self.addEventListener("activate", (event) => {
 });
 
 // Network-first for the app shell so online users get the newest deploy right away;
-// the cache is the offline fallback. Other same-origin files stay cache-first.
+// the cache is the offline fallback. Other same-origin files (icons, OCR assets) stay cache-first.
 const SHELL = new Set(["index.html", "app.js", "content.js", "privacy.html", "manifest.json"]);
 
 self.addEventListener("fetch", (event) => {
@@ -60,7 +64,13 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
-      return fetch(req).catch(() => Response.error());
+      return fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_VERSION).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => Response.error());
     })
   );
 });

@@ -4664,3 +4664,20 @@ UX change only. No food data, protein math or targets changed. DRAFT stays on.
 ### Sign-off
 
 - [ ] Meal confirm behavior and wording accepted
+
+## Custom foods and on-device Nutrition Facts label scanning (Dr D, Dec 28 2026: "Can we put an option for scanning in nutrition facts for custom foods")
+
+New patient-entered custom food feature and on-device Nutrition Facts label scanner. No built-in food data, protein math, or clinical targets changed. DRAFT stays on.
+
+- **Entry points:** "Can't find it? Add your own food or scan a label." (+ Add your own food) inside Browse/Search (including empty search results, prefilled with the search term), and "My custom foods" in the More tab.
+- **Fields & validation:** Food name (required, ≤80 chars), serving description (required, ≤80 chars), serving weight in grams (optional, 1–2,000 g), protein per serving (required, 0–100 g), calories per serving (optional, 0–2,000 kcal), sodium per serving (optional, 0–5,000 mg).
+- **Device-only storage:** Saved to `localStorage` (`protein-planner-custom-foods-v1`) on this device only. Custom foods appear in search and browse on every diet list with a "Your food" badge (and a "Your foods" category pill when at least one exists), can be added to meals and the grocery list, and can be edited or deleted. Built-in protein quiz/duel games exclude custom foods.
+- **Output labels:** Results (Meal by meal), copied/shared plan text, and printed plans label custom foods as `(your food)` and note: "Your foods: items marked (your food) were entered by you on this device and are not reviewed."
+- **On-device label scanning:** Uses `<input type="file" accept="image/*" capture="environment">` and bundled, locally cached `tesseract.js` (worker, LSTM WASM core, and English traineddata in `./ocr/`, lazy-loaded only when "Scan label" is tapped; no CDN, no network calls, no upload). Photos are processed in an offscreen canvas and discarded immediately after parsing. Prefills serving size, serving grams, calories, protein, and sodium, highlights scanned fields, and displays: "Check these numbers against the label before tapping Save. Nothing is saved automatically." If parsing fails, displays a friendly prompt to retry or type values manually.
+- **More → About & sources wording:** "Your custom foods & label scanning: Custom foods and scanned label values are entered by you on this device and are not reviewed. Nutrition Facts label scanning runs entirely on your phone — photos are never uploaded, sent, or saved after scanning."
+
+### Sign-off
+
+- [ ] Custom food fields, validation ranges (protein 0–100 g, calories 0–2,000 kcal, sodium 0–5,000 mg, grams 1–2,000 g), and "Your food" / "(your food)" labels accepted
+- [ ] On-device label scanning review warning ("Check these numbers against the label before tapping Save. Nothing is saved automatically.") accepted
+- [ ] More → About & sources wording for custom foods and label scanning accepted

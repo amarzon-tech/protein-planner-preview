@@ -2,6 +2,639 @@
 const DRAFT = true; // set false after Dr D signs off CONTENT_REVIEW.md
 const STORE_KEY = "protein-planner-v3";
 
+/* ---------- 🏷️ Custom foods & on-device Nutrition Facts label scanning (DRAFT, Dec 28 2026) ----------
+   Stored on this device only (localStorage). Scanning runs entirely on-device with bundled tesseract.js
+   (lazy-loaded only when Scan is tapped; no CDN, no upload, photo discarded immediately after parsing).
+   Note: In a future Capacitor iOS wrapper, scanNutritionLabelFile() can be swapped for native Apple Vision
+   (VNRecognizeTextRequest) via a Capacitor plugin for faster on-device recognition. */
+const CUSTOM_FOODS_KEY = "protein-planner-custom-foods-v1";
+const CUSTOM_LIMITS = {
+  protein: { min: 0, max: 100 },
+  kcal: { min: 0, max: 2000 },
+  sodium: { min: 0, max: 5000 },
+  grams: { min: 1, max: 2000 },
+};
+const CUSTOM_FOODS_ABOUT_NOTE = "Custom foods and scanned label values are entered by you on this device and are not reviewed. Nutrition Facts label scanning runs entirely on your phone — photos are never uploaded, sent, or saved after scanning.";
+
+function normalizeCustomFood(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const name = String(raw.name || "").trim();
+  const serving = String(raw.serving || "").trim();
+  const protein = Number(raw.protein);
+  if (!name || !serving || !Number.isFinite(protein)) return null;
+  const grams = raw.grams != null && raw.grams !== "" && Number.isFinite(Number(raw.grams)) ? Math.round(Number(raw.grams) * 10) / 10 : null;
+  const kcal = raw.kcal != null && raw.kcal !== "" && Number.isFinite(Number(raw.kcal)) ? Math.round(Number(raw.kcal)) : null;
+  const sodium = raw.sodium != null && raw.sodium !== "" && Number.isFinite(Number(raw.sodium)) ? Math.round(Number(raw.sodium)) : null;
+  return {
+    id: typeof raw.id === "string" && raw.id.startsWith("custom-") ? raw.id : ("custom-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7)),
+    name,
+    emoji: "🏷️",
+    cat: "custom",
+    serving,
+    sets: ["us", "veg", "desi", "desinv"],
+    plant: false,
+    restaurant: false,
+    meals: ["breakfast", "lunch", "dinner", "snack"],
+    grams,
+    protein: Math.round(protein * 10) / 10,
+    kcal,
+    sodium,
+    custom: true,
+    src: "Added by you on this device",
+  };
+}
+
+function loadCustomFoods() {
+  try {
+    const raw = localStorage.getItem(CUSTOM_FOODS_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return [];
+    return arr.map(normalizeCustomFood).filter(Boolean);
+  } catch (_) {
+    return [];
+  }
+}
+
+let customFoods = loadCustomFoods();
+
+function saveCustomFoods() {
+  try {
+    localStorage.setItem(CUSTOM_FOODS_KEY, JSON.stringify(customFoods));
+  } catch (_) { /* ignore quota */ }
+}
+
+function customBadge(f) {
+  if (!f || !f.custom) return null;
+  return el("span", { class: "customBadge", title: "Added by you on this device", text: "Your food" });
+}
+function customTextLabel(f) {
+  return f && f.custom ? " (your food)" : "";
+}
+function planHasCustom(plan = state.plan) {
+  return plan.some((x) => { const f = foodById(x.id); return f && f.custom; });
+}
+
+function parseOptionalNum(val) {
+  if (val == null) return { empty: true, num: null };
+  const s = String(val).trim();
+  if (!s) return { empty: true, num: null };
+  const n = Number(s);
+  return { empty: false, num: Number.isFinite(n) ? n : NaN };
+}
+
+function validateCustomFood(data) {
+  const errors = [];
+  const name = String(data?.name || "").trim();
+  const serving = String(data?.serving || "").trim();
+  if (!name) errors.push("Enter a food name.");
+  else if (name.length > 80) errors.push("Food name must be 80 characters or fewer.");
+  if (!serving) errors.push("Enter a serving description (for example, 1 bar or 1 cup).");
+  else if (serving.length > 80) errors.push("Serving description must be 80 characters or fewer.");
+
+  const prot = parseOptionalNum(data?.protein);
+  if (prot.empty) errors.push("Enter protein in grams per serving.");
+  else if (!Number.isFinite(prot.num) || prot.num < CUSTOM_LIMITS.protein.min || prot.num > CUSTOM_LIMITS.protein.max) {
+    errors.push("Protein must be between 0 and 100 g per serving.");
+  }
+
+  const kcal = parseOptionalNum(data?.kcal);
+  if (!kcal.empty && (!Number.isFinite(kcal.num) || kcal.num < CUSTOM_LIMITS.kcal.min || kcal.num > CUSTOM_LIMITS.kcal.max)) {
+    errors.push("Calories must be between 0 and 2,000 kcal per serving.");
+  }
+
+  const sodium = parseOptionalNum(data?.sodium);
+  if (!sodium.empty && (!Number.isFinite(sodium.num) || sodium.num < CUSTOM_LIMITS.sodium.min || sodium.num > CUSTOM_LIMITS.sodium.max)) {
+    errors.push("Sodium must be between 0 and 5,000 mg per serving.");
+  }
+
+  const grams = parseOptionalNum(data?.grams);
+  if (!grams.empty && (!Number.isFinite(grams.num) || grams.num < CUSTOM_LIMITS.grams.min || grams.num > CUSTOM_LIMITS.grams.max)) {
+    errors.push("Serving grams must be between 1 and 2,000 g.");
+  }
+  return errors;
+}
+
+function saveCustomFood(data, editId = null) {
+  const errors = validateCustomFood(data);
+  if (errors.length) return { ok: false, errors };
+  const prot = Math.round(Number(String(data.protein).trim()) * 10) / 10;
+  const kcalP = parseOptionalNum(data.kcal);
+  const sodP = parseOptionalNum(data.sodium);
+  const gramsP = parseOptionalNum(data.grams);
+  const existing = editId ? customFoods.find((f) => f.id === editId) : null;
+  const food = normalizeCustomFood({
+    id: existing ? existing.id : ("custom-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7)),
+    name: String(data.name).trim(),
+    serving: String(data.serving).trim(),
+    grams: gramsP.empty ? null : Math.round(gramsP.num * 10) / 10,
+    protein: prot,
+    kcal: kcalP.empty ? null : Math.round(kcalP.num),
+    sodium: sodP.empty ? null : Math.round(sodP.num),
+  });
+  if (existing) {
+    const idx = customFoods.indexOf(existing);
+    customFoods[idx] = food;
+  } else {
+    customFoods.unshift(food);
+  }
+  saveCustomFoods();
+  return { ok: true, food, errors: [] };
+}
+
+function deleteCustomFood(id) {
+  const idx = customFoods.findIndex((f) => f.id === id);
+  if (idx === -1) return false;
+  customFoods.splice(idx, 1);
+  saveCustomFoods();
+  const before = state.plan.length;
+  state.plan = state.plan.filter((item) => item.id !== id);
+  if (state.plan.length !== before) save();
+  return true;
+}
+
+/* ----- US Nutrition Facts OCR parser ----- */
+function cleanOcrNumToken(tok) {
+  if (!tok) return NaN;
+  let s = String(tok).trim();
+  // Replace common OCR letter-for-digit confusions inside a numeric token
+  s = s.replace(/[OoQD]/g, "0").replace(/[lI|]/g, "1").replace(/[Ss]/g, "5").replace(/B/g, "8");
+  // Handle commas: "1,150" -> "1150", "2,5" -> "2.5"
+  if (/^\d{1,2},\d{3}$/.test(s)) s = s.replace(",", "");
+  else s = s.replace(",", ".");
+  s = s.replace(/[^0-9.]/g, "");
+  if (!s) return NaN;
+  const n = parseFloat(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function parseNutritionLabel(rawText) {
+  const out = { serving: "", grams: null, kcal: null, protein: null, sodium: null, fieldsFound: [] };
+  if (!rawText || typeof rawText !== "string") return out;
+  const text = rawText.replace(/\r/g, "\n").replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+
+  // 1. Serving size + grams in parentheses
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const m = line.match(/serv(?:ing|ings|\.?)\s*size\s*[:\-]?\s*(.*)$/i);
+    if (m) {
+      let val = (m[1] || "").trim();
+      if (!val && i + 1 < lines.length && !/^(amount|calories|%\s*daily)/i.test(lines[i + 1])) {
+        val = lines[i + 1].trim();
+      }
+      val = val.replace(/\s*%\s*daily\s*value.*$/i, "").replace(/\s{2,}/g, " ").trim();
+      if (val) {
+        const gm = val.match(/\(\s*([0-9OoIl|,.]+)\s*(?:g|q|grams?)\b[^)]*\)/i);
+        const gmBlur9 = !gm ? val.match(/\(\s*([0-9OoIl|]{1,4})9\s*\)/) : null;
+        if (gm || gmBlur9) {
+          const matchObj = gm || gmBlur9;
+          const gVal = cleanOcrNumToken(matchObj[1]);
+          if (Number.isFinite(gVal) && gVal >= CUSTOM_LIMITS.grams.min && gVal <= CUSTOM_LIMITS.grams.max) {
+            out.grams = Math.round(gVal * 10) / 10;
+            out.fieldsFound.push("grams");
+            val = val.replace(matchObj[0], "(" + out.grams + "g)");
+          }
+        }
+        out.serving = val.slice(0, 80);
+        out.fieldsFound.push("serving");
+      }
+      break;
+    }
+  }
+
+  // 2. Calories (skip "Calories from Fat" and "2,000 calories a day" footnote)
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/calories\s*from\s*fat/i.test(line)) continue;
+    if (/2,?000\s*calories|2,?500\s*calories|calories\s*a\s*day/i.test(line)) continue;
+    const cm = line.match(/\bcalor[il1]es\b\s*[:\-]?\s*([0-9OoIl|QDSB,]{1,5})\b/i);
+    if (cm) {
+      const v = cleanOcrNumToken(cm[1]);
+      if (Number.isFinite(v) && v >= CUSTOM_LIMITS.kcal.min && v <= CUSTOM_LIMITS.kcal.max) {
+        out.kcal = Math.round(v);
+        out.fieldsFound.push("kcal");
+        break;
+      }
+    }
+    if (/\bcalor[il1]es\b/i.test(line)) {
+      for (let j = i + 1; j <= Math.min(i + 2, lines.length - 1); j++) {
+        if (/calories\s*from\s*fat|%\s*daily/i.test(lines[j])) continue;
+        const nm = lines[j].match(/^[^\dA-Za-z]*([0-9OoIl|QDSB,]{1,5})\s*(?:kcal)?\s*$/i);
+        if (nm) {
+          const v = cleanOcrNumToken(nm[1]);
+          if (Number.isFinite(v) && v >= CUSTOM_LIMITS.kcal.min && v <= CUSTOM_LIMITS.kcal.max) {
+            out.kcal = Math.round(v);
+            out.fieldsFound.push("kcal");
+            break;
+          }
+        }
+      }
+      if (out.kcal != null) break;
+      if (i > 0) {
+        const pm = lines[i - 1].match(/^[^\dA-Za-z]*([0-9OoIl|QDSB,]{1,5})\s*$/);
+        if (pm) {
+          const v = cleanOcrNumToken(pm[1]);
+          if (Number.isFinite(v) && v >= CUSTOM_LIMITS.kcal.min && v <= CUSTOM_LIMITS.kcal.max) {
+            out.kcal = Math.round(v);
+            out.fieldsFound.push("kcal");
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  // 3. Protein
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const pmLess = line.match(/\bprot[e3][il1]n\b\s*[:\-]?\s*<\s*1\s*(?:g|q|grams?)?\b/i);
+    if (pmLess) {
+      out.protein = 0.5;
+      out.fieldsFound.push("protein");
+      break;
+    }
+    const pm = line.match(/\bprot(?:e[il1]n|[il1]en|le[il1]n)\b\s*[:\-]?\s*([0-9OoIl|QDSB.,]{1,5})\s*(?:g|q|grams?)\b/i)
+      || line.match(/\bprot(?:e[il1]n|[il1]en|le[il1]n)\b\s*[:\-]?\s*([0-9OoIl|QDSB.,]{1,5})(?:\s|$)/i);
+    if (pm) {
+      const v = cleanOcrNumToken(pm[1]);
+      if (Number.isFinite(v) && v >= CUSTOM_LIMITS.protein.min && v <= CUSTOM_LIMITS.protein.max) {
+        out.protein = Math.round(v * 10) / 10;
+        out.fieldsFound.push("protein");
+        break;
+      }
+    }
+    if (/\bprot(?:e[il1]n|[il1]en|le[il1]n)\b/i.test(line) && i + 1 < lines.length) {
+      const nm = lines[i + 1].match(/^\s*([0-9OoIl|QDSB.,]{1,5})\s*(?:g|q|grams?)\b/i);
+      if (nm) {
+        const v = cleanOcrNumToken(nm[1]);
+        if (Number.isFinite(v) && v >= CUSTOM_LIMITS.protein.min && v <= CUSTOM_LIMITS.protein.max) {
+          out.protein = Math.round(v * 10) / 10;
+          out.fieldsFound.push("protein");
+          break;
+        }
+      }
+    }
+  }
+
+  // 4. Sodium
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const smMg = line.match(/\bsod[il1]?um\b\s*[:\-]?\s*([0-9OoIl|QDSB,]{1,6})\s*(?:mg|mq|rng|m9|m\s*g)\b/i);
+    if (smMg) {
+      const v = cleanOcrNumToken(smMg[1]);
+      if (Number.isFinite(v) && v >= CUSTOM_LIMITS.sodium.min && v <= CUSTOM_LIMITS.sodium.max) {
+        out.sodium = Math.round(v);
+        out.fieldsFound.push("sodium");
+        break;
+      }
+    }
+    const smBare = line.match(/\bsod[il1]?um\b\s*[:\-]?\s*([0-9OoIl|QDSB,]{1,6})(?!\s*%)(?:\s|$)/i);
+    if (smBare) {
+      const v = cleanOcrNumToken(smBare[1]);
+      if (Number.isFinite(v) && v >= CUSTOM_LIMITS.sodium.min && v <= CUSTOM_LIMITS.sodium.max) {
+        out.sodium = Math.round(v);
+        out.fieldsFound.push("sodium");
+        break;
+      }
+    }
+    if (/\bsod[il1]?um\b/i.test(line) && i + 1 < lines.length) {
+      const nm = lines[i + 1].match(/^\s*([0-9OoIl|QDSB,]{1,6})\s*(?:mg|mq|rng|m9)\b/i);
+      if (nm) {
+        const v = cleanOcrNumToken(nm[1]);
+        if (Number.isFinite(v) && v >= CUSTOM_LIMITS.sodium.min && v <= CUSTOM_LIMITS.sodium.max) {
+          out.sodium = Math.round(v);
+          out.fieldsFound.push("sodium");
+          break;
+        }
+      }
+    }
+  }
+
+  return out;
+}
+
+let tesseractLoadPromise = null;
+function loadTesseractScript() {
+  if (typeof window !== "undefined" && window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (tesseractLoadPromise) return tesseractLoadPromise;
+  tesseractLoadPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "./ocr/tesseract.min.js";
+    s.async = true;
+    s.onload = () => (window.Tesseract ? resolve(window.Tesseract) : reject(new Error("OCR library did not initialize")));
+    s.onerror = () => { tesseractLoadPromise = null; reject(new Error("Could not load offline OCR script")); };
+    document.head.appendChild(s);
+  });
+  return tesseractLoadPromise;
+}
+
+function preprocessLabelImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        URL.revokeObjectURL(url);
+        const w0 = img.naturalWidth || img.width;
+        const h0 = img.naturalHeight || img.height;
+        let scale = 1;
+        const maxDim = Math.max(w0, h0);
+        if (maxDim > 1600) scale = 1600 / maxDim;
+        else if (maxDim < 800) scale = Math.min(2, 1000 / maxDim);
+        const w = Math.max(1, Math.round(w0 * scale));
+        const h = Math.max(1, Math.round(h0 * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+        let lo = 255, hi = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          const g = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+          d[i] = d[i + 1] = d[i + 2] = g;
+          if (g < lo) lo = g;
+          if (g > hi) hi = g;
+        }
+        const span = hi - lo;
+        if (span > 15 && (lo > 15 || hi < 240)) {
+          const factor = 255 / span;
+          for (let i = 0; i < d.length; i += 4) {
+            const v = Math.max(0, Math.min(255, Math.round((d[i] - lo) * factor)));
+            d[i] = d[i + 1] = d[i + 2] = v;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+        resolve(canvas);
+      } catch (err) {
+        reject(err);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Could not read that image file"));
+    };
+    img.src = url;
+  });
+}
+
+async function scanNutritionLabelFile(file, onStatus) {
+  // Note: In a future Capacitor iOS wrapper, replace this with native Apple Vision
+  // (VNRecognizeTextRequest) for faster on-device OCR.
+  if (onStatus) onStatus("Loading on-device scanner…");
+  const Tesseract = await loadTesseractScript();
+  if (onStatus) onStatus("Preparing photo…");
+  const canvas = await preprocessLabelImage(file);
+  const base = new URL("./ocr/", window.location.href).href;
+  let worker = null;
+  try {
+    if (onStatus) onStatus("Reading Nutrition Facts label…");
+    worker = await Tesseract.createWorker("eng", 1, {
+      workerPath: base + "worker.min.js",
+      corePath: base + "tesseract-core-lstm.wasm.js",
+      langPath: base,
+      workerBlobURL: false,
+      cacheMethod: "none",
+      gzip: true,
+    });
+    await worker.setParameters({ tessedit_pageseg_mode: "6", user_defined_dpi: "300" });
+    const result = await worker.recognize(canvas);
+    let text = result && result.data && result.data.text ? result.data.text : "";
+    const parsed = parseNutritionLabel(text);
+    // Fallback to sparse text mode (PSM 11) if any key field was missed (e.g. rotated/large bold Calories)
+    if (parsed.kcal == null || parsed.protein == null || parsed.sodium == null || !parsed.serving) {
+      await worker.setParameters({ tessedit_pageseg_mode: "11" });
+      const res2 = await worker.recognize(canvas);
+      const text2 = res2 && res2.data && res2.data.text ? res2.data.text : "";
+      const p2 = parseNutritionLabel(text2);
+      for (const k of ["serving", "grams", "kcal", "protein", "sodium"]) {
+        const empty = k === "serving" ? !parsed[k] : parsed[k] == null;
+        const has2 = k === "serving" ? !!p2[k] : p2[k] != null;
+        if (empty && has2) {
+          parsed[k] = p2[k];
+          if (!parsed.fieldsFound.includes(k)) parsed.fieldsFound.push(k);
+        }
+      }
+      text = text + "\n---\n" + text2;
+    }
+    return { text, parsed };
+  } finally {
+    try {
+      const ctx = canvas.getContext("2d");
+      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.width = 0;
+      canvas.height = 0;
+    } catch (_) {}
+    if (worker) {
+      try { await worker.terminate(); } catch (_) {}
+    }
+  }
+}
+
+/* ----- Custom food form sheet UI ----- */
+let customForm = {
+  editId: null,
+  name: "",
+  serving: "",
+  grams: "",
+  protein: "",
+  kcal: "",
+  sodium: "",
+  errors: [],
+  scanning: false,
+  scanStatus: "",
+  scanError: "",
+  scannedFields: [],
+};
+
+function openCustomFoodForm({ editId = null, name = "" } = {}) {
+  const existing = editId ? customFoods.find((f) => f.id === editId) : null;
+  customForm = {
+    editId: existing ? existing.id : null,
+    name: existing ? existing.name : (name || ""),
+    serving: existing ? existing.serving : "",
+    grams: existing && existing.grams != null ? String(existing.grams) : "",
+    protein: existing ? String(existing.protein) : "",
+    kcal: existing && existing.kcal != null ? String(existing.kcal) : "",
+    sodium: existing && existing.sodium != null ? String(existing.sodium) : "",
+    errors: [],
+    scanning: false,
+    scanStatus: "",
+    scanError: "",
+    scannedFields: [],
+  };
+  state.sheet = "customFood";
+  render();
+}
+
+async function handleLabelScanInput(e) {
+  const input = e.target;
+  const file = input && input.files && input.files[0];
+  if (input) input.value = "";
+  if (!file) return;
+  customForm.scanning = true;
+  customForm.scanStatus = "Loading on-device scanner…";
+  customForm.scanError = "";
+  customForm.errors = [];
+  render();
+  try {
+    const { parsed } = await scanNutritionLabelFile(file, (msg) => {
+      customForm.scanStatus = msg;
+      const stEl = document.getElementById("scanStatus");
+      if (stEl) stEl.textContent = msg;
+    });
+    const found = [];
+    if (parsed.serving) { customForm.serving = parsed.serving; found.push("serving"); }
+    if (parsed.grams != null) { customForm.grams = String(parsed.grams); found.push("grams"); }
+    if (parsed.kcal != null) { customForm.kcal = String(parsed.kcal); found.push("kcal"); }
+    if (parsed.protein != null) { customForm.protein = String(parsed.protein); found.push("protein"); }
+    if (parsed.sodium != null) { customForm.sodium = String(parsed.sodium); found.push("sodium"); }
+    customForm.scannedFields = found;
+    if (!found.length) {
+      customForm.scanError = "Couldn't read nutrition numbers from that photo. Try a clearer, straight-on photo or type the values below.";
+    }
+  } catch (err) {
+    customForm.scanError = "Scanning didn't work for that photo. You can type the values below.";
+  } finally {
+    customForm.scanning = false;
+    customForm.scanStatus = "";
+    render();
+  }
+}
+
+function submitCustomFoodForm(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const res = saveCustomFood(customForm, customForm.editId);
+  if (!res.ok) {
+    customForm.errors = res.errors;
+    render();
+    return;
+  }
+  const wasEdit = !!customForm.editId;
+  state.sheet = null;
+  flash(wasEdit ? "Updated " + res.food.name + "." : "Saved " + res.food.name + " to your foods.");
+  render();
+}
+
+function renderCustomFoodSheet() {
+  const isEdit = !!customForm.editId;
+  const scanned = new Set(customForm.scannedFields || []);
+  const field = (id, label, key, { type = "text", req = false, placeholder = "", step = null, min = null, max = null, inputmode = null } = {}) => {
+    const inp = el("input", {
+      type, id, value: customForm[key], placeholder,
+      step: step != null ? String(step) : null,
+      min: min != null ? String(min) : null,
+      max: max != null ? String(max) : null,
+      inputmode,
+      autocomplete: "off",
+      oninput: (e) => {
+        customForm[key] = e.target.value;
+        if (scanned.has(key)) {
+          customForm.scannedFields = customForm.scannedFields.filter((k) => k !== key);
+          const wrap = e.target.closest(".cfField");
+          if (wrap) wrap.classList.remove("scannedField");
+        }
+      },
+    });
+    return el("div", { class: "cfField" + (scanned.has(key) ? " scannedField" : "") },
+      el("label", { for: id }, label, req ? el("span", { class: "req", text: " *" }) : null),
+      inp
+    );
+  };
+
+  const scanInput = el("input", {
+    type: "file", id: "scanLabelInput", accept: "image/*", capture: "environment",
+    disabled: customForm.scanning,
+    style: { position: "absolute", width: "1px", height: "1px", opacity: "0", pointerEvents: "none" },
+    onchange: handleLabelScanInput,
+  });
+
+  return el("div", { class: "sheetScrim", id: "customFoodSheet", role: "dialog", "aria-modal": "true",
+      "aria-label": isEdit ? "Edit custom food" : "Add your own food",
+      onclick: (e) => { if (e.target === e.currentTarget && !customForm.scanning) closeSheet(); } },
+    el("div", { class: "sheet customFoodSheet" },
+      el("div", { class: "sheetHandle", "aria-hidden": "true" }),
+      el("div", { class: "row between" },
+        el("h2", { text: isEdit ? "Edit your food" : "Add your own food" }),
+        el("button", { class: "linkish", type: "button", id: "closeCustomFoodBtn",
+          disabled: customForm.scanning, onclick: closeSheet, text: "Close" })
+      ),
+      el("div", { class: "scanBox", id: "scanBox" },
+        el("div", { class: "scanBoxHead" },
+          el("label", { class: "scanBtn", id: "scanLabelBtn", for: "scanLabelInput",
+            "aria-disabled": customForm.scanning ? "true" : null,
+            text: customForm.scanning ? "⏳ Scanning…" : "📷 Scan label" }),
+          scanInput
+        ),
+        el("p", { class: "scanHint", text: "Reads a US Nutrition Facts panel on your phone. Photos are never uploaded or saved." }),
+        customForm.scanning ? el("p", { class: "scanStatus", id: "scanStatus", role: "status", text: customForm.scanStatus || "Reading label…" }) : null,
+        scanned.size ? el("p", { class: "scanReviewBanner", id: "scanReviewBanner", role: "status",
+          text: "Check these numbers against the label before tapping Save. Nothing is saved automatically." }) : null,
+        customForm.scanError ? el("p", { class: "scanErrorBanner", id: "scanErrorBanner", role: "alert", text: customForm.scanError }) : null
+      ),
+      customForm.errors.length ? el("div", { class: "cfErrors", id: "cfErrors", role: "alert" },
+        ...customForm.errors.map((err) => el("div", { text: "• " + err }))
+      ) : null,
+      el("form", { class: "cfForm", id: "customFoodForm", novalidate: true, onsubmit: submitCustomFoodForm },
+        field("cfName", "Food name", "name", { req: true, placeholder: "e.g. Greek yogurt bar" }),
+        field("cfServing", "Serving description", "serving", { req: true, placeholder: "e.g. 1 bar (60g) or 1 cup" }),
+        el("div", { class: "cfGrid" },
+          field("cfProtein", "Protein (g)", "protein", { type: "number", req: true, placeholder: "e.g. 15", step: 0.1, min: 0, max: 100, inputmode: "decimal" }),
+          field("cfKcal", "Calories (kcal, optional)", "kcal", { type: "number", placeholder: "e.g. 210", step: 1, min: 0, max: 2000, inputmode: "numeric" }),
+          field("cfSodium", "Sodium (mg, optional)", "sodium", { type: "number", placeholder: "e.g. 160", step: 1, min: 0, max: 5000, inputmode: "numeric" }),
+          field("cfGrams", "Serving weight (g, optional)", "grams", { type: "number", placeholder: "e.g. 60", step: 1, min: 1, max: 2000, inputmode: "decimal" })
+        ),
+        el("p", { class: "tiny muted", text: "Saved on this device only. Custom foods are not reviewed and appear on every diet list with a “Your food” badge." }),
+        el("div", { class: "cfActions" },
+          el("button", { class: "btn btnPrimary btnBlock", type: "submit", id: "cfSaveBtn",
+            disabled: customForm.scanning, text: isEdit ? "Save changes" : "Save food" }),
+          isEdit ? el("button", { class: "btn btnDanger btnBlock", type: "button", id: "cfDeleteBtn",
+            disabled: customForm.scanning,
+            onclick: () => {
+              const target = foodById(customForm.editId);
+              deleteCustomFood(customForm.editId);
+              state.sheet = null;
+              flash("Deleted " + (target ? target.name : "custom food") + ".");
+              render();
+            }, text: "Delete food" }) : null,
+          el("button", { class: "btn btnGhost btnBlock", type: "button", id: "cfCancelBtn",
+            disabled: customForm.scanning, onclick: closeSheet, text: "Cancel" })
+        )
+      )
+    )
+  );
+}
+
+function renderMoreCustomFoodsCard() {
+  return el("div", { class: "card", id: "customFoodsCard" },
+    el("h2", { text: "My custom foods" }),
+    el("p", { class: "muted", text: "Add foods you eat often or scan a Nutrition Facts label. Saved on this device only." }),
+    customFoods.length
+      ? el("div", { class: "cfMoreList", id: "cfMoreList" }, ...customFoods.map((f) =>
+          el("div", { class: "cfMoreItem", dataset: { id: f.id } },
+            el("div", { class: "cfMoreMeta" },
+              el("div", { class: "cfMoreName" }, f.name, customBadge(f)),
+              el("div", { class: "cfMoreSub", text: f.serving + " · " + fmtG(f.protein) + " protein" + (f.kcal != null ? " · " + f.kcal + " kcal" : "") + (f.sodium != null ? " · " + f.sodium + " mg Na" : "") })
+            ),
+            el("div", { class: "cfMoreBtns" },
+              el("button", { class: "btn btnGhost", type: "button", id: "moreEdit-" + f.id,
+                onclick: () => openCustomFoodForm({ editId: f.id }), text: "Edit" }),
+              el("button", { class: "btn btnDanger", type: "button", id: "moreDel-" + f.id,
+                onclick: () => { deleteCustomFood(f.id); flash("Deleted " + f.name + "."); render(); }, text: "Delete" })
+            )
+          )
+        ))
+      : el("p", { class: "tiny muted", id: "cfMoreEmpty", text: "No custom foods saved yet." }),
+    el("button", { class: "btn btnPrimary btnBlock", type: "button", id: "moreAddCustomBtn",
+      onclick: () => openCustomFoodForm(), text: "+ Add your own food" })
+  );
+}
+
+
 const CHEERS = ["Nice add.", "Protein climbing.", "Solid pick.", "Keep going."];
 const MEAL_DONE = ["Meal done — nice.", "That meal's covered.", "Meal complete."];
 const DAY_DONE = ["You finished today's plan!", "Day's protein — done.", "Plan complete. Nice work."];
@@ -204,7 +837,7 @@ function syncCustomGrams() {
   }
 }
 
-function foodById(id) { return CONTENT.foods.find((f) => f.id === id); }
+function foodById(id) { return customFoods.find((f) => f.id === id) || CONTENT.foods.find((f) => f.id === id); }
 
 function defaultMealSlots() {
   const d = (CONTENT.mealDefaults || {})[state.profileId];
@@ -640,6 +1273,7 @@ const NUT_SEED_IDS = new Set([
 const BROWSE_CATS = [
   { id: "all", emoji: "✨", label: "All" },
   { id: "popular", emoji: "⭐", label: "Popular picks" },
+  { id: "custom", emoji: "🏷️", label: "Your foods" },
   { id: "meat", emoji: "🍗", label: "Poultry & Meat" },
   { id: "fish", emoji: "🐟", label: "Fish & Seafood" },
   { id: "dairy", emoji: "🥚", label: "Eggs & Dairy" },
@@ -652,6 +1286,7 @@ const BROWSE_CATS = [
 
 function browseGroup(f) {
   if (!f) return "grains";
+  if (f.custom) return "custom";
   if (f.cat === "meat") return "meat";
   if (f.cat === "fish") return "fish";
   if (f.cat === "egg" || f.cat === "dairy") return "dairy";
@@ -672,7 +1307,7 @@ function isDryIngredient(f) {
 }
 
 function activeSetFoods() {
-  return CONTENT.foods.filter((f) => (f.sets || ["us"]).includes(state.foodSet));
+  return [...customFoods, ...CONTENT.foods.filter((f) => (f.sets || ["us"]).includes(state.foodSet))];
 }
 
 /** Curated everyday starter picks per diet (editorial display only; no nutrient values change). */
@@ -1217,7 +1852,7 @@ function aisleOf(f) {
   const g = browseGroup(f);
   if (g === "meat" || g === "fish") return "meat";
   if (g === "dairy") return "dairy";
-  if (g === "beans" || g === "nuts") return "pantry";
+  if (g === "beans" || g === "nuts" || g === "custom") return "pantry";
   if (g === "shakes") return "shakes";
   return "produce";
 }
@@ -1347,7 +1982,7 @@ function buildPlanText({ includeShop = true } = {}) {
       const f = foodById(item.id);
       if (!f) continue;
       const prot = Math.round(f.protein * item.servings * 10) / 10;
-      let row = `  • ${f.name} — ${item.servings}× ${f.serving} · ${prot}g protein`;
+      let row = `  • ${f.name}${customTextLabel(f)} — ${item.servings}× ${f.serving} · ${prot}g protein`;
       if (showM) {
         if (f.sodium != null) row += ` · Na ${Math.round(f.sodium * item.servings)} mg`;
       }
@@ -2842,7 +3477,7 @@ function foodCard(f, showM, mealDone) {
   return el("div", { class: "foodItem" + (inPlan ? " added" : "") + (state.lastAdded === f.id ? " justAdded" : ""), dataset: { id: f.id, group: browseGroup(f) } },
     el("div", { class: "emoji", "aria-hidden": "true", text: f.emoji }),
     el("div", { class: "foodBody" },
-      el("div", { class: "name" }, f.name, estBadge(f)),
+      el("div", { class: "name" }, f.name, customBadge(f), estBadge(f)),
       el("div", { class: "metaLine" },
         el("span", { class: "protBadge", text: fmtG(f.protein) }),
         el("span", { class: "serving", text: f.serving })
@@ -2852,6 +3487,12 @@ function foodCard(f, showM, mealDone) {
     ),
     el("div", { class: "foodActions" },
       addBtn,
+      f.custom ? el("button", {
+        class: "editCustomBtn", type: "button", id: "edit-" + f.id,
+        "aria-label": "Edit " + f.name, title: "Edit or delete this custom food",
+        onclick: () => openCustomFoodForm({ editId: f.id }),
+        text: "Edit"
+      }) : null,
       grocery ? el("button", {
         class: "shopBtn", type: "button", id: "shop-" + f.id,
         "aria-label": "Shop for " + shopName(f), title: "Shop for this",
@@ -3002,6 +3643,9 @@ function renderAddTab() {
   if (!foods.length) {
     list.append(el("div", { class: "emptyBrowse", id: "emptyBrowse" },
       el("p", { class: "muted", text: state.query ? "No foods match “" + state.query + "” here." : "No foods in this category." }),
+      el("button", { class: "btn btnPrimary", type: "button", id: "emptyAddCustomBtn",
+        onclick: () => openCustomFoodForm({ name: state.query.trim() }),
+        text: state.query.trim() ? "+ Add “" + state.query.trim() + "” as your own food" : "+ Add your own food" }),
       el("button", { class: "btn btnGhost", type: "button", id: "resetBrowseBtn",
         onclick: () => { state.query = ""; state.browseCat = "all"; render(); }, text: "Show all foods" })
     ));
@@ -3022,13 +3666,21 @@ function renderAddTab() {
   const browse = el("div", { class: "card browseCard", id: "browseCard" },
     el("div", { class: "browseHead" },
       el("h2", { class: "browseTitle", text: "Browse foods" }),
-      el("span", { class: "muted tiny", text: "Tap + to add to " + mealLabel(state.activeMeal) })
+      el("button", { class: "btn btnGhost addCustomTopBtn", type: "button", id: "addCustomFoodBtn",
+        onclick: () => openCustomFoodForm({ name: state.query.trim() }),
+        text: "+ Add food" })
     ),
     search,
     categoryPills(),
     browseToolbar(foods.length),
     mealDone ? el("p", { class: "muted tiny", id: "confirmedAddNote", text: mealLabel(state.activeMeal) + " is marked done. Foods you add here still count, and it stays marked done." }) : null,
-    list
+    list,
+    el("div", { class: "addCustomRow", id: "addCustomRow" },
+      el("span", { text: "Can't find it? Add your own food or scan a label." }),
+      el("button", { class: "btn btnGhost", type: "button", id: "addCustomFoodBottomBtn",
+        onclick: () => openCustomFoodForm({ name: state.query.trim() }),
+        text: "+ Add your own food" })
+    )
   );
 
   return el("div", {},
@@ -3055,7 +3707,7 @@ function renderPlateTab() {
         el("div", { class: "planItem", dataset: { id: f.id } },
           el("div", { class: "emoji", text: f.emoji }),
           el("div", {},
-            el("div", { class: "name" }, f.name, estBadge(f)),
+            el("div", { class: "name" }, f.name, customBadge(f), estBadge(f)),
             el("div", { class: "meta", text: `${mealLabel(item.meal ?? 0)} · ${item.servings}× · ${Math.round(f.protein * item.servings * 10) / 10}g` }),
             el("div", { class: "meta servingPlate", text: f.serving }),
             estNote(f),
@@ -3129,6 +3781,7 @@ function renderMoreTab() {
         DRAFT ? el("a", { href: "CONTENT_REVIEW.md", id: "reviewFileLink", text: "Review file" }) : null
       )
     ),
+    renderMoreCustomFoodsCard(),
     el("div", { class: "card", id: "aboutSources" },
       el("h2", { text: "About & sources" }),
       el("p", { class: "muted", text: "Protein goals in this app come from published nutrition guidelines. They are for learning only — your care team has the final say." }),
@@ -3140,7 +3793,10 @@ function renderMoreTab() {
         el("p", { class: "howSmall", text: "The 30-day weight-change estimate (not shown for CKD or dialysis) uses the 3,500 kcal per lb (7,700 kcal per kg) rule of thumb (Wishnofsky M, American Journal of Clinical Nutrition, 1958). This static rule tends to overestimate real weight change over time as metabolism adapts (Hall KD et al., Quantification of the effect of energy imbalance on bodyweight, Lancet, 2011)." })),
       el("div", { class: "sourceItem", id: "estimatedValuesDisclaimer" },
         el("div", { class: "howHead", text: "Estimated nutrition values" }),
-        el("p", { class: "howSmall", text: ESTIMATED_VALUES_DISCLAIMER.replace(/^Estimated nutrition values: /, "") }))
+        el("p", { class: "howSmall", text: ESTIMATED_VALUES_DISCLAIMER.replace(/^Estimated nutrition values: /, "") })),
+      el("div", { class: "sourceItem", id: "customFoodsAbout" },
+        el("div", { class: "howHead", text: "Your custom foods & label scanning" }),
+        el("p", { class: "howSmall", text: CUSTOM_FOODS_ABOUT_NOTE }))
     )
   );
 }
@@ -3210,7 +3866,8 @@ function dailyStreakNow() {
 /** Ready-to-eat foods from the active set: no dry/uncooked ingredients, no raw items, no dry protein powders. */
 function gameFoods() {
   return activeSetFoods().filter((f) =>
-    !isDryIngredient(f)
+    !f.custom
+    && !isDryIngredient(f)
     && !/\braw\b/i.test(f.name)
     && !(f.cat === "supplement" && /powder/i.test(f.name))
   );
@@ -4292,12 +4949,13 @@ function buildResultsPlanText() {
     for (const item of row.items) {
       const f = foodById(item.id);
       if (!f) continue;
-      lines.push("  • " + f.name + " — " + item.servings + "× " + f.serving + " · " + numG(f.protein * item.servings) + "g protein");
+      lines.push("  • " + f.name + customTextLabel(f) + " — " + item.servings + "× " + f.serving + " · " + numG(f.protein * item.servings) + "g protein");
     }
   }
   lines.push("");
   lines.push(buildResultsGroceryText());
   if (planHasEstimate()) { lines.push(""); lines.push("Estimate: dishes marked (estimate) are computed from USDA ingredients."); }
+  if (planHasCustom()) { lines.push(""); lines.push("Your foods: items marked (your food) were entered by you on this device and are not reviewed."); }
   lines.push("");
   lines.push(shortDisclaimer() + (DRAFT ? " Values pending review." : ""));
   lines.push(ESTIMATED_VALUES_DISCLAIMER);
@@ -4688,7 +5346,7 @@ function resultsMealsCard() {
           ? el("ul", { class: "resMealFoods" }, ...row.items.map((item) => {
               const f = foodById(item.id);
               if (!f) return null;
-              return el("li", {}, f.emoji + " " + f.name + " · " + item.servings + "× " + f.serving + " · " + numG(f.protein * item.servings) + "g");
+              return el("li", {}, f.emoji + " " + f.name + customTextLabel(f) + " · " + item.servings + "× " + f.serving + " · " + numG(f.protein * item.servings) + "g");
             }))
           : el("p", { class: "tiny muted", text: "Nothing added yet" })
       );
@@ -4963,7 +5621,7 @@ function printPlanSheet() {
       el("tbody", {}, ...mealRows().flatMap((row) => row.items.length
         ? row.items.map((item, k) => { const f = foodById(item.id); return el("tr", {},
             el("td", { text: k === 0 ? row.label + " (" + numG(row.protein) + " g)" : "" }),
-            el("td", {}, f ? f.name : item.id, f && f.estimate && !/estimate/i.test(f.name) ? " [Estimate]" : ""),
+            el("td", {}, f ? f.name + customTextLabel(f) : item.id, f && f.estimate && !/estimate/i.test(f.name) ? " [Estimate]" : ""),
             el("td", { text: f ? item.servings + " × " + f.serving : "" }),
             el("td", { text: f ? numG(f.protein * item.servings) + " g" : "" })); })
         : [el("tr", {}, el("td", { text: row.label }), el("td", { text: "(nothing added)" }), el("td", {}), el("td", { text: "0 g" }))]))
@@ -4971,6 +5629,7 @@ function printPlanSheet() {
     groc.length ? el("h2", { text: "Grocery & prep list" }) : null,
     groc.length ? el("ul", { class: "ppGroc" }, ...groc.map((it) => el("li", { text: it.name + " — " + servingText(it.servings) + " (" + it.f.serving + ")" + (it.prep ? " · " + it.prep : "") }))) : null,
     planHasEstimate() ? el("p", { class: "ppNote", text: "Estimate: dishes marked [Estimate] are computed from USDA ingredients, not measured recipes." }) : null,
+    planHasCustom() ? el("p", { class: "ppNote", id: "printCustomFoodsNote", text: "Your foods: items marked (your food) were entered by you on this device and are not reviewed." }) : null,
     el("p", { class: "ppDisc", text: shortDisclaimer() + (DRAFT ? " DRAFT: values pending physician review." : "") + " " + KIDNEY_CARE_NOTE }),
     el("p", { class: "ppDisc", id: "printEstimatedValuesDisclaimer", text: ESTIMATED_VALUES_DISCLAIMER })
   );
@@ -5069,6 +5728,7 @@ function render() {
   if (state.sheet === "share") app.append(renderShareSheet());
   else if (state.sheet === "shop") app.append(renderShopSheet());
   else if (state.sheet === "quick") { const q = renderQuickShopSheet(); if (q) app.append(q); }
+  else if (state.sheet === "customFood") app.append(renderCustomFoodSheet());
 
   document.querySelectorAll("#printPlan").forEach((n) => n.remove());
   if (state.screen === "play" && state.tab === "results" && state.plan.length) document.body.append(printPlanSheet());
@@ -5129,7 +5789,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-window.__PP = { mealConfirmed, mealTargetReached, confirmMeal, reopenMeal, dayGoalReached, dayLooksCompleteForProjection, DRAFT: () => DRAFT, weightProjection, weightProjectionDisclaimer, calorieAllowance, estimatedCalorieAllowance, calorieBalance, kcalPerKgForProfile, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
+window.__PP = { customFoods: () => customFoods, saveCustomFood, deleteCustomFood, validateCustomFood, parseNutritionLabel, openCustomFoodForm, mealConfirmed, mealTargetReached, confirmMeal, reopenMeal, dayGoalReached, dayLooksCompleteForProjection, DRAFT: () => DRAFT, weightProjection, weightProjectionDisclaimer, calorieAllowance, estimatedCalorieAllowance, calorieBalance, kcalPerKgForProfile, openResults, dayStatusInfo, gapAddSuggestions, gapTrimSuggestions, calorieTotals, resultsGroceryItems, buildResultsPlanText, buildResultsGroceryText, loadSavedDays, coachingCallouts, gameFoodName, weightBoundsError, searchMatches, play: () => play, gameFoods, guessBucket, buildDailyRounds, dailyRun, state, dailyTarget, totals, suggestedTarget, profile, addFood, changeServings, changeServingsAt, save, render, relevanceScore, profileScore, mealFitScore, healthyProteinBoost, activeMealRole, perMealTarget, mealProtein, defaultMealSlots, mealComplete, dayComplete, suggestForMeal, nextOpenMeal, mealLabel, filteredFoods, shakeFoods, buildPlanText, buildShoppingListText, shoppingListItems, shopName, isGroceryItem, amazonSearchUrl, costcoSearchUrl, browseGroup, browseCatCounts, isDryIngredient, aisleOf, groceryToBuy, STORES, canNativeShare, customGoalError, customGoalReady, planReady, GOAL_G_MIN, GOAL_G_MAX, GOAL_GKG_MIN, GOAL_GKG_MAX, startCustomPath, startQuiz, pickProfile, answerKidney, answerAge, answerActivity, answerCkdType };
 
 function syncPlannerBadgesQuiet() {
   const ids = [];

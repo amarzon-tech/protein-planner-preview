@@ -1331,6 +1331,53 @@
   .wp-kidney .wlDisc{ color:#7f1d1d; background:#fef2f2; border-color:#fca5a5; border-left-color:#b91c1c; }
   .wpPartial{ margin:.2rem 0; font-weight:700; color:#334155; }
   .savedConfirmText{ font-weight:700; color:#9d174d; }
+  /* ---- Dec 28 2026: Custom foods & on-device Nutrition Facts label scanning (DRAFT) ---- */
+  .customBadge{ display:inline-block; margin-left:.35rem; vertical-align:.08em; background:#ccfbf1; color:#115e59; border:1px solid #5eead4;
+    border-radius:999px; padding:.06rem .45rem; font-size:.75rem; font-weight:800; letter-spacing:.01em; }
+  .addCustomTopBtn{ min-height:44px; padding:.35rem .75rem; font-size:.82rem; white-space:nowrap; }
+  .addCustomRow{ display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap;
+    padding:.45rem .65rem; border-radius:.9rem; background:#f8fafc; border:1.5px dashed #cbd5e1; }
+  .addCustomRow span{ font-size:.82rem; color:#475569; font-weight:600; }
+  .addCustomRow .btn{ min-height:44px; padding:.45rem .85rem; font-size:.85rem; }
+  .editCustomBtn{ min-width:44px; min-height:44px; border-radius:.8rem; border:1.5px solid #cbd5e1; background:#fff; color:#334155;
+    font-size:.85rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0 .55rem; }
+  .editCustomBtn:hover{ border-color:#0f766e; color:#0f766e; }
+  .sheet.customFoodSheet{ max-height:min(92vh, 48rem); }
+  .scanBox{ display:flex; flex-direction:column; gap:.45rem; padding:.75rem .85rem; border-radius:1rem;
+    background:linear-gradient(145deg,#f0fdfa,#ecfeff); border:1.5px solid #99f6e4; margin-bottom:.75rem; }
+  .scanBoxHead{ display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
+  .scanBtn{ display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:44px; padding:.55rem 1rem;
+    border-radius:.9rem; background:linear-gradient(135deg,#0f766e,#0d9488); color:#fff; font-weight:800; font-size:.9rem;
+    cursor:pointer; border:none; box-shadow:0 .25rem .7rem rgba(15,118,110,.25); }
+  .scanBtn:disabled, .scanBtn[aria-disabled="true"]{ opacity:.6; pointer-events:none; }
+  .scanHint{ font-size:.78rem; color:#334155; line-height:1.35; margin:0; }
+  .scanStatus{ font-size:.82rem; font-weight:700; color:#0f766e; margin:0; }
+  .scanReviewBanner{ padding:.55rem .75rem; border-radius:.8rem; background:#fef3c7; border:1.5px solid #f59e0b; color:#78350f;
+    font-size:.84rem; font-weight:700; line-height:1.35; margin:0; }
+  .scanErrorBanner{ padding:.55rem .75rem; border-radius:.8rem; background:#fef2f2; border:1.5px solid #fca5a5; color:#991b1b;
+    font-size:.84rem; font-weight:700; line-height:1.35; margin:0; }
+  .cfForm{ display:flex; flex-direction:column; gap:.65rem; }
+  .cfGrid{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+  @media (max-width:420px){ .cfGrid{ grid-template-columns:1fr; } }
+  .cfField{ display:flex; flex-direction:column; gap:.25rem; }
+  .cfField label{ font-size:.82rem; font-weight:800; color:#334155; }
+  .cfField label .req{ color:#be185d; }
+  .cfField input{ width:100%; min-height:44px; border-radius:.8rem; border:1.5px solid #cbd5e1; padding:.45rem .7rem;
+    font-size:1rem; font-weight:600; color:#1f2937; background:#fff; box-sizing:border-box; }
+  .cfField input:focus{ outline:none; border-color:#0f766e; box-shadow:0 0 0 3px rgba(15,118,110,.16); }
+  .cfField.scannedField input{ border-color:#f59e0b; background:#fffbeb; }
+  .cfField.scannedField label::after{ content:" · check label"; color:#b45309; font-weight:700; font-size:.75rem; }
+  .cfErrors{ padding:.55rem .75rem; border-radius:.8rem; background:#fef2f2; border:1.5px solid #fca5a5; color:#991b1b;
+    font-size:.83rem; font-weight:700; display:flex; flex-direction:column; gap:.2rem; }
+  .cfActions{ display:flex; flex-direction:column; gap:.45rem; margin-top:.3rem; }
+  .cfMoreList{ display:flex; flex-direction:column; gap:.5rem; margin:.5rem 0; }
+  .cfMoreItem{ display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.55rem .7rem;
+    border-radius:.9rem; border:1.5px solid #e2e8f0; background:#f8fafc; }
+  .cfMoreMeta{ min-width:0; flex:1; }
+  .cfMoreName{ font-weight:800; font-size:.92rem; color:#1f2937; overflow-wrap:anywhere; }
+  .cfMoreSub{ font-size:.8rem; color:#475569; font-weight:600; }
+  .cfMoreBtns{ display:flex; gap:.35rem; flex-shrink:0; }
+  .cfMoreBtns button{ min-height:44px; min-width:44px; padding:.35rem .65rem; font-size:.82rem; }
 </style>
 </head>
 <body>
