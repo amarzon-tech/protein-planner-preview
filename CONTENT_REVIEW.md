@@ -4571,3 +4571,81 @@ See the build report: existing check suite plus new checks for food count, estim
 - [ ] Rasgulla rough estimate and its assumptions accepted
 - [ ] Estimated-values disclaimer wording accepted
 - [ ] Diet-list placement of the new foods accepted
+
+## Dec 28 2026 update: ramen, rasam, upma and sausages (DRAFT — NEEDS DR D SIGN-OFF)
+
+On Dec 28 2026 Dr D asked: "Ramen is not there? Sambar? Rasam?", then "Add upma", and later asked for sausages. Sambar is already in the app ("Sambar (cooked lentil-vegetable stew, USDA recipe)", FNDDS 2707430). All changes are on `expand-food-database` only; `main` is untouched and `DRAFT = true` stays on. Protein math and profile rates are unchanged. No potassium or phosphorus fields were added to the app, and no Yuka ratings are used.
+
+### Totals
+
+| List | Before (17686cb) | Now |
+|---|---:|---:|
+| All foods | 476 | **487** |
+| Everyday US | 389 | **399** |
+| Vegetarian | 352 | **356** |
+| Desi vegetarian | 233 | **234** |
+| Desi non-veg | 335 | **337** |
+| Estimated dishes (labeled Estimate) | 42 | **43** |
+
+Added: **11** foods = 3 USDA ramen records + 1 rasam ESTIMATE + 7 USDA sausage / hot dog records. No existing food changed.
+
+### Duplicate check
+
+- **Upma: not added.** "Upma (USDA recipe)" (FNDDS 2709128, 1 cup prepared 170 g: 148 kcal, 3.4 g protein, 165 mg sodium; Desi vegetarian, Vegetarian, Desi non-veg) is already in the app, so a second "Upma (estimate)" would be a duplicate. Search synonyms were added to the existing upma: uppittu, uppuma, rava upma, sooji upma. Please confirm this is the upma Dr D meant.
+- **Sausages:** the app already had "Italian pork sausage, cooked" (SR, 1 link 87 g). The 7 new records are different USDA foods.
+- Ramen and rasam were not in the app before.
+
+### Foods added
+
+| ID | Food | Serving | g | kcal | Protein g | Sodium mg | Source | Sets |
+|---|---|---|---:|---:|---:|---:|---|---|
+| ramen-instant | 🍜 Instant ramen noodles, prepared with water | 1 individual container, prepared (440 g) | 440 | 290 | 6.7 | 1250 | FNDDS 2709152: Soup, ramen noodles, water added | us, veg |
+| ramen-bowl-vegetarian | 🍜 Ramen bowl, vegetarian | 1 cup / small bowl (245 g) | 245 | 265 | 9.8 | 845 | FNDDS 2709157: Ramen bowl, vegetarian | us, veg |
+| ramen-bowl-chicken | 🍜 Ramen bowl with chicken | 1 cup / small bowl (245 g) | 245 | 309 | 17.2 | 865 | FNDDS 2709155: Ramen bowl with chicken | us |
+| rasam | 🥣 Rasam (estimate) | 1 cup (about 240 g with water) | 65.5 (ingredients; water not counted) | 103 | 2.4 | 5 | ESTIMATE from USDA ingredients (below) | desi, veg, desinv |
+| hot-dog-meat-poultry | 🌭 Hot dog, meat and poultry, grilled (frankfurter) | 1 hot dog (48 g) | 48 | 145 | 5.1 | 520 | SR 171634: Frankfurter, meat and poultry, cooked, grilled | us |
+| hot-dog-chicken | 🌭 Chicken hot dog (chicken frankfurter) | 1 link (45 g) | 45 | 100 | 7.0 | 460 | SR 171624: Frankfurter, chicken | us, desinv |
+| hot-dog-turkey | 🌭 Turkey hot dog (turkey frankfurter) | 1 hot dog (45 g) | 45 | 100 | 5.5 | 410 | SR 171625: Frankfurter, turkey | us |
+| sausage-turkey-pork | 🌭 Turkey and pork breakfast sausage, cooked | 1 cooked patty (25 g) | 25 | 77 | 5.7 | 220 | SR 167694: Sausage, turkey and pork, fresh, bulk, patty or link, cooked | us |
+| pork-sausage-reduced-fat | 🌭 Pork sausage, reduced fat, pan-fried | 3 oz cooked (85 g) | 85 | 227 | 17.8 | 595 | SR 171636: Pork sausage, link/patty, reduced fat, cooked, pan-fried | us |
+| beef-sausage-smoked | 🌭 Beef sausage, smoked (kielbasa-style) | 1 sausage (43 g) | 43 | 134 | 6.1 | 485 | SR 170606: Sausage, beef, cured, cooked, smoked | us |
+| hot-dog-meatless | 🌭 Veggie hot dog (meatless frankfurter) | 1 veggie hot dog (70 g) | 70 | 163 | 13.7 | 330 | SR 169887: Frankfurter, meatless | us, veg |
+
+Servings come from the USDA portion table: instant ramen "1 individual container" 440 g; ramen bowls "1 cup" 245 g (USDA lists no "bowl" portion); hot dogs "1 frankfurter" / "1 link"; breakfast sausage "1 patty, cooked" 25 g; reduced-fat pork sausage has no link or patty portion, so "3 oz" 85 g is used; beef sausage "1 sausage" 43 g; meatless frankfurter "1 frankfurter" 70 g. Sodium is rounded to the nearest 5 mg (nearest 25 mg above 1,000 mg), as for the other foods.
+
+### Rasam estimate: recipe base and assumptions
+
+No USDA record exists for rasam, so it is a rough ESTIMATE built from USDA ingredient records, following Dr D's Dec 28 instruction ("If you don't have a USDA, make a rough estimate").
+
+Per 1 cup: 10 g tamarind [SR Legacy 167763, Tamarinds, raw] + 25 g cooked toor dal [SR Legacy 172437, boiled, without salt] + 25 g tomato [SR Legacy 170457] + 1 tsp (4.5 g) oil for tempering [SR Legacy 172370] + 0.5 g mustard seeds [SR Legacy 170929] + 0.5 g cumin seeds [SR Legacy 170923].
+
+- Water, the bulk of rasam, adds weight but no nutrients, so it is not a component. The ingredient total is 65.5 g; the serving text says about 240 g with water.
+- The USDA raw-tamarind record includes seeds and fiber that are usually strained out, so calories may be slightly overestimated.
+- Other spices, curry leaves, chili and coriander are treated as negligible.
+- **Salt:** no added salt is counted, the same as the dal tadka estimate (which uses no-salt-added dal) and shrikhand. The Dec 28 savory estimates (poha, khichdi, dhokla, etc.) did count recipe salt. So the 5 mg sodium shown is far below a normally salted rasam: each 1 g of salt (about 1/6 tsp, USDA SR 173468 salt at 38,758 mg sodium per 100 g) would add about 388 mg sodium. For comparison, USDA sambar (FNDDS 2707430) has 207 mg sodium per 100 g, about 515 mg per cup. **Dr D: please decide whether rasam should count added salt.**
+- Labeling matches the other estimates: "(estimate)" in the name, `estimate: true`, the Estimate badge and "Estimated from USDA ingredients" on the card, and [Estimate] in Print.
+
+### Diet lists (editorial, please confirm)
+
+- Instant ramen and vegetarian ramen bowl: Everyday US and Vegetarian, like egg noodles and pasta. Not on the Desi lists.
+- Ramen bowl with chicken: Everyday US only, like Pad Thai with chicken. Not on Desi non-veg, because US-style chicken dishes are not on that list.
+- Rasam: Desi vegetarian, Vegetarian and Desi non-veg, like sambar.
+- Meat hot dogs and sausages: Everyday US only. Turkey items already in the app (turkey breast, ground turkey, turkey deli) are Everyday US only, and the Desi non-veg rule excludes pork, beef and turkey. **Exception: the chicken hot dog is also on Desi non-veg**, because Desi non-veg includes chicken. Dr D can remove it if processed chicken sausage should stay off.
+- Veggie hot dog: Everyday US and Vegetarian.
+
+### Search synonyms and grocery names
+
+- ramen: ramen, instant noodles, instant noodle soup, cup noodles, vegetarian ramen, chicken ramen. "Maggi" was not added, because Maggi is a brand and its masala noodles differ from the USDA records.
+- rasam: saaru, chaaru, rasam soup.
+- upma (existing): uppittu, uppuma, rava upma, sooji upma.
+- sausages: sausage, hot dog, frank, frankfurter, wiener, link, patty, kielbasa (beef sausage), breakfast sausage, veggie dog, where apt.
+- Grocery names: instant ramen noodles, vegetarian ramen bowl, chicken ramen bowl, rasam, hot dogs, chicken hot dogs, turkey hot dogs, turkey breakfast sausage, pork sausage, beef sausage, veggie hot dogs.
+
+### Sign-off
+
+- [ ] Ramen foods, servings and values accepted
+- [ ] Rasam rough estimate and its recipe assumptions accepted
+- [ ] Rasam salt handling decided (no added salt counted, as for dal tadka)
+- [ ] Upma: existing "Upma (USDA recipe)" accepted instead of a new estimate
+- [ ] Sausage / hot dog foods, servings and values accepted
+- [ ] Diet-list placement of these foods accepted (including chicken hot dog on Desi non-veg)

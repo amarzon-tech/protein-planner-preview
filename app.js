@@ -688,6 +688,17 @@ const SEARCH_SYNONYMS = {
   "buttery-crackers": "ritz", "milk-chocolate": "chocolate candy", "doughnut": "donut", "pav": "pav bread roll ladi pav", "medu-vada": "vada", "papad": "papadum", "vegetable-curry": "sabzi sabji",
   "millet-cooked": "bajra", "barfi": "burfi", "rice-pudding": "kheer", "dhokla": "khaman dhokra", "sev": "gathiya", "bajra-rotla": "bajra roti rotlo", "jowar-bhakri": "jowar roti",
   "sooji-halwa": "sheera halwa", "rasgulla": "rosogolla rasgola", "sabudana-khichdi": "sago", "vegetable-khichdi": "khichdi",
+  // Dec 28 2026: ramen, rasam; upma is the existing USDA upma
+  "ramen-instant": "ramen instant noodles instant noodle soup cup noodles", "ramen-bowl-vegetarian": "ramen vegetarian ramen",
+  "ramen-bowl-chicken": "ramen chicken ramen", "rasam": "saaru chaaru rasam soup",
+  "upma": "uppittu uppuma rava upma sooji upma",
+  // Dec 28 2026: sausages (Dr D)
+  "italian-sausage": "sausage link", "hot-dog-meat-poultry": "sausage hot dog hotdog frank frankfurter wiener",
+  "hot-dog-chicken": "sausage hot dog hotdog frank frankfurter wiener link chicken sausage",
+  "hot-dog-turkey": "sausage hot dog hotdog frank frankfurter wiener turkey sausage",
+  "sausage-turkey-pork": "sausage breakfast sausage patty link", "pork-sausage-reduced-fat": "sausage pork sausage link patty",
+  "beef-sausage-smoked": "sausage beef sausage kielbasa smoked sausage link",
+  "hot-dog-meatless": "sausage hot dog hotdog frank frankfurter wiener veggie dog vegetarian hot dog meatless",
 };
 // Short complete food words that are prefixes of unrelated words: match the whole word only.
 const EXACT_SEARCH_WORDS = new Set(["roti"]);
@@ -757,6 +768,10 @@ function shortDisclaimer() {
 /** Grocery-facing short name for shopping links and the grocery list. Does not change nutrient values.
  *  Every catalog food has an explicit clean grocery name; the fallback only tidies unknown ids. */
 const SHOP_NAMES = {
+  // Dec 28 2026: ramen, rasam
+  "ramen-instant": "instant ramen noodles", "ramen-bowl-vegetarian": "vegetarian ramen bowl", "ramen-bowl-chicken": "chicken ramen bowl", "rasam": "rasam",
+  "hot-dog-meat-poultry": "hot dogs", "hot-dog-chicken": "chicken hot dogs", "hot-dog-turkey": "turkey hot dogs",
+  "sausage-turkey-pork": "turkey breakfast sausage", "pork-sausage-reduced-fat": "pork sausage", "beef-sausage-smoked": "beef sausage", "hot-dog-meatless": "veggie hot dogs",
   // Dec 28 2026 calorie-food expansion
   "hamburger-bun": "hamburger buns",
   "hot-dog-bun": "hot dog buns",

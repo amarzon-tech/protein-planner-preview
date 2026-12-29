@@ -1,6 +1,6 @@
 /* Protein Planner service worker: precache shell for offline use.
    Bump CACHE_VERSION whenever any cached file changes. */
-const CACHE_VERSION = "protein-planner-v0.3.25-calorie-foods-draft";
+const CACHE_VERSION = "protein-planner-v0.3.26-ramen-rasam-upma-draft";
 const ASSETS = [
   "./",
   "./index.html",
